@@ -1,6 +1,6 @@
-# Chronomancer 0.3 — Magowie Śledczy
+# Chronomancer 0.4 - Magowie Śledczy
 
-Aktualizacja istniejącej gry. Zapis wersji 0.2 pozostaje zgodny. Dla pełnego testu rozpocznij nowe śledztwo w Raporcie.
+Aktualizacja wydajności AR wersji 0.3. Zachowuje zapis gry, mapę, znaczniki 21 przedmiotów i reguły. Nie trzeba drukować nowych komponentów ani resetować kampanii.
 
 ## Instalacja na GitHub Pages
 Rozpakuj ZIP, w repozytorium Grotworca/Chronomancer wgraj całą zawartość katalogu (włącznie z assets, index.html bezpośrednio w głównym katalogu), zatwierdź Commit changes. Nie zmieniaj ustawień Pages. Otwórz https://grotworca.github.io/Chronomancer/ i odśwież po wdrożeniu. Jeśli widzisz starszą wersję, zamknij wszystkie karty aplikacji i ponownie otwórz stronę. Nie usuwaj danych przeglądarki, jeśli chcesz zachować zapis. Kamera wymaga HTTPS.
@@ -11,7 +11,7 @@ Rozpakuj ZIP, w repozytorium Grotworca/Chronomancer wgraj całą zawartość kat
 - assets/mapa-ar-a4.pdf — stara mapa z 4 narożnikami jako opcjonalna metoda awaryjna.
 
 ## AR
-Grymuar > Uruchom AR > Włącz kamerę. Wybierz Szukaj, Zaklęcie lub Przedmioty. Zbliż telefon do charakterystycznego fragmentu mapy, poczekaj na komunikat „Mapa rozpoznana · fragment ilustracji”. Jeśli obraz ma za mało szczegółów, odsuń nieco kamerę. Czary wybierasz wyłącznie w aplikacji; nie używaj starych żetonów akcji. Przedmiot musi być zdobyty w cyfrowej torbie przed użyciem fizycznego żetonu. Potwierdź akcję na ekranie. Połóż pojedynczy przedmiot środkiem na numerze, lub dwa obok siebie po przeciwnych stronach numeru. Nie zasłaniaj całej ilustracji. Podczas skanowania usuń inne żetony z kadru.
+Grymuar > Uruchom AR > Włącz kamerę. Wybierz Szukaj, Zaklęcie lub Przedmioty. Zbliż telefon do charakterystycznego fragmentu mapy, poczekaj na komunikat „Mapa rozpoznana · fragment ilustracji”. Jeśli obraz ma za mało szczegółów, odsuń nieco kamerę. Czary wybierasz wyłącznie w aplikacji; nie używaj starych żetonów akcji. Przedmiot musi być zdobyty w cyfrowej torbie przed użyciem fizycznego żetonu. Kliknij przycisk pojawiający się bezpośrednio nad celem na obrazie kamery. Wynik również pojawia się na obrazie; po nim wybierz Kontynuuj poszukiwania. Cel utrzymuje się do 2,8 s po utracie wykrycia. Dotknięcie innego miejsca albo zmiana trybu lub zaklęcia celowo zwalnia blokadę. Po utracie pozycji grafika pozostaje w ostatnim znanym miejscu, nie jest to śledzenie rzeczywistego ruchu telefonu. Przerywana ramka oznacza zapamiętany cel. Połóż pojedynczy przedmiot środkiem na numerze, lub dwa obok siebie po przeciwnych stronach numeru. Nie zasłaniaj całej ilustracji. Podczas skanowania usuń inne żetony z kadru.
 
 ## Przykładowe testy (spoiler)
 - Wizja na 17 (zaklęcie cyfrowe): poznaj recepturę.
@@ -21,5 +21,12 @@ Grymuar > Uruchom AR > Włącz kamerę. Wybierz Szukaj, Zaklęcie lub Przedmioty
 - Weź 22 (złoto), użyj na 07 (kupiec), użyj uzyskanego klucza na 18: otwarcie skrzyni.
 - Oryginalne ścieżki rozwiązania sprawy, cyfrowe runy, kronika, mana, raport i trzy anomalie pozostają dostępne.
 
-## Ograniczenia
-Lokalne rozpoznawanie to własny tracker cech obrazu, nie MindAR. Dane są przygotowane dla tej jednej mapy. Białe i powtarzalne fragmenty, rozmycie, zasłonięcie rysunku i zbyt duże zbliżenie mogą utrudnić rozpoznawanie. Dwie kombinacje przedmiotów wymagają widoczności obu znaczników i ilustracji. Część dodatkowych przedmiotów to zasób pod przyszłe sprawy — nie ma jeszcze osobnych efektów każdego z 21 przedmiotów. Efekty AR to istniejące animacje 2D i karty wyniku, nie pełne animacje postaci. Testy: cztery pierwotne ścieżki silnika, syntetyczne znaczniki 21 przedmiotów i obroty, cyfrowy wycinek mapy oraz alchemia. Nie wykonano testu na fizycznym telefonie ani rzeczywistego wdrożenia na GitHubie.
+## Co zmieniono w 0.4
+- Natywny element video wyświetla kamerę niezależnie od analizy. Przezroczysta warstwa canvas zawiera wyłącznie grafikę AR. Żądana częstotliwość kamery: 30 FPS (sprzęt i przeglądarka decydują o wyniku).
+- Analiza obrazu w osobnym Web Workerze; maksymalnie jedna klatka w analizie, bez kolejki starych klatek. Rozdzielczość analizy do 768 px na dłuższym boku. Indeks binarnych deskryptorów z wieloma tablicami skrótów, pełne dopasowanie tylko awaryjnie. Pomiędzy rozpoznaniami śledzenie małych fragmentów obrazu, okresowa rekalibracja. Wyszukiwanie znaczników przede wszystkim w trybie przedmiotów.
+- Przyciski i wyniki bezpośrednio na obrazie kamery. Stabilizacja pozycji, histereza, blokada celu przez 2,8 s po utracie wykrycia i zamrożenie przycisku na czas dotyku. Zmiana celu wymaga kilku potwierdzeń; chwilowa utrata jednego z dwóch żetonów nie od razu zmienia kombinację.
+- W stopce wyświetlany jest czas analizy ostatniej klatki w ms, a nie liczba FPS kamery.
+- Zmieniony klucz cache PWA. Jeśli widzisz starą wersję, zamknij wszystkie karty gry, ponownie otwórz i odśwież. Nie usuwaj danych witryny, jeśli chcesz zachować stan.
+
+## Testy i ograniczenia
+Testy Node: wszystkie cztery ścieżki silnika, 21 markerów z obrotem, pięć wycinków oryginalnej mapy, trzy przesunięcia kamery i utrata obrazu. W osobnym wątku na komputerze: ponowne rozpoznanie cyfrowych wycinków 167-301 ms, lokalne śledzenie 3-10 ms. Test Chromium (390 × 844, wirtualny obraz z mapy, wątek worker z danymi osadzonymi na potrzeby testu): pojawienie się przycisku Wizja 17 na obrazie, jego utrzymanie po 800 ms zasłonięcia oraz prawidłowe wykonanie akcji i zamknięcie kamery. Brak błędów JS w tym teście. Środowisko blokowało nawigację HTTP, dlatego nie testowano rzeczywistego wdrożenia przez HTTPS i service workera na GitHub Pages. Nie wykonano testu na fizycznym telefonie i nie gwarantujemy konkretnej liczby FPS. Białe i powtarzalne fragmenty, rozmycie, zasłonięcie rysunku i zbyt duże zbliżenie mogą utrudniać rozpoznawanie. Dwie kombinacje wymagają widoczności znaczników i ilustracji. W razie problemów sprawdź wersję na ekranie, model telefonu, przeglądarkę oraz czas analizy w ms. Kamera i dane rozpoznawania pozostają lokalne. Część dodatkowych przedmiotów pozostaje rezerwą na przyszłe scenariusze.
