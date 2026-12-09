@@ -1,4 +1,14 @@
-# Chronomancer 0.4 - Magowie Śledczy
+# Chronomancer 0.5 – rytuał odnowy
+
+Aktualizacja 0.5: wszystkie mapy i żetony z 0.3/0.4 są zgodne. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz pliki.
+
+- Domyślnie nieskończona mana w nowych i przeniesionych zapisach. Przełącznik pod licznikiem many włącza lub wyłącza tryb testowy. Tryb nie zużywa rzeczywistej many.
+- Rytuał odnowy „Splątane nici”: 9 kryształów, 3 symbole. Dotknij dwóch różnych kryształów lub przeciągnij jeden na drugi, żeby je zamienić. Utwórz trzy grupy po trzy identyczne kryształy leżące obok siebie na okręgu, bez skrzyżowań nici. Każdy losowy układ ma rozwiązanie w 2–3 zamianach; bez odliczania, bez kary za błędy. Po sukcesie jednorazowo +5 many (maks. 8). Można powtarzać rytuał. Kryształ +4 i depozyt AR +3 pozostają bez zmian.
+- Strzałka wewnątrz aplikacji i zdarzenie cofania historii zamykają rytuał/AR/wynik lub wracają do poprzedniej zakładki. Zachowanie sprzętowego przycisku w przeglądarce zależy również od systemu.
+- Testy: `node test-engine.js`, `node test-ar.js`, `node test-mana.js`. 100 losowych układów, koszty many, nagroda i limit. Interfejs dotykowy sprawdzony w Chromium z wstrzykniętym HTML (bez rzeczywistego telefonu).
+
+## Dokumentacja wersji 0.4 (AR)
+
 
 Aktualizacja wydajności AR wersji 0.3. Zachowuje zapis gry, mapę, znaczniki 21 przedmiotów i reguły. Nie trzeba drukować nowych komponentów ani resetować kampanii.
 
