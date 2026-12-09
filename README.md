@@ -1,9 +1,9 @@
-# Chronomancer 0.5 – rytuał odnowy
+# Chronomancer 0.6 – przepinanie sznurków
 
-Aktualizacja 0.5: wszystkie mapy i żetony z 0.3/0.4 są zgodne. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz pliki.
+Aktualizacja 0.6: wszystkie mapy i żetony z 0.3/0.4 są zgodne. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz pliki.
 
 - Domyślnie nieskończona mana w nowych i przeniesionych zapisach. Przełącznik pod licznikiem many włącza lub wyłącza tryb testowy. Tryb nie zużywa rzeczywistej many.
-- Rytuał odnowy „Splątane nici”: 9 kryształów, 3 symbole. Dotknij dwóch różnych kryształów lub przeciągnij jeden na drugi, żeby je zamienić. Utwórz trzy grupy po trzy identyczne kryształy leżące obok siebie na okręgu, bez skrzyżowań nici. Każdy losowy układ ma rozwiązanie w 2–3 zamianach; bez odliczania, bez kary za błędy. Po sukcesie jednorazowo +5 many (maks. 8). Można powtarzać rytuał. Kryształ +4 i depozyt AR +3 pozostają bez zmian.
+- Rytuał „Splątane nici”: 9 nieruchomych kółek z trzema rodzajami symboli, 3 rozgałęzione sznurki po 3 końce. Przeciągnij koniec do innego kółka: sznurek ciągnie się za palcem, a zajęte końce zamieniają się miejscami. Każde kółko ma dokładnie jeden koniec. Połącz wszystkie trójki identycznych symboli ze sznurkiem o tym samym kolorze. Układy wymagają dokładnie 2–3 przepięć w rozwiązaniu optymalnym. Bez limitu czasu, +5 many (maks. 8).
 - Strzałka wewnątrz aplikacji i zdarzenie cofania historii zamykają rytuał/AR/wynik lub wracają do poprzedniej zakładki. Zachowanie sprzętowego przycisku w przeglądarce zależy również od systemu.
 - Testy: `node test-engine.js`, `node test-ar.js`, `node test-mana.js`. 100 losowych układów, koszty many, nagroda i limit. Interfejs dotykowy sprawdzony w Chromium z wstrzykniętym HTML (bez rzeczywistego telefonu).
 
