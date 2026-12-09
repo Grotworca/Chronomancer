@@ -1,11 +1,11 @@
-# Chronomancer 0.6 – przepinanie sznurków
+# Chronomancer 0.8 - Kręgi runiczne
 
-Aktualizacja 0.6: wszystkie mapy i żetony z 0.3/0.4 są zgodne. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz pliki.
+Aktualizacja 0.8: wszystkie mapy i żetony z 0.3/0.4 są zgodne. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz pliki.
 
 - Domyślnie nieskończona mana w nowych i przeniesionych zapisach. Przełącznik pod licznikiem many włącza lub wyłącza tryb testowy. Tryb nie zużywa rzeczywistej many.
-- Rytuał „Splątane nici”: 9 nieruchomych kółek z trzema rodzajami symboli, 3 rozgałęzione sznurki po 3 końce. Przeciągnij koniec do innego kółka: sznurek ciągnie się za palcem, a zajęte końce zamieniają się miejscami. Każde kółko ma dokładnie jeden koniec. Połącz wszystkie trójki identycznych symboli ze sznurkiem o tym samym kolorze. Układy wymagają dokładnie 2–3 przepięć w rozwiązaniu optymalnym. Bez limitu czasu, +5 many (maks. 8).
+- Rytuał „Kręgi runiczne”: trzy pierścienie po osiem run. Obracaj pierścienie palcem lub strzałkami, w obie strony. Ustaw dowolne trzy identyczne runy na złotej osi. Generator sprawdza dokładny koszt rozwiązania (3–5 kroków po 45°). Bez limitu czasu, +5 many (maks. 8).
 - Strzałka wewnątrz aplikacji i zdarzenie cofania historii zamykają rytuał/AR/wynik lub wracają do poprzedniej zakładki. Zachowanie sprzętowego przycisku w przeglądarce zależy również od systemu.
-- Testy: `node test-engine.js`, `node test-ar.js`, `node test-mana.js`. 100 losowych układów, koszty many, nagroda i limit. Interfejs dotykowy sprawdzony w Chromium z wstrzykniętym HTML (bez rzeczywistego telefonu).
+- Testy: `node test-engine.js`, `node test-ar.js`, `node test-mana.js`. 1000 losowych układów, koszty many, nagroda i limit. Docelowy czas 10–15 s wymaga playtestu.
 
 ## Dokumentacja wersji 0.4 (AR)
 
