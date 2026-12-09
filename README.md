@@ -1,11 +1,11 @@
-# Chronomancer 0.8 - Kręgi runiczne
+# Chronomancer 0.9 - Kręgi runiczne
 
-Aktualizacja 0.8: wszystkie mapy i żetony z 0.3/0.4 są zgodne. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz pliki.
+Aktualizacja 0.9: wszystkie mapy i żetony z 0.3/0.4 są zgodne. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz pliki.
 
 - Domyślnie nieskończona mana w nowych i przeniesionych zapisach. Przełącznik pod licznikiem many włącza lub wyłącza tryb testowy. Tryb nie zużywa rzeczywistej many.
-- Rytuał „Kręgi runiczne”: trzy pierścienie po osiem run. Obracaj pierścienie palcem lub strzałkami, w obie strony. Ustaw dowolne trzy identyczne runy na złotej osi. Generator sprawdza dokładny koszt rozwiązania (3–5 kroków po 45°). Bez limitu czasu, +5 many (maks. 8).
+- Rytuał „Kręgi runiczne”: trzy pierścienie po osiem run. Obracaj pierścienie palcem lub strzałkami, w obie strony. Trzy identyczne runy na dowolnej wspólnej osi znikają po obrocie; puste miejsca pozostają na pierścieniach. Każdy pierścień ma ten sam zestaw symboli w losowej kolejności. Usuń wszystkie osiem trójek. Dopiero wtedy nagroda +5 many (maks. 8), animacja zaniku i automatyczny powrót do gry. Bez limitu czasu.
 - Strzałka wewnątrz aplikacji i zdarzenie cofania historii zamykają rytuał/AR/wynik lub wracają do poprzedniej zakładki. Zachowanie sprzętowego przycisku w przeglądarce zależy również od systemu.
-- Testy: `node test-engine.js`, `node test-ar.js`, `node test-mana.js`. 1000 losowych układów, koszty many, nagroda i limit. Docelowy czas 10–15 s wymaga playtestu.
+- Testy: `node test-engine.js`, `node test-ar.js`, `node test-mana.js`. Testy losowych układów, usuwania trójek, kosztów many i nagrody. Pełne czyszczenie ośmiu trójek może trwać dłużej niż poprzednia wersja; czas wymaga playtestu.
 
 ## Dokumentacja wersji 0.4 (AR)
 

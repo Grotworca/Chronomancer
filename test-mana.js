@@ -1,4 +1,12 @@
 const assert=require('node:assert/strict'),M=require('./mana-game.js'),G=require('./engine.js');
-let layouts=new Set(),counts={3:0,4:0,5:0};for(let k=0;k<1000;k++){let b=M.make(),s=M.solve(b);assert.ok(s.cost>=3&&s.cost<=5,JSON.stringify(b));counts[s.cost]++;layouts.add(JSON.stringify(b));assert.equal(M.trace(b).won,false);let moves=0;for(const {i,d} of s.plan){for(let n=0;n<Math.abs(d);n++){b=M.turn(b,i,Math.sign(d));moves++;}}assert.equal(moves,s.cost);assert.equal(M.trace(b).won,true);}
-let b=M.make(()=>0);assert.ok(M.solve(b).cost>=3&&M.solve(b).cost<=5);assert.ok(!M.trace(b).won);
-let s=G.initial();s.mana=1;assert.equal(G.execute(s,'rest').result.ok,false);s=G.execute(s,'rest','',{ritualWon:true}).state;assert.equal(s.mana,6);assert.equal(s.rests,1);s=G.execute(s,'rest','',{ritualWon:true}).state;assert.equal(s.mana,8);s.mana=0;s.testMana=true;let r=G.execute(s,'vision','17');assert.equal(r.result.ok,true);assert.equal(r.state.mana,0);s.testMana=false;assert.equal(G.execute(s,'vision','17').result.ok,false);console.log('1000 solvable puzzles; unique layouts '+layouts.size+'; optimal clicks '+JSON.stringify(counts)+'; mana reward and test mode passed');
+let layouts=new Set(),gestures=[],steps=[];for(let k=0;k<1000;k++){
+ let b=M.make(),s=M.solve(b);layouts.add(JSON.stringify(b));assert.equal(M.trace(b).matches.length,0);assert.equal(M.trace(b).remaining,8);
+ const multiset=b.rings[0].slice().sort().join(',');assert.ok(b.rings.every(r=>r.slice().sort().join(',')===multiset));
+ let cleared=0;for(const {i,d} of s.plan){b=M.turn(b,i,d);let matches=M.trace(b).matches;cleared+=matches.length;b=M.clearMatches(b,matches);assert.equal(M.trace(b).remaining,8-cleared);assert.equal(M.trace(b).matches.length,0);}
+ assert.equal(cleared,8);assert.ok(M.trace(b).won);assert.ok(b.rings.every(r=>r.every(x=>x===null)));gestures.push(s.plan.length);steps.push(s.cost);
+}
+let b=M.make(()=>0);for(const {i,d} of M.solve(b).plan)b=M.clearMatches(M.turn(b,i,d));assert.ok(M.trace(b).won);
+// Arbitrary user choices cannot break the equal multiset invariant.
+for(let k=0;k<100;k++){let b=M.make();for(let n=0;n<20&&!M.trace(b).won;n++)b=M.clearMatches(M.turn(b,Math.floor(Math.random()*3),1+Math.floor(Math.random()*7)));let multiset=b.rings[0].filter(x=>x!=null).sort().join(',');assert.ok(b.rings.every(r=>r.filter(x=>x!=null).sort().join(',')===multiset));for(const {i,d} of M.solve(b).plan)b=M.clearMatches(M.turn(b,i,d));assert.ok(M.trace(b).won);}
+let s=G.initial();s.mana=1;assert.equal(G.execute(s,'rest').result.ok,false);s=G.execute(s,'rest','',{ritualWon:true}).state;assert.equal(s.mana,6);assert.equal(s.rests,1);s=G.execute(s,'rest','',{ritualWon:true}).state;assert.equal(s.mana,8);s.mana=0;s.testMana=true;let r=G.execute(s,'vision','17');assert.equal(r.result.ok,true);assert.equal(r.state.mana,0);s.testMana=false;assert.equal(G.execute(s,'vision','17').result.ok,false);
+console.log(`1000 complete puzzles (${layouts.size} unique), ${Math.min(...gestures)}-${Math.max(...gestures)} rotation gestures, ${Math.min(...steps)}-${Math.max(...steps)} steps; 100 arbitrary move sequences remain solvable; mana tests passed`);
