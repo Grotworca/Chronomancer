@@ -1,42 +1,22 @@
-# Chronomancer 0.9 - Kręgi runiczne
+# Chronomancer 0.10 - Pracownia Maga
 
-Aktualizacja 0.9: wszystkie mapy i żetony z 0.3/0.4 są zgodne. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz pliki.
+## Aktualizacja
+Rozpakuj ZIP do głównego katalogu repozytorium GitHub Pages, nadpisując poprzednie pliki. Otwórz stronę na telefonie przez HTTPS. Wersja 0.10 ma nowy klucz zapisu (poprzedni zapis zostaje zachowany lokalnie, ale gra 0.10 zaczyna nowe śledztwo). Wydruk mapy z 0.1/0.3 pozostaje kompatybilny; dodaj planszę pracowni. Wcześniejsze żetony z 0.3 mają te same znaczniki. Nowy arkusz zawiera tylko 8 używanych przedmiotów. Druk 100%.
 
-- Domyślnie nieskończona mana w nowych i przeniesionych zapisach. Przełącznik pod licznikiem many włącza lub wyłącza tryb testowy. Tryb nie zużywa rzeczywistej many.
-- Rytuał „Kręgi runiczne”: trzy pierścienie po osiem run. Obracaj pierścienie palcem lub strzałkami, w obie strony. Trzy identyczne runy na dowolnej wspólnej osi znikają po obrocie; puste miejsca pozostają na pierścieniach. Każdy pierścień ma ten sam zestaw symboli w losowej kolejności. Usuń wszystkie osiem trójek. Dopiero wtedy nagroda +5 many (maks. 8), animacja zaniku i automatyczny powrót do gry. Bez limitu czasu.
-- Strzałka wewnątrz aplikacji i zdarzenie cofania historii zamykają rytuał/AR/wynik lub wracają do poprzedniej zakładki. Zachowanie sprzętowego przycisku w przeglądarce zależy również od systemu.
-- Testy: `node test-engine.js`, `node test-ar.js`, `node test-mana.js`. Testy losowych układów, usuwania trójek, kosztów many i nagrody. Pełne czyszczenie ośmiu trójek może trwać dłużej niż poprzednia wersja; czas wymaga playtestu.
+## Rozgrywka
+Misja otwiera się po dotknięciu jej tytułu. Grymuar: wybierz zaklęcie lub Weź, a kamera otworzy się automatycznie. Szukaj ech oraz Użyj żetonu to pozostałe działania na mapie. Wszystkie akcje na obiektach, w tym poznane czary runiczne i używanie wirtualnej mikstury, korzystają z kamery. W trybie fizycznych przedmiotów umieść jeden zdobyty żeton na celu. Potwierdź przycisk nad obrazem.
 
-## Dokumentacja wersji 0.4 (AR)
+### Pracownia
+Stół: połóż jeden zdobyty żeton w polu PRZEDMIOT, pokaż kamerze znacznik stołu oraz żeton i potwierdź badanie. Księga odkrywa drugą recepturę i Pieczęć portalu; fiolka jest zużywana i daje wirtualną Esencję osadu; kryształ daje do 4 many (jeśli mana nie jest pełna). Półka jest miejscem fizycznego przechowywania; nie trzeba jej skanować. Butla: wybierz odkrytą recepturę, ustaw parametry, opcjonalnie wybierz wirtualny składnik z Torby. Połóż fizyczne składniki w polach butli. Kamera musi widzieć znacznik butli i potrzebne żetony, nie całą kartkę. Potwierdź warzenie. Nieudana próba nie zużywa składników.
 
+### Przykłady testowe (spoilery)
+- Prawda 02, Identyfikacja 04, Cofnięcie czasu 15, Myśli 09, Oględziny 06 i 21. Chronologia 06,21,15,02.
+- Wizja 17 (przepis), Weź 08 (woda), Weź 10 (srebrnik). W pracowni wybierz Antidotum, średnia temperatura, mieszanie w lewo, moc 1. Dwa żetony w butli. Użyj zdobytego antidotum na 02.
+- Weź 17 (księga), zbadaj na stole. Weź 16 (fiolka), zbadaj na stole. Weź 08 lub 12 (woda). Wybierz Eliksir oczyszczenia, niską temperaturę, mieszanie w prawo, moc 2, wirtualną Esencję osadu i fizyczną wodę w butli. Użyj wirtualnego eliksiru z Torby na 04; usuwa osad, nie odczarowuje owiec.
+- Odczyt lub Identyfikacja 20: odkrywa Odczarowanie i Uwięzienie. Odczarowanie 18 otwiera skrzynię; Odczarowanie 02 wymaga Prawdy 02. Uwięzienie 15 wymaga dowodu winy. Pieczęć portalu (z księgi) 13 wymaga dowodu więzi, np. Więź 13.
+- Weź 22 (złoto), złoto na 07 (klucz), klucz na 18, Weź 18 (antidotum), antidotum na 02. Alternatywa: woda na 21 po dowodach skażenia i winy.
+- Raport: 02,04,15,09. Musi być poprawna chronologia i uratowane ofiary.
+- Rytuał odnowy z 0.9 bez zmian, tryb testowy domyślnie włączony.
 
-Aktualizacja wydajności AR wersji 0.3. Zachowuje zapis gry, mapę, znaczniki 21 przedmiotów i reguły. Nie trzeba drukować nowych komponentów ani resetować kampanii.
-
-## Instalacja na GitHub Pages
-Rozpakuj ZIP, w repozytorium Grotworca/Chronomancer wgraj całą zawartość katalogu (włącznie z assets, index.html bezpośrednio w głównym katalogu), zatwierdź Commit changes. Nie zmieniaj ustawień Pages. Otwórz https://grotworca.github.io/Chronomancer/ i odśwież po wdrożeniu. Jeśli widzisz starszą wersję, zamknij wszystkie karty aplikacji i ponownie otwórz stronę. Nie usuwaj danych przeglądarki, jeśli chcesz zachować zapis. Kamera wymaga HTTPS.
-
-## Wydruki
-- assets/mapa-a4.pdf — zwykła mapa 01 z wersji 0.1, A4 poziomo. Bez narożnych kodów.
-- assets/zetony-przedmioty-a4.pdf — nowy arkusz 21 przedmiotów, A4 pionowo, 100%. Wytnij po przerywanej linii, zachowaj białą obwódkę.
-- assets/mapa-ar-a4.pdf — stara mapa z 4 narożnikami jako opcjonalna metoda awaryjna.
-
-## AR
-Grymuar > Uruchom AR > Włącz kamerę. Wybierz Szukaj, Zaklęcie lub Przedmioty. Zbliż telefon do charakterystycznego fragmentu mapy, poczekaj na komunikat „Mapa rozpoznana · fragment ilustracji”. Jeśli obraz ma za mało szczegółów, odsuń nieco kamerę. Czary wybierasz wyłącznie w aplikacji; nie używaj starych żetonów akcji. Przedmiot musi być zdobyty w cyfrowej torbie przed użyciem fizycznego żetonu. Kliknij przycisk pojawiający się bezpośrednio nad celem na obrazie kamery. Wynik również pojawia się na obrazie; po nim wybierz Kontynuuj poszukiwania. Cel utrzymuje się do 2,8 s po utracie wykrycia. Dotknięcie innego miejsca albo zmiana trybu lub zaklęcia celowo zwalnia blokadę. Po utracie pozycji grafika pozostaje w ostatnim znanym miejscu, nie jest to śledzenie rzeczywistego ruchu telefonu. Przerywana ramka oznacza zapamiętany cel. Połóż pojedynczy przedmiot środkiem na numerze, lub dwa obok siebie po przeciwnych stronach numeru. Nie zasłaniaj całej ilustracji. Podczas skanowania usuń inne żetony z kadru.
-
-## Przykładowe testy (spoiler)
-- Wizja na 17 (zaklęcie cyfrowe): poznaj recepturę.
-- Weź 08 i 10, następnie umieść wodę i zioła obok numeru 09: wytworzenie antidotum. Umieść antidotum na 02: odwrócenie przemiany.
-- Weź 14 i 19, umieść tarczę i miecz obok 19: uzbrojenie wojownika.
-- Weź 17 i 11, umieść księgę i kryształ obok 13: ustabilizowanie portalu.
-- Weź 22 (złoto), użyj na 07 (kupiec), użyj uzyskanego klucza na 18: otwarcie skrzyni.
-- Oryginalne ścieżki rozwiązania sprawy, cyfrowe runy, kronika, mana, raport i trzy anomalie pozostają dostępne.
-
-## Co zmieniono w 0.4
-- Natywny element video wyświetla kamerę niezależnie od analizy. Przezroczysta warstwa canvas zawiera wyłącznie grafikę AR. Żądana częstotliwość kamery: 30 FPS (sprzęt i przeglądarka decydują o wyniku).
-- Analiza obrazu w osobnym Web Workerze; maksymalnie jedna klatka w analizie, bez kolejki starych klatek. Rozdzielczość analizy do 768 px na dłuższym boku. Indeks binarnych deskryptorów z wieloma tablicami skrótów, pełne dopasowanie tylko awaryjnie. Pomiędzy rozpoznaniami śledzenie małych fragmentów obrazu, okresowa rekalibracja. Wyszukiwanie znaczników przede wszystkim w trybie przedmiotów.
-- Przyciski i wyniki bezpośrednio na obrazie kamery. Stabilizacja pozycji, histereza, blokada celu przez 2,8 s po utracie wykrycia i zamrożenie przycisku na czas dotyku. Zmiana celu wymaga kilku potwierdzeń; chwilowa utrata jednego z dwóch żetonów nie od razu zmienia kombinację.
-- W stopce wyświetlany jest czas analizy ostatniej klatki w ms, a nie liczba FPS kamery.
-- Zmieniony klucz cache PWA. Jeśli widzisz starą wersję, zamknij wszystkie karty gry, ponownie otwórz i odśwież. Nie usuwaj danych witryny, jeśli chcesz zachować stan.
-
-## Testy i ograniczenia
-Testy Node: wszystkie cztery ścieżki silnika, 21 markerów z obrotem, pięć wycinków oryginalnej mapy, trzy przesunięcia kamery i utrata obrazu. W osobnym wątku na komputerze: ponowne rozpoznanie cyfrowych wycinków 167-301 ms, lokalne śledzenie 3-10 ms. Test Chromium (390 × 844, wirtualny obraz z mapy, wątek worker z danymi osadzonymi na potrzeby testu): pojawienie się przycisku Wizja 17 na obrazie, jego utrzymanie po 800 ms zasłonięcia oraz prawidłowe wykonanie akcji i zamknięcie kamery. Brak błędów JS w tym teście. Środowisko blokowało nawigację HTTP, dlatego nie testowano rzeczywistego wdrożenia przez HTTPS i service workera na GitHub Pages. Nie wykonano testu na fizycznym telefonie i nie gwarantujemy konkretnej liczby FPS. Białe i powtarzalne fragmenty, rozmycie, zasłonięcie rysunku i zbyt duże zbliżenie mogą utrudniać rozpoznawanie. Dwie kombinacje wymagają widoczności znaczników i ilustracji. W razie problemów sprawdź wersję na ekranie, model telefonu, przeglądarkę oraz czas analizy w ms. Kamera i dane rozpoznawania pozostają lokalne. Część dodatkowych przedmiotów pozostaje rezerwą na przyszłe scenariusze.
+## Testy
+`node test-engine.js`, `node test-mana.js`, `node test-ar.js` zakończyły się poprawnie. Dodatkowo rozpoznanie lokalnych obszarów pracowni sprawdzono na 12 syntetycznych obrazach ze znacznikami w czterech orientacjach (stół, butla z jednym lub dwoma żetonami). Fizyczne urządzenie, rzeczywisty wydruk i płynność kamery nadal wymagają testu. Lokalna nawigacja Chromium w środowisku testowym jest zablokowana (ERR_BLOCKED_BY_ADMINISTRATOR), dlatego nie deklarujemy pełnego testu przeglądarkowego. Pakiet nie został opublikowany na GitHubie.
