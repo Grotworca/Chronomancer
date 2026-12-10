@@ -1,22 +1,27 @@
-# Chronomancer 0.10 - Pracownia Maga
+# Chronomancer 0.11 - Akademia Magów Śledczych
 
-## Aktualizacja
-Rozpakuj ZIP do głównego katalogu repozytorium GitHub Pages, nadpisując poprzednie pliki. Otwórz stronę na telefonie przez HTTPS. Wersja 0.10 ma nowy klucz zapisu (poprzedni zapis zostaje zachowany lokalnie, ale gra 0.10 zaczyna nowe śledztwo). Wydruk mapy z 0.1/0.3 pozostaje kompatybilny; dodaj planszę pracowni. Wcześniejsze żetony z 0.3 mają te same znaczniki. Nowy arkusz zawiera tylko 8 używanych przedmiotów. Druk 100%.
+Pełna pierwsza misja szkoleniowa na dotychczasowej mapie 01: Klątwa nad rzeką. 13 rozdziałów z fabułą, zadaniami, opcjonalnymi wskazówkami i odblokowywaniem mechanik. Samouczek jest domyślną kampanią; poprzednia swobodna misja pozostaje w kodzie regresji, nie jest dostępna z menu tej wersji.
 
-## Rozgrywka
-Misja otwiera się po dotknięciu jej tytułu. Grymuar: wybierz zaklęcie lub Weź, a kamera otworzy się automatycznie. Szukaj ech oraz Użyj żetonu to pozostałe działania na mapie. Wszystkie akcje na obiektach, w tym poznane czary runiczne i używanie wirtualnej mikstury, korzystają z kamery. W trybie fizycznych przedmiotów umieść jeden zdobyty żeton na celu. Potwierdź przycisk nad obrazem.
+## Instalacja
+Rozpakuj ZIP do katalogu głównego repozytorium GitHub Pages i nadpisz wszystkie pliki. Nowy klucz lokalnego zapisu (chronomancer-pl-v11) rozpoczyna naukę od zera; poprzedni zapis zostaje zachowany. Wersję 0.11 rozpoznasz po nagłówku. Nadal używaj mapy i żetonów/pracowni z 0.10. Nie trzeba drukować nowych komponentów. W razie starej wersji odśwież stronę po zakończeniu wdrożenia.
 
-### Pracownia
-Stół: połóż jeden zdobyty żeton w polu PRZEDMIOT, pokaż kamerze znacznik stołu oraz żeton i potwierdź badanie. Księga odkrywa drugą recepturę i Pieczęć portalu; fiolka jest zużywana i daje wirtualną Esencję osadu; kryształ daje do 4 many (jeśli mana nie jest pełna). Półka jest miejscem fizycznego przechowywania; nie trzeba jej skanować. Butla: wybierz odkrytą recepturę, ustaw parametry, opcjonalnie wybierz wirtualny składnik z Torby. Połóż fizyczne składniki w polach butli. Kamera musi widzieć znacznik butli i potrzebne żetony, nie całą kartkę. Potwierdź warzenie. Nieudana próba nie zużywa składników.
+## Samouczek bez spoilerów
+Zacznij od Oględzin i Wizji, czytaj aktualny list od Rady, szukaj rozwiązania na mapie. Wskazówki z konkretnymi numerami są dostępne po kliknięciu. Po spełnieniu celu rozdziału kamera lub wynik akcji wyświetla informację o nowym rozdziale. Kolejne narzędzia pojawiają się w grymuarze i menu dopiero, gdy są potrzebne. Pierwsze dwa rozdziały nie zużywają many. Od trzeciego działa zwykły limit 8, rytuał +5 i opcjonalny test nieskończonej many. Przez cały samouczek używaj kamery do działań na mapie i pracowni. Kronika zapisuje dowody. Samouczek celowo wymaga alchemicznej ścieżki ratowania owiec, aby nauczyć wszystkich kluczowych mechanik.
 
-### Przykłady testowe (spoilery)
-- Prawda 02, Identyfikacja 04, Cofnięcie czasu 15, Myśli 09, Oględziny 06 i 21. Chronologia 06,21,15,02.
-- Wizja 17 (przepis), Weź 08 (woda), Weź 10 (srebrnik). W pracowni wybierz Antidotum, średnia temperatura, mieszanie w lewo, moc 1. Dwa żetony w butli. Użyj zdobytego antidotum na 02.
-- Weź 17 (księga), zbadaj na stole. Weź 16 (fiolka), zbadaj na stole. Weź 08 lub 12 (woda). Wybierz Eliksir oczyszczenia, niską temperaturę, mieszanie w prawo, moc 2, wirtualną Esencję osadu i fizyczną wodę w butli. Użyj wirtualnego eliksiru z Torby na 04; usuwa osad, nie odczarowuje owiec.
-- Odczyt lub Identyfikacja 20: odkrywa Odczarowanie i Uwięzienie. Odczarowanie 18 otwiera skrzynię; Odczarowanie 02 wymaga Prawdy 02. Uwięzienie 15 wymaga dowodu winy. Pieczęć portalu (z księgi) 13 wymaga dowodu więzi, np. Więź 13.
-- Weź 22 (złoto), złoto na 07 (klucz), klucz na 18, Weź 18 (antidotum), antidotum na 02. Alternatywa: woda na 21 po dowodach skażenia i winy.
-- Raport: 02,04,15,09. Musi być poprawna chronologia i uratowane ofiary.
-- Rytuał odnowy z 0.9 bez zmian, tryb testowy domyślnie włączony.
+## Przejście testowe (spoilery)
+1. Wizja 01 + Oględziny 02.
+2. Prawda 02.
+3. Identyfikacja 04 + Oględziny 16.
+4. Weź 16; Pracownia, żeton fiolki na polu stołu; zbadaj, uzyskasz wirtualną esencję.
+5. Cofnięcie czasu 06, 21, 15 (kolejność odkryć dowolna).
+6. Czas: 06,21,15,02; zatwierdź.
+7. Echo głosu 07 + Myśli 09 lub Wizja 17.
+8. Weź 10 i 08 (lub 12); w pracowni wybierz Antidotum, fizyczne żetony ziół i wody w butli, temperatura średnia, mieszanie w lewo, moc 1.
+9. Użyj fizycznego żetonu antidotum na 02.
+10. Odczyt 20, Uwięzienie 15.
+11. Szukaj ech: powyżej i na prawo od 06; Więź 13; Weź 17, zbadaj księgę na stole; Pieczęć portalu 13.
+12. Weź wodę z drugiego źródła (08 lub 12); w pracowni Eliksir oczyszczenia, fizyczna woda + wirtualna esencja osadu, temperatura niska, mieszanie w prawo, moc 2. Torba: użyj eliksiru na 04.
+13. Raport: 02,04,15,09. Rada przyznaje tytuł Maga Śledczego.
 
 ## Testy
-`node test-engine.js`, `node test-mana.js`, `node test-ar.js` zakończyły się poprawnie. Dodatkowo rozpoznanie lokalnych obszarów pracowni sprawdzono na 12 syntetycznych obrazach ze znacznikami w czterech orientacjach (stół, butla z jednym lub dwoma żetonami). Fizyczne urządzenie, rzeczywisty wydruk i płynność kamery nadal wymagają testu. Lokalna nawigacja Chromium w środowisku testowym jest zablokowana (ERR_BLOCKED_BY_ADMINISTRATOR), dlatego nie deklarujemy pełnego testu przeglądarkowego. Pakiet nie został opublikowany na GitHubie.
+`node test-tutorial.js` (trzy kompletne przejścia, obydwa źródła wody, obydwa sposoby poznania receptury, normalna i nieskończona mana, blokady, błędna chronologia i parametry alchemii); `node test-ui.js` (renderowanie wszystkich rozdziałów w symulowanym DOM, ukrycie niedostępnych funkcji); `node test-engine.js`, `node test-ar.js`, `node test-mana.js` (regresja silnika, syntetyczne znaczniki, 1000 kręgów runicznych). Wszystkie zaliczone. Nie przeprowadzono w tym wydaniu pełnego testu rzeczywistej kamery, fizycznych żetonów ani telefonu; czas i poziom trudności wymagają playtestu. Nie zmieniano technologii rozpoznawania obrazu. Pakiet nie został opublikowany na GitHubie.

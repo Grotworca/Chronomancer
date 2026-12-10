@@ -1,6 +1,6 @@
 /* All vision CPU work runs here, never on the UI thread. One frame in flight. */
 'use strict';
-importScripts('ar-data.js?v=10','ar-tracker.js','natural-tracker.js');
+importScripts('ar-data.js?v=11','ar-tracker.js','natural-tracker.js');
 const D=self.ARData,T=self.ARTracker,N=self.NaturalTracker;
 let ref=null,prior=null,lastAbsolute=0,lastFull=0,frameNo=0;
 fetch('assets/map-features.json').then(r=>{if(!r.ok)throw Error('Brak danych mapy');return r.json()}).then(r=>{ref=N.indexReference(r);postMessage({type:'ready'});}).catch(e=>postMessage({type:'error',message:e.message}));
