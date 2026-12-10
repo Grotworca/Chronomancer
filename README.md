@@ -1,27 +1,32 @@
-# Chronomancer 0.11 - Akademia Magów Śledczych
+# Chronomancer 0.12 - Trzynaste uderzenie
 
-Pełna pierwsza misja szkoleniowa na dotychczasowej mapie 01: Klątwa nad rzeką. 13 rozdziałów z fabułą, zadaniami, opcjonalnymi wskazówkami i odblokowywaniem mechanik. Samouczek jest domyślną kampanią; poprzednia swobodna misja pozostaje w kodzie regresji, nie jest dostępna z menu tej wersji.
+Statyczna aplikacja PWA na GitHub Pages. Wgraj zawartość ZIP do katalogu głównego repozytorium i nadpisz pliki. Kamera wymaga HTTPS. Nowy zapis ma osobny klucz, poprzedni zapis nie jest kasowany.
 
-## Instalacja
-Rozpakuj ZIP do katalogu głównego repozytorium GitHub Pages i nadpisz wszystkie pliki. Nowy klucz lokalnego zapisu (chronomancer-pl-v11) rozpoczyna naukę od zera; poprzedni zapis zostaje zachowany. Wersję 0.11 rozpoznasz po nagłówku. Nadal używaj mapy i żetonów/pracowni z 0.10. Nie trzeba drukować nowych komponentów. W razie starej wersji odśwież stronę po zakończeniu wdrożenia.
+## Wydruki
+Druk A4 poziomo, 100%. Nowa mapa Wroniego Brodu (`assets/mapa-a4.pdf`), nowa pracownia (`assets/pracownia-a4.pdf`), nowe żetony i trzy karty wiedzy (`assets/zetony-przedmioty-a4.pdf`). Nie używaj starych map ani pracowni. Wytnij sześć przedmiotów i trzy karty. Karty trzymaj zakryte do odkrycia. Znaczniki i ich białe marginesy muszą pozostać widoczne. Żetony w puli nie są własnością gracza, dopóki aplikacja nie potwierdzi zdobycia. Zdobyte kładź na półce; zużyte wracają do puli. Nie trzeba skanować karty wiedzy.
 
-## Samouczek bez spoilerów
-Zacznij od Oględzin i Wizji, czytaj aktualny list od Rady, szukaj rozwiązania na mapie. Wskazówki z konkretnymi numerami są dostępne po kliknięciu. Po spełnieniu celu rozdziału kamera lub wynik akcji wyświetla informację o nowym rozdziale. Kolejne narzędzia pojawiają się w grymuarze i menu dopiero, gdy są potrzebne. Pierwsze dwa rozdziały nie zużywają many. Od trzeciego działa zwykły limit 8, rytuał +5 i opcjonalny test nieskończonej many. Przez cały samouczek używaj kamery do działań na mapie i pracowni. Kronika zapisuje dowody. Samouczek celowo wymaga alchemicznej ścieżki ratowania owiec, aby nauczyć wszystkich kluczowych mechanik.
+## Dlaczego fizyczne elementy
+Pracownia nie jest tylko graficzną reprezentacją torby. Kamera odczytuje układ BADANY / NARZĘDZIE oraz BAZA / DODATEK; kolejność ma znaczenie. Nie ma interfejsu do zastępowania fizycznych żetonów w tych akcjach. Pryzmat jest narzędziem i katalizatorem, nie zużywa się. Esencja cienia istnieje wirtualnie. Karty przechowują parametry procesu i formułę runiczną, które nie są automatycznie podane w grymuarze. Podpowiedź w treści rozdziału jest awaryjną pomocą. Półka jest fizycznym organizatorem (nie skanowana automatycznie).
 
-## Przejście testowe (spoilery)
-1. Wizja 01 + Oględziny 02.
-2. Prawda 02.
-3. Identyfikacja 04 + Oględziny 16.
-4. Weź 16; Pracownia, żeton fiolki na polu stołu; zbadaj, uzyskasz wirtualną esencję.
-5. Cofnięcie czasu 06, 21, 15 (kolejność odkryć dowolna).
-6. Czas: 06,21,15,02; zatwierdź.
-7. Echo głosu 07 + Myśli 09 lub Wizja 17.
-8. Weź 10 i 08 (lub 12); w pracowni wybierz Antidotum, fizyczne żetony ziół i wody w butli, temperatura średnia, mieszanie w lewo, moc 1.
-9. Użyj fizycznego żetonu antidotum na 02.
-10. Odczyt 20, Uwięzienie 15.
-11. Szukaj ech: powyżej i na prawo od 06; Więź 13; Weź 17, zbadaj księgę na stole; Pieczęć portalu 13.
-12. Weź wodę z drugiego źródła (08 lub 12); w pracowni Eliksir oczyszczenia, fizyczna woda + wirtualna esencja osadu, temperatura niska, mieszanie w prawo, moc 2. Torba: użyj eliksiru na 04.
-13. Raport: 02,04,15,09. Rada przyznaje tytuł Maga Śledczego.
+## Playtest (spoilery)
+1. Oględziny 02; Wizja 01.
+2. Prawda 02: animacja utraty cienia.
+3. Identyfikacja 04 i 16.
+4. Weź 16 i 11. Pracownia: odłamek na górnym polu BADANY, pryzmat na dolnym NARZĘDZIE; znacznik 4 widoczny. Zbadaj układ. Otrzymasz wirtualną esencję, oba przedmioty pozostają.
+5. Cofnięcie czasu 06, 21, 15.
+6. Chronologia 06,21,15,02.
+7. Echo głosu 07. Wizja 09 lub 17. Odkryj A01. Wizja 17 odblokowuje również A02.
+8. Weź 08 (lub 12) oraz 10. Użyj butli: rosa w BAZIE (góra), ziele w DODATKU (dół). Zaznacz esencję cienia; niska temperatura, w prawo, moc 2. Pokaż znacznik 5 i oba żetony. Weź żeton nalewki z puli. Opcjonalnie badaj rosę, ziele, nalewkę lub atrament za pomocą pryzmatu na stole.
+9. Nalewka świtu na 02: animacja przywrócenia cienia.
+10. Szukaj ech na lewo od szczeliny 13 (współrzędne 1180,883). Więź 13.
+11. Odczyt 20, weź R01, w Księgach ułóż ᚾ ᛟ ᛞ, zapamiętaj. Pieczęć zmierzchu na 13: animacja zamknięcia szczeliny.
+12. Raport: 02,04,15,24.
 
-## Testy
-`node test-tutorial.js` (trzy kompletne przejścia, obydwa źródła wody, obydwa sposoby poznania receptury, normalna i nieskończona mana, blokady, błędna chronologia i parametry alchemii); `node test-ui.js` (renderowanie wszystkich rozdziałów w symulowanym DOM, ukrycie niedostępnych funkcji); `node test-engine.js`, `node test-ar.js`, `node test-mana.js` (regresja silnika, syntetyczne znaczniki, 1000 kręgów runicznych). Wszystkie zaliczone. Nie przeprowadzono w tym wydaniu pełnego testu rzeczywistej kamery, fizycznych żetonów ani telefonu; czas i poziom trudności wymagają playtestu. Nie zmieniano technologii rozpoznawania obrazu. Pakiet nie został opublikowany na GitHubie.
+Opcjonalna A02: z drugiego źródła rosy i pryzmatu przygotuj Atrament cieni: wysoka temperatura, lewo, moc 1. Pryzmat pozostaje, rosa zostaje zużyta. Użyj atramentu na 24 przed raportem, aby uzyskać dodatkowy dowód. Możesz powrócić do księgi lub pracowni pomiędzy etapami. Nieudana próba nie zużywa składników.
+
+## Architektura scenariuszy
+Mapa i współrzędne są wspólne, odpowiedzi zaklęć zależą od `state.mission` i `scenarioEvents` (engine.js). Misja 01 jest kompletna. Misja 02 ma trzy demonstracyjne odpowiedzi dla tych samych celów, ale nie jest grywalna ani odblokowana. Pełny drugi scenariusz wymaga nowych etapów, reguł i dowodów. Oględziny obiektów opisują stałe elementy mapy. Stan misji zapisuje się lokalnie. Menu misji pojawia się przy uruchomieniu, postęp można wznowić. Tekst rozdziału pod ikoną dokumentu; ustawienia pod kołem zębatym. Zaklęcia otwierają kamerę bez pośredniego menu. Zachowano kręgi runiczne Match-3 i manę testową (od rozdziału 3).
+
+## Testy i ograniczenia
+`node test-engine.js`, `node test-mana.js`, `node test-workshop.js`, `node test-ui.js`.
+Dwa pełne przejścia silnika (normalna i testowa mana), opcjonalny atrament, błędna kolejność, zły parametr, różne odpowiedzi scenariuszowe. 1000 układów rytuału. Rozpoznawanie sześciu cyfrowych wycinków nowej mapy oraz pięciu cyfrowych kompozycji rzeczywistych wydruków pracowni i żetonów. Test UI przez symulację DOM, nie na telefonie. Chromium zablokował lokalny adres; nie potwierdzono animacji, FPS ani wykrywania wydruku na fizycznym urządzeniu. Animacje są programowe na Canvas, z pozycjonowaniem względem obrazu, nie plikami GIF. Nie ma pełnej animacji 3D ani fizycznego silnika. Mapa ma nową, uproszczoną wektorową grafikę prototypową.
