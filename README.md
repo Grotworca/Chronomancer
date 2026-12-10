@@ -1,4 +1,4 @@
-# Chronomancer 0.12 - Trzynaste uderzenie
+# Chronomancer 0.12.1 - Trzynaste uderzenie
 
 Statyczna aplikacja PWA na GitHub Pages. Wgraj zawartość ZIP do katalogu głównego repozytorium i nadpisz pliki. Kamera wymaga HTTPS. Nowy zapis ma osobny klucz, poprzedni zapis nie jest kasowany.
 
@@ -30,3 +30,6 @@ Mapa i współrzędne są wspólne, odpowiedzi zaklęć zależą od `state.missi
 ## Testy i ograniczenia
 `node test-engine.js`, `node test-mana.js`, `node test-workshop.js`, `node test-ui.js`.
 Dwa pełne przejścia silnika (normalna i testowa mana), opcjonalny atrament, błędna kolejność, zły parametr, różne odpowiedzi scenariuszowe. 1000 układów rytuału. Rozpoznawanie sześciu cyfrowych wycinków nowej mapy oraz pięciu cyfrowych kompozycji rzeczywistych wydruków pracowni i żetonów. Test UI przez symulację DOM, nie na telefonie. Chromium zablokował lokalny adres; nie potwierdzono animacji, FPS ani wykrywania wydruku na fizycznym urządzeniu. Animacje są programowe na Canvas, z pozycjonowaniem względem obrazu, nie plikami GIF. Nie ma pełnej animacji 3D ani fizycznego silnika. Mapa ma nową, uproszczoną wektorową grafikę prototypową.
+
+## Poprawka 0.12.1
+Usunięto przeliczenie współrzędnych ze starej mapy. Dodatkowa skala wyszukiwania w razie utraty rejestracji, natychmiastowy wybór po dotknięciu przy świeżej pozycji, diagnostyka rozpoznania mapy/celu. Zapis wersji 0.12 i wydruki bez zmian.
