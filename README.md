@@ -1,55 +1,34 @@
-# Chronomancer 0.12.5 - Trzynaste uderzenie
+# Chronomancer 0.12.6 - Węzły dowodów
 
-Statyczna aplikacja PWA na GitHub Pages. Wgraj zawartość ZIP do katalogu głównego repozytorium i nadpisz pliki. Kamera wymaga HTTPS. Zapis wersji 0.12.3 jest kompatybilny. Nie trzeba resetować śledztwa.
+Kompletna statyczna aplikacja na GitHub Pages. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz wszystkie pliki. Kamera wymaga HTTPS. Wersja 0.12.6 ma osobny zapis (`chronomancer-pl-v126`), ponieważ stare stany rozdziałów nie zawierają nowych obowiązkowych dowodów. Dawny zapis nie jest usuwany, lecz nowe śledztwo rozpoczyna się od początku.
 
 ## Wydruki
-Druk A4 poziomo, 100%. Mapa Wroniego Brodu z białymi numerami na czarnych kołach (`assets/mapa-a4.pdf`), nowa pracownia (`assets/pracownia-a4.pdf`), nowe żetony i trzy karty wiedzy (`assets/zetony-przedmioty-a4.pdf`). Użyj dotychczasowej mapy 0.12.3; nie drukuj jej ponownie. Pracownia i żetony z 0.12 pozostają kompatybilne. Wytnij sześć przedmiotów i trzy karty. Karty trzymaj zakryte do odkrycia. Znaczniki i ich białe marginesy muszą pozostać widoczne. Żetony w puli nie są własnością gracza, dopóki aplikacja nie potwierdzi zdobycia. Zdobyte kładź na półce; zużyte wracają do puli. Nie trzeba skanować karty wiedzy.
+Dotychczasowe wydruki pozostają bez zmian: mapa z białymi numerami na czarnych kołach (0.12.3), pracownia i żetony/karty (0.12). Pliki znajdują się także w `assets/`. Odczyt numerów oraz znaczniki pracowni i przedmiotów nie zostały zmienione. Na stole i w butli górne i dolne pole mają osobne role. Pryzmat jest narzędziem i katalizatorem, esencja jest wirtualna. Karty wiedzy pozostają zakryte do odkrycia.
 
-## Dlaczego fizyczne elementy
-Pracownia nie jest tylko graficzną reprezentacją torby. Kamera odczytuje układ BADANY / NARZĘDZIE oraz BAZA / DODATEK; kolejność ma znaczenie. Nie ma interfejsu do zastępowania fizycznych żetonów w tych akcjach. Pryzmat jest narzędziem i katalizatorem, nie zużywa się. Esencja cienia istnieje wirtualnie. Karty przechowują parametry procesu i formułę runiczną, które nie są automatycznie podane w grymuarze. Podpowiedź w treści rozdziału jest awaryjną pomocą. Półka jest fizycznym organizatorem (nie skanowana automatycznie).
+## Zmiany
+- 12 rozdziałów z dodatkowymi poszlakami, próbami kontrolnymi, połączeniami i zadaniami. Nie wystarczy pojedynczy czar, by przejść do następnego rozdziału.
+- Rysuj znak: odtwórz wzorzec palcem na planszy punktów. Możesz wykonać kilka ruchów, w obu kierunkach. Nie ma limitu czasu. Pierwszy znak to odwrócone słońce (romb z dolnym promieniem); drugi to znak zamknięcia (dwa pionowe boki i przekątne). Wzorce są widoczne po odkryciu ich w fabule.
+- Połączenia: wpisz dwa numery, np. 14+18. Kolejność dowolna. Połączenie musi być zgodne z poszlakami i aktualnym etapem. Błędne próby nic nie kosztują. Zatwierdzone związki są w Kronice i w zakładce Połączenia.
+- Żadna akcja nie jest domyślnie aktywna. Wybierz kafelek, kamera rozpoznaje numer i czeka na dotknięcie obrazu. Złoty krąg pozostaje bez zmian. Fizyczne przedmioty wymagają potwierdzenia. Identyczne powtórzenie czaru jest darmowe.
+- Wyniki mają większe fragmenty aktualnej mapy (260 × 220 px źródłowo, do 340 px szerokości w oknie; wcześniej nakładka miała limit 150 px). Wynik jest stały aż do DALEJ. Nakładki są animowane na obrazie kamery i w samym oknie wyniku (SVG/CSS): cień, pieczęć, echo czasu, przepływ energii, skan magiczny. Nie są to filmy ani pełne animacje 3D. Animacja w oknie nie zależy od dalszego śledzenia mapy. Przy systemowym ograniczeniu ruchu część animacji zostaje wyłączona.
+- Przed warzeniem A01 wykonaj osobno dwie próby jakości (rosa + pryzmat oraz ziele + pryzmat na stole). Parametry według karty. Nieudana próba nie zużywa składników.
 
-## Playtest (spoilery)
-1. Oględziny 02; Wizja 01.
-2. Prawda 02: animacja utraty cienia.
-3. Identyfikacja 04 i 16.
-4. Weź 16 i 11. Pracownia: odłamek na górnym polu BADANY, pryzmat na dolnym NARZĘDZIE; znacznik 4 widoczny. Zbadaj układ. Otrzymasz wirtualną esencję, oba przedmioty pozostają.
-5. Cofnięcie czasu 06, 21, 15.
-6. Chronologia 06,21,15,02.
-7. Echo głosu 07. Wizja 09 lub 17. Odkryj A01. Wizja 17 odblokowuje również A02.
-8. Weź 08 (lub 12) oraz 10. Użyj butli: rosa w BAZIE (góra), ziele w DODATKU (dół). Zaznacz esencję cienia; niska temperatura, w prawo, moc 2. Pokaż znacznik 5 i oba żetony. Weź żeton nalewki z puli. Opcjonalnie badaj rosę, ziele, nalewkę lub atrament za pomocą pryzmatu na stole.
-9. Nalewka świtu obok 02 (nie zasłaniaj numeru): animacja przywrócenia cienia.
-10. Szukaj ech na lewo od szczeliny 13 (współrzędne 1180,883). Więź 13.
-11. Odczyt 20, weź R01, w Księgach ułóż ᚾ ᛟ ᛞ, zapamiętaj. Pieczęć zmierzchu na 13: animacja zamknięcia szczeliny.
-12. Raport: 02,04,15,24.
+## Ścieżka testowa (spoilery)
+1. Oględziny 02 i 03; Wizja 01.
+2. Prawda 02 i 19; Rysuj znak: odwrócone słońce, odtwórz wzorzec i zapisz.
+3. Identyfikacja 04, 16, 11. Od tego rozdziału dostępny rytuał +5 many.
+4. Weź 16 i 11; na stole BADANY: odłamek, NARZĘDZIE: pryzmat; Zbadaj układ. Połączenia 04+16.
+5. Cofnięcie czasu 06, 21, 15, 14 i 18.
+6. Chronologia 06 → 21 → 15 → 02. Połączenia 14+18 i 06+21.
+7. Echo głosu 07, Oględziny 24, Połączenia 07+24, Wizja 17 (A01 i A02; alternatywnie Wizja 09 tylko A01).
+8. Weź 08 (lub 12), 10. Stół: rosa + pryzmat, osobno ziele + pryzmat. Butla: BAZA rosa, DODATEK ziele, wirtualna esencja, niska temperatura, prawo, moc 2. Uwarz i pobierz fizyczny żeton nalewki.
+9. Nalewka obok 02; po użyciu Oględziny 02 i Prawda 02.
+10. Szukaj ech na lewo od szczeliny 13 (1180,883). Więź 13 i 04; Połączenia 04+13.
+11. Odczyt 20; Rysuj znak: znak zamknięcia. Księgi R01: ᚾ ᛟ ᛞ. Pieczęć zmierzchu 13; Więź 13 po zamknięciu.
+12. Połączenia 01+15 i 02+13. Raport 02,04,15,24.
 
-Opcjonalna A02: z drugiego źródła rosy i pryzmatu przygotuj Atrament cieni: wysoka temperatura, lewo, moc 1. Pryzmat pozostaje, rosa zostaje zużyta. Użyj atramentu na 24 przed raportem, aby uzyskać dodatkowy dowód. Możesz powrócić do księgi lub pracowni pomiędzy etapami. Nieudana próba nie zużywa składników.
+Opcjonalnie A02: z drugiego źródła rosy i pryzmatu, wysoka temperatura, lewo, moc 1, bez esencji. Użyj atramentu na 24 przed raportem.
 
-## Architektura scenariuszy
-Mapa i współrzędne są wspólne, odpowiedzi zaklęć zależą od `state.mission` i `scenarioEvents` (engine.js). Misja 01 jest kompletna. Misja 02 ma trzy demonstracyjne odpowiedzi dla tych samych celów, ale nie jest grywalna ani odblokowana. Pełny drugi scenariusz wymaga nowych etapów, reguł i dowodów. Oględziny obiektów opisują stałe elementy mapy. Stan misji zapisuje się lokalnie. Menu misji pojawia się przy uruchomieniu, postęp można wznowić. Tekst rozdziału pod ikoną dokumentu; ustawienia pod kołem zębatym. Zaklęcia otwierają kamerę bez pośredniego menu. Zachowano kręgi runiczne Match-3 i manę testową (od rozdziału 3).
-
-## Testy i ograniczenia
-`node test-engine.js`, `node test-mana.js`, `node test-workshop.js`, `node test-ui.js`.
-Dwa pełne przejścia silnika (normalna i testowa mana), opcjonalny atrament, błędna kolejność, zły parametr, różne odpowiedzi scenariuszowe. 1000 układów rytuału. Rozpoznawanie sześciu cyfrowych wycinków nowej mapy oraz pięciu cyfrowych kompozycji rzeczywistych wydruków pracowni i żetonów. Test UI przez symulację DOM, nie na telefonie. Chromium zablokował lokalny adres; nie potwierdzono animacji, FPS ani wykrywania wydruku na fizycznym urządzeniu. Animacje są programowe na Canvas, z pozycjonowaniem względem obrazu, nie plikami GIF. Nie ma pełnej animacji 3D ani fizycznego silnika. Mapa ma nową, uproszczoną wektorową grafikę prototypową.
-
-
-## Aktualizacja 0.12.3 - rozpoznawanie liczb
-Z mapy usunięto wszystkie techniczne znaczniki. Numery 01–24 mają białe cyfry na czarnym kole z jasnym konturem; średnica nominalna wzrosła o 20% względem pierwotnego pola. Czytnik cyfr w Web Workerze analizuje lokalny obszar kręgu, wykrywa ciemne pola, kompensuje ich zniekształcenie eliptyczne i dopasowuje rzeczywiste kształty cyfr, ograniczając wynik do 24 znanych numerów. Nie wymaga połączenia z internetowym OCR. Zwykłe zaklęcia i Weź wyzwalają się na pierwszym zaakceptowanym odczycie. Dla przedmiotów połóż żeton obok numeru (nie na nim), utrzymując oba elementy w kadrze. Pracownia zachowuje dotychczasowe znaczniki i reguły. Dla ukrytych ech pozostaje alternatywne rozpoznawanie ilustracji. Zapis 0.12 jest kompatybilny.
-
-Testy cyfrowe: 144/144 i 192/192 prawidłowych rozpoznań (różne skale, obroty, perspektywa, jasność, szum, rozmycie). Testy fizycznych żetonów były symulacjami obrazu; nie wykonano testu na rzeczywistym telefonie. Nie jest to gwarancja odczytu ani latencji poniżej 1 s w rzeczywistych warunkach.
-
-## Aktualizacja 0.12.4 - świadome rzucanie czarów
-- Dwa segmentowane, powoli obracające się w przeciwnych kierunkach okręgi; środek pozostaje pusty. Pierwsze rozpoznanie liczby rozświetla krąg na złoto. Dotknięcie obrazu kamery wykonuje wybraną akcję. Nie ma automatycznego rzucania zaklęć. Krótki margines utraty odczytu: 650 ms dla numerów; dotychczasowy margines dla przedmiotów i pracowni.
-- Duże nieruchome okno wyniku w widoku kamery. Treść przewijana wewnątrz, przycisk DALEJ zawsze widoczny. Rozpoznawanie innych celów, utrata obrazu i przycisk powrotu nie zamykają wyniku. DALEJ kontynuuje skanowanie albo wraca do grymuaru po odblokowaniu następnego rozdziału.
-- Pamięć odpowiedzi zaklęć według misji, akcji, celu i rzeczywistego efektu. Powtórzenie identycznej odpowiedzi (także braku echa) jest darmowe, również przy zerowej manie. Nowa odpowiedź fabularna zużywa standardowy koszt raz; np. Prawda po odzyskaniu cienia, Więź po zamknięciu szczeliny. Historyczne echa pozostają niezmienione. Ponowna Pieczęć nie zużywa many.
-- Nie zmieniono mapy, czytnika liczb ani znaczników przedmiotów.
-
-Testy 0.12.4: `node test-camera-action.js`, `node test-repeat-mana.js`, `node test-engine.js`, `node test-ui.js`, `node test-mana.js`, `node test-workshop.js`. Dodatkowo Chromium z symulowanym obrazem kamery i odpowiedziami workera: widok 390×844 oraz 844×390, dotknięcie, utrzymanie wyniku po utracie celu i przycisk DALEJ w obrębie ekranu. Nie testowano na fizycznym telefonie.
-
-## Aktualizacja 0.12.5 - nauka w terenie
-Nowa fabuła: sfałszowane polecenie Rady, kurier wykonujący nieświadomie część planu, skradziony cień jako źródło energii przejścia pod murami. Mentorka Irena prowadzi adepta przez zapieczętowane formuły polowego grymuaru. Każdy z 12 rozdziałów uzasadnia odblokowanie funkcji zdobytymi dowodami. Komunikat o odblokowaniu zawiera uzasadnienie, treść rozdziału jest dostępna pod ikoną dokumentu. Nowe rozdziały po akcji w kamerze pokazują instrukcję po DALEJ. Zmiany tekstu nie powodują ponownego kosztu many dla znanych, niezmienionych efektów; rzeczywiście zmienione wyniki fabularne nadal kosztują manę.
-
-Pracownia ma dwie lekcje z diagramem zgodnym z wydrukiem (góra/dół), przy rozdziale 4 i 8. W rozdziale 4 zabierz 16 i 11, umieść odłamek na górnym polu BADANY, pryzmat na dolnym NARZĘDZIE, pokaż znacznik KAMERA i oba żetony. Kliknij Zbadaj na obrazie. Wirtualna esencja jest w torbie, fizyczne elementy wracają na półkę. W rozdziale 8 weź kartę A01, rosę z 08 lub 12 i ziele 10; ułóż rosę u góry butli, ziele u dołu, zaznacz wirtualną esencję i nastaw parametry z karty. Pokaż znacznik butli i oba żetony, kliknij Uwarz. Zużyte składniki wracają do puli; pobierz żeton nalewki. W kolejnych rozdziałach instrukcja jest zwijana. Nie zmieniono wydruków ani algorytmu rozpoznawania cyfr.
-
-Krąg fioletowy i złoty nadal mają dwa obracające się pierścienie z pustym środkiem. Przy rozpoznaniu złote segmenty zmieniają grubość, podział, promienie i kierunek obrotu oraz emitują 18 animowanych iskier na zewnątrz. Aktywacja pozostaje ręczna, wynik do DALEJ. Nie zmieniono częstotliwości skanowania.
-
-Testy 0.12.5: `node test-story-update.js`, `node test-ui.js`, `node test-engine.js`, `node test-repeat-mana.js`, `node test-camera-action.js`, `node test-mana.js`, `node test-workshop.js`. Testy silnika, symulowanego interfejsu i wywołań Canvas, bez pomiarów FPS i bez fizycznego telefonu. Zapis 0.12 jest kompatybilny; dla nowej historii od początku wybierz reset w ustawieniach.
+## Testy
+`node test-engine.js`, `node test-story-update.js`, `node test-ui.js`, `node test-camera-action.js`, `node test-repeat-mana.js`, `node test-mana.js`, `node test-workshop.js`.
+Dwa pełne przejścia: 45 udanych działań z maną testową, 49 z normalną maną i czterema rytuałami. Testy blokad rozdziałów, błędnych połączeń, błędnego rysunku, kolejności składników, nieodkrytych run, powtórzeń czarów oraz 1000 układów rytuału. Testy Chromium z osadzonym interfejsem: rysowanie ruchem wskaźnika, połączenie 16+4, jawny wybór akcji, animowane okno wyniku. Nie przeprowadzono ponownego testu fizycznej kamery ani telefonu. Animacje i płynność rzeczywistej kamery należy zweryfikować podczas playtestu.

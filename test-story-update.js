@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),G=require('./engine'),D=require('./ar-data.json'),T=require('./ar-tracker');
 // Verify narrative reasons travel with real unlocks and old editorial text is not charged twice.
-let s=G.initial();let o=G.execute(s,'inspect','02');s=o.state;o=G.execute(s,'vision','01');s=o.state;assert(o.result.lesson.why.includes('Dziennik'));assert(G.allowed(s,'truth'));assert(!G.allowed(s,'identify'));
+let s=G.initial();let o=G.execute(s,'inspect','02');s=o.state;o=G.execute(s,'vision','01');s=o.state;assert(!o.result.lesson);o=G.execute(s,'inspect','03');s=o.state;assert(o.result.lesson.why.includes('Dziennik'));assert(G.allowed(s,'truth'));assert(!G.allowed(s,'identify'));
 s=G.initial();s.tutorial.stage=10;s.mana=0;s.seen['vision:01']={title:'Ukryty dziennik',text:'Dzwon wybił trzynastą godzinę. Strażnik zamarł, a jego cień odpłynął pod mur.'};o=G.execute(s,'vision','01');assert(o.result.ok&&o.result.cached);assert.equal(o.state.mana,0);assert(o.result.text.includes('podszywającej'));
 assert(G.lessons.every(l=>l.why&&l.brief.includes('Irena:')));
 // Isolated Canvas rendering: exactly two rotating ring groups, reversed signs, extra sparks only when locked.
