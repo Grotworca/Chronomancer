@@ -8,5 +8,5 @@ ar.testTap();assert.deepEqual(calls,[['vision','02']]);assert.equal(s.mana,7);as
 now+=10000;ar.testReceive('01');ar.testTap();ar.close();assert.equal(calls.length,1);assert(!els.get('#ar-result').hidden);assert(ar.isOpen());
 els.get('#ar-next').onclick();assert(els.get('#ar-result').hidden);assert.equal(ar.testCandidate(),undefined);ar.testTap();assert.equal(calls.length,1);
 ar.testReceive('02');ar.testTap();assert.equal(calls.length,2);assert.equal(s.mana,7);assert(els.get('#ar-result').innerHTML.includes('0 many'));els.get('#ar-next').onclick();
-ar.testReceive('01',false);ar.testTap();assert.equal(calls.length,2);ar.testReceive('01');now+=651;ar.testTap();assert.equal(calls.length,2);ar.testReceive('01');ar.testTap();assert.equal(calls.length,3);assert(els.get('#ar-result').innerHTML.includes('Ukryty dziennik'));
+ar.testReceive('01',false);ar.testTap();assert.equal(calls.length,2);ar.testReceive('01');now+=651;ar.testTap();assert.equal(calls.length,2);ar.testReceive('01');ar.testTap();assert.equal(calls.length,3);assert(els.get('#ar-result').innerHTML.includes('List zza pieczęci'));
 console.log('First-frame lock, manual tap, persistent result, explicit NEXT, free repeat, stale/off-axis target rejection: passed.');

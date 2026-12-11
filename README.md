@@ -1,4 +1,4 @@
-# Chronomancer 0.12.4 - Trzynaste uderzenie
+# Chronomancer 0.12.5 - Trzynaste uderzenie
 
 Statyczna aplikacja PWA na GitHub Pages. Wgraj zawartość ZIP do katalogu głównego repozytorium i nadpisz pliki. Kamera wymaga HTTPS. Zapis wersji 0.12.3 jest kompatybilny. Nie trzeba resetować śledztwa.
 
@@ -44,3 +44,12 @@ Testy cyfrowe: 144/144 i 192/192 prawidłowych rozpoznań (różne skale, obroty
 - Nie zmieniono mapy, czytnika liczb ani znaczników przedmiotów.
 
 Testy 0.12.4: `node test-camera-action.js`, `node test-repeat-mana.js`, `node test-engine.js`, `node test-ui.js`, `node test-mana.js`, `node test-workshop.js`. Dodatkowo Chromium z symulowanym obrazem kamery i odpowiedziami workera: widok 390×844 oraz 844×390, dotknięcie, utrzymanie wyniku po utracie celu i przycisk DALEJ w obrębie ekranu. Nie testowano na fizycznym telefonie.
+
+## Aktualizacja 0.12.5 - nauka w terenie
+Nowa fabuła: sfałszowane polecenie Rady, kurier wykonujący nieświadomie część planu, skradziony cień jako źródło energii przejścia pod murami. Mentorka Irena prowadzi adepta przez zapieczętowane formuły polowego grymuaru. Każdy z 12 rozdziałów uzasadnia odblokowanie funkcji zdobytymi dowodami. Komunikat o odblokowaniu zawiera uzasadnienie, treść rozdziału jest dostępna pod ikoną dokumentu. Nowe rozdziały po akcji w kamerze pokazują instrukcję po DALEJ. Zmiany tekstu nie powodują ponownego kosztu many dla znanych, niezmienionych efektów; rzeczywiście zmienione wyniki fabularne nadal kosztują manę.
+
+Pracownia ma dwie lekcje z diagramem zgodnym z wydrukiem (góra/dół), przy rozdziale 4 i 8. W rozdziale 4 zabierz 16 i 11, umieść odłamek na górnym polu BADANY, pryzmat na dolnym NARZĘDZIE, pokaż znacznik KAMERA i oba żetony. Kliknij Zbadaj na obrazie. Wirtualna esencja jest w torbie, fizyczne elementy wracają na półkę. W rozdziale 8 weź kartę A01, rosę z 08 lub 12 i ziele 10; ułóż rosę u góry butli, ziele u dołu, zaznacz wirtualną esencję i nastaw parametry z karty. Pokaż znacznik butli i oba żetony, kliknij Uwarz. Zużyte składniki wracają do puli; pobierz żeton nalewki. W kolejnych rozdziałach instrukcja jest zwijana. Nie zmieniono wydruków ani algorytmu rozpoznawania cyfr.
+
+Krąg fioletowy i złoty nadal mają dwa obracające się pierścienie z pustym środkiem. Przy rozpoznaniu złote segmenty zmieniają grubość, podział, promienie i kierunek obrotu oraz emitują 18 animowanych iskier na zewnątrz. Aktywacja pozostaje ręczna, wynik do DALEJ. Nie zmieniono częstotliwości skanowania.
+
+Testy 0.12.5: `node test-story-update.js`, `node test-ui.js`, `node test-engine.js`, `node test-repeat-mana.js`, `node test-camera-action.js`, `node test-mana.js`, `node test-workshop.js`. Testy silnika, symulowanego interfejsu i wywołań Canvas, bez pomiarów FPS i bez fizycznego telefonu. Zapis 0.12 jest kompatybilny; dla nowej historii od początku wybierz reset w ustawieniach.
