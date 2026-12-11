@@ -1,6 +1,6 @@
 /* All vision CPU work runs here, never on the UI thread. One frame in flight. */
 'use strict';
-importScripts('ar-data.js?v=12.3','ar-tracker.js?v=12.3','natural-tracker.js?v=12.3','number-templates.js?v=12.3','number-reader.js?v=12.3');
+importScripts('ar-data.js?v=12.4','ar-tracker.js?v=12.4','natural-tracker.js?v=12.4','number-templates.js?v=12.4','number-reader.js?v=12.4');
 const D=self.ARData,T=self.ARTracker,N=self.NaturalTracker;
 postMessage({type:'ready'});
 let ref=null,prior=null,lastAbsolute=0,lastFull=-Infinity,frameNo=0,misses=0,heavyPass=0;

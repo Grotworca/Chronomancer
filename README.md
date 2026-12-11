@@ -1,9 +1,9 @@
-# Chronomancer 0.12.3 - Trzynaste uderzenie
+# Chronomancer 0.12.4 - Trzynaste uderzenie
 
-Statyczna aplikacja PWA na GitHub Pages. Wgraj zawartość ZIP do katalogu głównego repozytorium i nadpisz pliki. Kamera wymaga HTTPS. Nowy zapis ma osobny klucz, poprzedni zapis nie jest kasowany.
+Statyczna aplikacja PWA na GitHub Pages. Wgraj zawartość ZIP do katalogu głównego repozytorium i nadpisz pliki. Kamera wymaga HTTPS. Zapis wersji 0.12.3 jest kompatybilny. Nie trzeba resetować śledztwa.
 
 ## Wydruki
-Druk A4 poziomo, 100%. Mapa Wroniego Brodu z białymi numerami na czarnych kołach (`assets/mapa-a4.pdf`), nowa pracownia (`assets/pracownia-a4.pdf`), nowe żetony i trzy karty wiedzy (`assets/zetony-przedmioty-a4.pdf`). Wydrukuj nową mapę 0.12.3. Pracownia i żetony z 0.12 pozostają kompatybilne. Wytnij sześć przedmiotów i trzy karty. Karty trzymaj zakryte do odkrycia. Znaczniki i ich białe marginesy muszą pozostać widoczne. Żetony w puli nie są własnością gracza, dopóki aplikacja nie potwierdzi zdobycia. Zdobyte kładź na półce; zużyte wracają do puli. Nie trzeba skanować karty wiedzy.
+Druk A4 poziomo, 100%. Mapa Wroniego Brodu z białymi numerami na czarnych kołach (`assets/mapa-a4.pdf`), nowa pracownia (`assets/pracownia-a4.pdf`), nowe żetony i trzy karty wiedzy (`assets/zetony-przedmioty-a4.pdf`). Użyj dotychczasowej mapy 0.12.3; nie drukuj jej ponownie. Pracownia i żetony z 0.12 pozostają kompatybilne. Wytnij sześć przedmiotów i trzy karty. Karty trzymaj zakryte do odkrycia. Znaczniki i ich białe marginesy muszą pozostać widoczne. Żetony w puli nie są własnością gracza, dopóki aplikacja nie potwierdzi zdobycia. Zdobyte kładź na półce; zużyte wracają do puli. Nie trzeba skanować karty wiedzy.
 
 ## Dlaczego fizyczne elementy
 Pracownia nie jest tylko graficzną reprezentacją torby. Kamera odczytuje układ BADANY / NARZĘDZIE oraz BAZA / DODATEK; kolejność ma znaczenie. Nie ma interfejsu do zastępowania fizycznych żetonów w tych akcjach. Pryzmat jest narzędziem i katalizatorem, nie zużywa się. Esencja cienia istnieje wirtualnie. Karty przechowują parametry procesu i formułę runiczną, które nie są automatycznie podane w grymuarze. Podpowiedź w treści rozdziału jest awaryjną pomocą. Półka jest fizycznym organizatorem (nie skanowana automatycznie).
@@ -36,3 +36,11 @@ Dwa pełne przejścia silnika (normalna i testowa mana), opcjonalny atrament, b�
 Z mapy usunięto wszystkie techniczne znaczniki. Numery 01–24 mają białe cyfry na czarnym kole z jasnym konturem; średnica nominalna wzrosła o 20% względem pierwotnego pola. Czytnik cyfr w Web Workerze analizuje lokalny obszar kręgu, wykrywa ciemne pola, kompensuje ich zniekształcenie eliptyczne i dopasowuje rzeczywiste kształty cyfr, ograniczając wynik do 24 znanych numerów. Nie wymaga połączenia z internetowym OCR. Zwykłe zaklęcia i Weź wyzwalają się na pierwszym zaakceptowanym odczycie. Dla przedmiotów połóż żeton obok numeru (nie na nim), utrzymując oba elementy w kadrze. Pracownia zachowuje dotychczasowe znaczniki i reguły. Dla ukrytych ech pozostaje alternatywne rozpoznawanie ilustracji. Zapis 0.12 jest kompatybilny.
 
 Testy cyfrowe: 144/144 i 192/192 prawidłowych rozpoznań (różne skale, obroty, perspektywa, jasność, szum, rozmycie). Testy fizycznych żetonów były symulacjami obrazu; nie wykonano testu na rzeczywistym telefonie. Nie jest to gwarancja odczytu ani latencji poniżej 1 s w rzeczywistych warunkach.
+
+## Aktualizacja 0.12.4 - świadome rzucanie czarów
+- Dwa segmentowane, powoli obracające się w przeciwnych kierunkach okręgi; środek pozostaje pusty. Pierwsze rozpoznanie liczby rozświetla krąg na złoto. Dotknięcie obrazu kamery wykonuje wybraną akcję. Nie ma automatycznego rzucania zaklęć. Krótki margines utraty odczytu: 650 ms dla numerów; dotychczasowy margines dla przedmiotów i pracowni.
+- Duże nieruchome okno wyniku w widoku kamery. Treść przewijana wewnątrz, przycisk DALEJ zawsze widoczny. Rozpoznawanie innych celów, utrata obrazu i przycisk powrotu nie zamykają wyniku. DALEJ kontynuuje skanowanie albo wraca do grymuaru po odblokowaniu następnego rozdziału.
+- Pamięć odpowiedzi zaklęć według misji, akcji, celu i rzeczywistego efektu. Powtórzenie identycznej odpowiedzi (także braku echa) jest darmowe, również przy zerowej manie. Nowa odpowiedź fabularna zużywa standardowy koszt raz; np. Prawda po odzyskaniu cienia, Więź po zamknięciu szczeliny. Historyczne echa pozostają niezmienione. Ponowna Pieczęć nie zużywa many.
+- Nie zmieniono mapy, czytnika liczb ani znaczników przedmiotów.
+
+Testy 0.12.4: `node test-camera-action.js`, `node test-repeat-mana.js`, `node test-engine.js`, `node test-ui.js`, `node test-mana.js`, `node test-workshop.js`. Dodatkowo Chromium z symulowanym obrazem kamery i odpowiedziami workera: widok 390×844 oraz 844×390, dotknięcie, utrzymanie wyniku po utracie celu i przycisk DALEJ w obrębie ekranu. Nie testowano na fizycznym telefonie.
