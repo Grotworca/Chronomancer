@@ -4,7 +4,23 @@ const Room=(()=>{
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
  const key='chrono-crew-1',read=()=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
  const button=(cmd,label,primary=false)=>`<button data-room="${cmd}" class="wide ${primary?'primary':''}">${label}</button>`;
- let pairing=false,seat=0;
+ let pairing=false,seat=0,onlineMode=false,deadline,attempt=0;
+ function cancelPending(){
+  clearTimeout(deadline);attempt++;Link.stop();
+  if(pairing&&!Link.connected(seat))Link.drop(seat);
+ }
+ function fallback(reason){
+  if(!pairing||Link.connected(seat))return;
+  cancelPending();
+  panel('<h2>'+(onlineMode?'Nie udało się połączyć przez internet':'Nie udało się połączyć lokalnie')+'</h2><p id="reason"></p>'+
+    '<p>Sprawdźcie, czy oba telefony są w tej samej sieci Wi-Fi i mają dostęp do sieci lokalnej.</p>'+
+    button('invite:'+seat,'Ponów lokalnie',!onlineMode)+
+    '<p>Tryb awaryjny korzysta z serwera STUN Google. Serwer zobaczy adres IP. Przygotujcie się na ponowną wymianę kodów QR.</p>'+
+    button('stun:'+seat,onlineMode?'Ponów przez internet':'Tryb awaryjny · internet',true)+
+    '<p>Jeśli sieć blokuje połączenie, włącz hotspot na jednym telefonie, połącz z nim drugi i ponów lokalnie. Możecie też przekazywać sobie telefon.</p>'+
+    button('pass','Graj na jednym urządzeniu')+button('roster','Lista drużyny'));
+  box.querySelector('#reason').textContent=reason;
+ }
  const name=i=>Case.roles[R.state.count][i][0];
  function notify(msg){
   let n=document.getElementById('notice');if(!n){n=document.createElement('div');n.id='notice';document.body.append(n)}
@@ -23,7 +39,7 @@ const Room=(()=>{
   button('local:'+count,count===1?'Rozpocznij solo':'Graj na jednym urządzeniu',count===1)+button('hide','Wróć'));
  }
  function roster(){
-  pairing=false;Link.stop();
+  cancelPending();pairing=false;
   if(R.local&&R.state.started)return enter();
   const s=R.state;
   if(!R.host)return join();
@@ -39,12 +55,19 @@ const Room=(()=>{
   panel('<h2>'+(R.host?'Zaproszenie · '+name(seat):code?'Odpowiedź':'Dołącz do gry')+'</h2><p>'+instruction+'</p>'+img+
   (code?'<details><summary>Kod tekstowy</summary><textarea readonly>'+code+'</textarea></details>':'')+
   (!code||R.host?button('scan',R.host?'Skanuj odpowiedź':'Skanuj zaproszenie',true)+'<video playsinline muted hidden></video><details><summary>Wklej kod ręcznie</summary><textarea id="code"></textarea>'+button('paste','Połącz')+'</details>':'')+
-  '<p id="pairMsg">Jeśli połączenie się nie uda, sprawdź dostęp do sieci lokalnej i ponów parowanie. Możecie też grać na jednym ekranie.</p>'+button(R.host?'roster':'exit',R.host?'Lista drużyny':'Menu'));
+  (R.host?button('trouble','Problem z połączeniem?'):code?button('again','Skanuj nowe zaproszenie'):'')+button(R.host?'roster':'exit',R.host?'Lista drużyny':'Menu'));
  }
  async function process(code){
-  Link.stop();const ans=await Link.pair(seat,code);
-  if(ans)showCode(ans,'Pokaż ten kod gospodarzowi. Pozostaw ekran otwarty do połączenia.');
-  else if(pairing)panel('<h2>Łączenie…</h2><p>Jeśli trwa dłużej niż 15 sekund, sprawdź sieć i ponów zaproszenie.</p>'+button('roster','Lista drużyny'));
+  Link.stop();const id=attempt;
+  if(!R.host)panel('<h2>Przygotowanie odpowiedzi…</h2>'+button('again','Skanuj ponownie'));
+  let ans;
+  try{ans=await Link.pair(seat,code)}catch(e){if(id===attempt)error(e);return}
+  if(id!==attempt||!pairing)return;
+  if(ans)showCode(ans,'Pokaż ten kod gospodarzowi. Jeżeli gospodarz ponowi próbę, wybierz „Skanuj nowe zaproszenie”.');
+  else if(!Link.connected(seat)){
+   panel('<h2>Łączenie…</h2><p>'+(onlineMode?'Tryb awaryjny · STUN':'Sieć lokalna')+' · Czekamy do 10 sekund.</p>'+button('roster','Lista drużyny'));
+   deadline=setTimeout(()=>{if(id===attempt)fallback('Po 10 sekundach nie otrzymano potwierdzenia.')},10000);
+  }
  }
  function status(){
   if(!R.state)return;
@@ -70,7 +93,7 @@ const Room=(()=>{
   return out.result;
  }
  function enter(){Link.stop();box.hidden=true;box.innerHTML='';R.begin();window.scrollTo(0,0)}
- function error(e){const x=box.querySelector('#pairError');if(x)x.textContent='Nie udało się połączyć. '+e.message}
+ function error(e){const x=box.querySelector('#pairError');if(x)x.textContent='Nie udało się połączyć. '+(e.message||String(e))}
  box.onclick=async ev=>{
   const b=ev.target.closest('[data-room]');if(!b)return;
   const [a,v]=b.dataset.room.split(':'),i=Number(v);
@@ -87,15 +110,21 @@ const Room=(()=>{
    if(a==='pass'){if(confirm('Przenieść wszystkie role na ten ekran? Pozostałe telefony zakończą sesję.')){R.state.started=true;save();sessionStorage.setItem('pass','1');location.reload()}}
    if(a==='start'){R.state.started=true;save();Link.broadcast();enter()}
    if(a==='roster')roster();
-   if(a==='invite'){
+   if(a==='trouble')return fallback('Możesz zmienić sposób połączenia dla tej roli.');
+   if(a==='again'){cancelPending();return join()}
+   if(a==='invite'||a==='stun'){
+    cancelPending();const id=attempt;onlineMode=a==='stun';
     pairing=true;seat=i;panel('<h2>Przygotowanie zaproszenia…</h2>'+button('roster','Wróć'));
     // Some browsers expose local ICE candidates only after media permission.
     try{
      const media=await navigator.mediaDevices.getUserMedia({video:true});
      media.getTracks().forEach(t=>t.stop());
     }catch{}
-    if(!pairing||seat!==i)return;
-    const code=await Link.pair(i);if(pairing&&seat===i)showCode(code,'Niech drugi gracz zeskanuje ten kod. Następnie zeskanuj jego odpowiedź.');
+    if(!pairing||seat!==i||id!==attempt)return;
+    try{
+     const code=await Link.pair(i,null,onlineMode);
+     if(pairing&&seat===i&&attempt===id)showCode(code,(onlineMode?'Tryb awaryjny · STUN. ':'Sieć lokalna. ')+'Niech drugi gracz zeskanuje ten kod. Następnie zeskanuj jego odpowiedź.');
+    }catch(e){if(id===attempt)fallback(e.message)}
    }
    if(a==='scan'){const video=box.querySelector('video');video.hidden=false;video.scrollIntoView({block:'center'});await Link.scan(video,c=>process(c).catch(error))}
    if(a==='paste')await process(box.querySelector('#code').value.trim());

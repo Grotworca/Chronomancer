@@ -11,6 +11,7 @@ const connected=i=>peers.get(i)?.dc?.readyState==='open';
 function drop(i){const old=peers.get(i);peers.delete(i);old?.pc.close()}
 function attach(i,pc,dc){
  let buf='';
+ if(peers.get(i)?.pc!==pc){dc.close();return}
  peers.get(i).dc=dc;
  dc.onopen=()=>{if(peers.get(i)?.dc!==dc)return;Room.status();if(Room.host)send(dc,{state:Room.state,seat:i})};
  dc.onclose=()=>{if(peers.get(i)?.dc===dc)Room.status()};
@@ -48,27 +49,34 @@ async function decode(str){
  if(!str.startsWith('CD1.')||str.length>12000)throw Error('To nie jest kod tej wersji gry.');
  return JSON.parse(await new Response(new Blob([Uint8Array.from(atob(str.slice(4)),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'))).text());
 }
-async function pair(i,code){
+async function pair(i,code,online=false){
  const incoming=code?await decode(code.trim()):null;
  if(incoming?.type==='answer'){
   const v=peers.get(i);
-  if(!v||incoming.key!==v.key)throw Error('To odpowiedź na inne zaproszenie.');
+  if(!Room.host||!v||incoming.key!==v.key||!!incoming.online!==v.online)throw Error('To odpowiedź na inne zaproszenie.');
   await v.pc.setRemoteDescription({type:'answer',sdp:incoming.sdp});return '';
  }
  if(!!incoming===Room.host||incoming&&incoming.type!=='offer')throw Error('Zeskanuj kod drugiego urządzenia.');
- if(incoming){i=0;Room.me=incoming.seat}
+ if(incoming){
+  if(![1,2,3].includes(incoming.seat))throw Error('Niepoprawne miejsce w drużynie.');
+  online=incoming.online===true;
+  if(online&&!confirm('Tryb awaryjny używa serwera STUN Google, który zobaczy Twój adres IP. Kontynuować?'))throw Error('Anulowano tryb awaryjny.');
+  i=0;Room.me=incoming.seat
+ }
  drop(i);
- const pc=new RTCPeerConnection({iceServers:[]}),key=incoming?.key||crypto.randomUUID();
- peers.set(i,{pc,key});
+ const iceServers=online?[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]:[];
+ const pc=new RTCPeerConnection({iceServers}),key=incoming?.key||crypto.randomUUID();
+ peers.set(i,{pc,key,online});
  if(incoming){
   pc.ondatachannel=e=>attach(0,pc,e.channel);
   await pc.setRemoteDescription({type:'offer',sdp:incoming.sdp});
  }else attach(i,pc,pc.createDataChannel('case'));
  await pc.setLocalDescription(incoming?await pc.createAnswer():await pc.createOffer());
- await new Promise(resolve=>{pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')resolve()};if(pc.iceGatheringState==='complete')resolve();setTimeout(resolve,4500)});
+ await new Promise(resolve=>{pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')resolve()};if(pc.iceGatheringState==='complete')resolve();setTimeout(resolve,online?8500:4500)});
+ if(peers.get(i)?.pc!==pc)throw Error('Próba anulowana.');
  const {type,sdp}=pc.localDescription;
  if(!sdp.includes('a=candidate:'))throw Error('Brak lokalnego adresu. Zezwól na kamerę i dostęp do sieci lokalnej, potem ponów próbę.');
- return encode({type,sdp,key,seat:incoming?.seat||i});
+ return encode({type,sdp,key,online,seat:incoming?.seat||i});
 }
 function stop(){scanID++;stream?.getTracks().forEach(t=>t.stop());stream=null}
 async function scan(video,cb){
@@ -86,5 +94,5 @@ async function scan(video,cb){
   if(x?.data.startsWith('CD1.')){stop();cb(x.data)}else setTimeout(frame,200);
  }frame();
 }
-return {pair,ask,scan,stop,broadcast,connected};
+return {pair,drop,ask,scan,stop,broadcast,connected};
 })();
