@@ -1,0 +1,90 @@
+'use strict';
+// Each seat has a separate RTC connection. Only the host commits actions.
+const Link=(()=>{
+const peers=new Map(),waiting=new Map();
+let stream,scanID=0,seq=0;
+function send(dc,msg){
+ const str=JSON.stringify(msg);
+ for(let i=0;i<str.length;i+=12000)dc.send((i+12000>=str.length?'!':'+')+str.slice(i,i+12000));
+}
+const connected=i=>peers.get(i)?.dc?.readyState==='open';
+function drop(i){const old=peers.get(i);peers.delete(i);old?.pc.close()}
+function attach(i,pc,dc){
+ let buf='';
+ peers.get(i).dc=dc;
+ dc.onopen=()=>{if(peers.get(i)?.dc!==dc)return;Room.status();if(Room.host)send(dc,{state:Room.state,seat:i})};
+ dc.onclose=()=>{if(peers.get(i)?.dc===dc)Room.status()};
+ dc.onmessage=ev=>{
+  if(peers.get(i)?.dc!==dc||typeof ev.data!=='string')return;
+  buf+=ev.data.slice(1);if(buf.length>2000000){dc.close();return}
+  if(ev.data[0]!== '!')return;
+  const raw=buf;buf='';let m;
+  try{
+   m=JSON.parse(raw);
+   if(Room.host){
+    if(!Number.isInteger(m.id)||!Room.state.started||!Case.can(Room.state,i,m.a))throw Error();
+    const result=Room.commit(i,m.a,m.t,m.e);
+    send(dc,{id:m.id,result});
+   }else if(m.state&&m.seat===Room.me){
+    Room.receive(m.state,m.note);
+   }else if(waiting.has(m.id)){waiting.get(m.id)(m.result);waiting.delete(m.id)}
+  }catch{if(Room.host)send(dc,{id:m?.id,result:{ok:false,title:'Błąd',text:'Nieprawidłowa akcja'}})}
+ };
+}
+function broadcast(note){for(const [i,v] of peers)if(connected(i))send(v.dc,{state:Room.state,seat:i,note})}
+function ask(a,t,e){
+ return new Promise(resolve=>{
+  const id=++seq,fail=()=>{waiting.delete(id);resolve({ok:false,title:'Brak potwierdzenia',text:'Sprawdź połączenie z gospodarzem i Kronikę przed ponowieniem akcji.'})};
+  if(!connected(0))return fail();
+  const timer=setTimeout(fail,9000);waiting.set(id,r=>{clearTimeout(timer);resolve(r)});
+  try{send(peers.get(0).dc,{id,a,t,e})}catch{clearTimeout(timer);fail()}
+ });
+}
+async function encode(obj){
+ const bytes=new Uint8Array(await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+ return 'CD1.'+btoa(String.fromCharCode(...bytes));
+}
+async function decode(str){
+ if(!str.startsWith('CD1.')||str.length>12000)throw Error('To nie jest kod tej wersji gry.');
+ return JSON.parse(await new Response(new Blob([Uint8Array.from(atob(str.slice(4)),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'))).text());
+}
+async function pair(i,code){
+ const incoming=code?await decode(code.trim()):null;
+ if(incoming?.type==='answer'){
+  const v=peers.get(i);
+  if(!v||incoming.key!==v.key)throw Error('To odpowiedź na inne zaproszenie.');
+  await v.pc.setRemoteDescription({type:'answer',sdp:incoming.sdp});return '';
+ }
+ if(!!incoming===Room.host||incoming&&incoming.type!=='offer')throw Error('Zeskanuj kod drugiego urządzenia.');
+ if(incoming){i=0;Room.me=incoming.seat}
+ drop(i);
+ const pc=new RTCPeerConnection({iceServers:[]}),key=incoming?.key||crypto.randomUUID();
+ peers.set(i,{pc,key});
+ if(incoming){
+  pc.ondatachannel=e=>attach(0,pc,e.channel);
+  await pc.setRemoteDescription({type:'offer',sdp:incoming.sdp});
+ }else attach(i,pc,pc.createDataChannel('case'));
+ await pc.setLocalDescription(incoming?await pc.createAnswer():await pc.createOffer());
+ await new Promise(resolve=>{pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')resolve()};if(pc.iceGatheringState==='complete')resolve();setTimeout(resolve,4500)});
+ const {type,sdp}=pc.localDescription;
+ if(!sdp.includes('a=candidate:'))throw Error('Brak lokalnego adresu. Zezwól na kamerę i dostęp do sieci lokalnej, potem ponów próbę.');
+ return encode({type,sdp,key,seat:incoming?.seat||i});
+}
+function stop(){scanID++;stream?.getTracks().forEach(t=>t.stop());stream=null}
+async function scan(video,cb){
+ stop();const id=scanID;
+ const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}}});
+ if(id!==scanID){media.getTracks().forEach(t=>t.stop());return}
+ stream=media;video.srcObject=media;await video.play();
+ const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+ c.width=c.height=Math.min(900,video.videoWidth,video.videoHeight);
+ function frame(){
+  if(id!==scanID)return;
+  const d=Math.min(video.videoWidth,video.videoHeight);
+  ctx.drawImage(video,(video.videoWidth-d)/2,(video.videoHeight-d)/2,d,d,0,0,c.width,c.height);
+  const x=jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});
+  if(x?.data.startsWith('CD1.')){stop();cb(x.data)}else setTimeout(frame,200);
+ }frame();
+}
+return {pair,ask,scan,stop,broadcast,connected};
+})();

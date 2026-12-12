@@ -1,0 +1,21 @@
+#lobby{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0,#42352d,#151311 67%);z-index:50000;overflow:auto;padding:20px 16px 70px}
+#lobby section{max-width:500px;margin:auto}#lobby h2,.dossier h2{font: bold 28px Georgia,serif;color:#f5d6a5;margin:10px 0}
+#lobby p,.dossier p{font-size:14px;color:#d4c7b4}
+#lobby .numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}
+#lobby .numbers button{padding:9px 2px}
+#lobby article,.team article,.thread{display:block;padding:12px 14px;border:1px solid #554738;border-radius:12px;margin:8px 0;background:#251f1b}
+#lobby small,.dossier small{display:block;color:#cebaa0;font-size:12px;margin-top:3px}
+#lobby b,.team b,.thread>summary{color:#efd09d}
+#lobby button,.mission-card button,.team button{margin:4px 0}
+#lobby svg,#lobby video{width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;margin:8px auto}
+#lobby svg{display:block}
+#lobby textarea{width:100%;height:90px;background:#1a1714;color:white;font-size:16px}
+#lobby #pairError{color:#ffb397}
+#notice{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);border-radius:16px;background:#29443d;color:white;padding:10px 18px;font-size:14px;box-shadow:0 6px 25px #0006;z-index:99999;pointer-events:none;width:max-content;max-width:90%}
+.dossier .current{border-color:#d5b477;background:#392d21}
+.dossier details summary,#lobby summary{cursor:pointer;padding:7px 0;font-weight:600}
+.dossier .lead{border-bottom:1px solid #53473b;font-size:14px;padding:4px 0}
+.dossier .mine small{color:#97d7bb}
+.dossier .lead p{border-left:2px solid #ccac79;padding-left:9px}
+.new-nav button{min-width:0;overflow-wrap:anywhere}
+.game-shell{padding-bottom:115px}

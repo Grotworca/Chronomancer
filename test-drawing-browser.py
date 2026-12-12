@@ -3,13 +3,14 @@ from playwright.sync_api import sync_playwright
 import json
 base=Path(__file__).resolve().parent
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+ b=p.chromium.launch(executable_path=__import__('os').getenv('CHROME','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
  page=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=1)
  page.set_default_timeout(3000)
  page.set_content('<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main id="app"></main></body></html>')
  page.add_style_tag(content=(base/'style.css').read_text())
  page.add_script_tag(content=(base/'engine.js').read_text())
  page.evaluate('''()=>{let s=Game.initial();for(const [a,t] of [['inspect','02'],['inspect','03'],['vision','01'],['truth','02'],['truth','19']])s=Game.execute(s,a,t).state;window.saved=JSON.stringify(s);Object.defineProperty(window,'localStorage',{value:{getItem:()=>window.saved,setItem:(k,v)=>window.saved=v}});window.ManaGame={isOpen:()=>false};window.ARMode={isOpen:()=>false,open:(cb,opt)=>window.lastAction=opt};history.replaceState=()=>{};history.pushState=()=>{};}''')
+ page.evaluate('window.Room={restore(){}}')
  page.add_script_tag(content=(base/'app.js').read_text())
  page.locator('[data-do="start"]').click()
  page.locator('[data-do="nav:draw"]').click()

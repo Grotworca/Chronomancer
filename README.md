@@ -1,34 +1,51 @@
-# Chronomancer 0.12.6 - Węzły dowodów
+# Chrono Detective 0.13.0 | Trzynaste uderzenie
 
-Kompletna statyczna aplikacja na GitHub Pages. Rozpakuj ZIP do katalogu głównego repozytorium i nadpisz wszystkie pliki. Kamera wymaga HTTPS. Wersja 0.12.6 ma osobny zapis (`chronomancer-pl-v126`), ponieważ stare stany rozdziałów nie zawierają nowych obowiązkowych dowodów. Dawny zapis nie jest usuwany, lecz nowe śledztwo rozpoczyna się od początku.
+Wersja do testów dla 1-4 osób. Zawiera też osobne, liniowe szkolenie solo z wersji 0.12.6. Scenariusz 02 pozostaje zapowiedzią.
 
-## Wydruki
-Dotychczasowe wydruki pozostają bez zmian: mapa z białymi numerami na czarnych kołach (0.12.3), pracownia i żetony/karty (0.12). Pliki znajdują się także w `assets/`. Odczyt numerów oraz znaczniki pracowni i przedmiotów nie zostały zmienione. Na stole i w butli górne i dolne pole mają osobne role. Pryzmat jest narzędziem i katalizatorem, esencja jest wirtualna. Karty wiedzy pozostają zakryte do odkrycia.
+## Publikacja i przygotowanie
 
-## Zmiany
-- 12 rozdziałów z dodatkowymi poszlakami, próbami kontrolnymi, połączeniami i zadaniami. Nie wystarczy pojedynczy czar, by przejść do następnego rozdziału.
-- Rysuj znak: odtwórz wzorzec palcem na planszy punktów. Możesz wykonać kilka ruchów, w obu kierunkach. Nie ma limitu czasu. Pierwszy znak to odwrócone słońce (romb z dolnym promieniem); drugi to znak zamknięcia (dwa pionowe boki i przekątne). Wzorce są widoczne po odkryciu ich w fabule.
-- Połączenia: wpisz dwa numery, np. 14+18. Kolejność dowolna. Połączenie musi być zgodne z poszlakami i aktualnym etapem. Błędne próby nic nie kosztują. Zatwierdzone związki są w Kronice i w zakładce Połączenia.
-- Żadna akcja nie jest domyślnie aktywna. Wybierz kafelek, kamera rozpoznaje numer i czeka na dotknięcie obrazu. Złoty krąg pozostaje bez zmian. Fizyczne przedmioty wymagają potwierdzenia. Identyczne powtórzenie czaru jest darmowe.
-- Wyniki mają większe fragmenty aktualnej mapy (260 × 220 px źródłowo, do 340 px szerokości w oknie; wcześniej nakładka miała limit 150 px). Wynik jest stały aż do DALEJ. Nakładki są animowane na obrazie kamery i w samym oknie wyniku (SVG/CSS): cień, pieczęć, echo czasu, przepływ energii, skan magiczny. Nie są to filmy ani pełne animacje 3D. Animacja w oknie nie zależy od dalszego śledzenia mapy. Przy systemowym ograniczeniu ruchu część animacji zostaje wyłączona.
-- Przed warzeniem A01 wykonaj osobno dwie próby jakości (rosa + pryzmat oraz ziele + pryzmat na stole). Parametry według karty. Nieudana próba nie zużywa składników.
+1. Rozpakuj archiwum. Umieść zawartość w katalogu publikowanym przez GitHub Pages. Plik index.html i katalog assets muszą być na tym samym poziomie. Nie ma procesu budowania ani konfiguracji serwera gry.
+2. Otwórz adres HTTPS strony. Na każdym urządzeniu sprawdź wersję 0.13.0. Jeśli wyświetli się poprzednia, zamknij stare karty i odśwież stronę.
+3. Z menu gry pobierz mapę, pracownię oraz żetony z kartami. Drukuj w formacie A4 w skali 100%. Użyj jednej pracowni i jednego kompletu przedmiotów. Mapa może mieć kilka kopii. Wytnij sześć żetonów. Karty A01, A02 i R01 odłóż zakryte.
+4. Najpierw ustalcie role. Osoba tworząca grę ma pierwszą rolę na liście. Na pozostałych urządzeniach role zależą od zeskanowanego zaproszenia.
 
-## Ścieżka testowa (spoilery)
-1. Oględziny 02 i 03; Wizja 01.
-2. Prawda 02 i 19; Rysuj znak: odwrócone słońce, odtwórz wzorzec i zapisz.
-3. Identyfikacja 04, 16, 11. Od tego rozdziału dostępny rytuał +5 many.
-4. Weź 16 i 11; na stole BADANY: odłamek, NARZĘDZIE: pryzmat; Zbadaj układ. Połączenia 04+16.
-5. Cofnięcie czasu 06, 21, 15, 14 i 18.
-6. Chronologia 06 → 21 → 15 → 02. Połączenia 14+18 i 06+21.
-7. Echo głosu 07, Oględziny 24, Połączenia 07+24, Wizja 17 (A01 i A02; alternatywnie Wizja 09 tylko A01).
-8. Weź 08 (lub 12), 10. Stół: rosa + pryzmat, osobno ziele + pryzmat. Butla: BAZA rosa, DODATEK ziele, wirtualna esencja, niska temperatura, prawo, moc 2. Uwarz i pobierz fizyczny żeton nalewki.
-9. Nalewka obok 02; po użyciu Oględziny 02 i Prawda 02.
-10. Szukaj ech na lewo od szczeliny 13 (1180,883). Więź 13 i 04; Połączenia 04+13.
-11. Odczyt 20; Rysuj znak: znak zamknięcia. Księgi R01: ᚾ ᛟ ᛞ. Pieczęć zmierzchu 13; Więź 13 po zamknięciu.
-12. Połączenia 01+15 i 02+13. Raport 02,04,15,24.
+## Wybór trybu
 
-Opcjonalnie A02: z drugiego źródła rosy i pryzmatu, wysoka temperatura, lewo, moc 1, bez esencji. Użyj atramentu na 24 przed raportem.
+- Graj → 1 os. daje pełny dostęp do wszystkich dziedzin od początku. Warunki fabularne nadal obowiązują.
+- Graj → 2, 3 lub 4 os. → Graj na jednym urządzeniu. W Aktach wybierz „Przekaż telefon” przy następnej roli. Każda ma osobną manę. Można zmieniać role bez limitu.
+- Przy oddzielnych telefonach połączcie się z tą samą siecią Wi-Fi. Na pierwszym urządzeniu wybierzcie „Utwórz przy stole”, a na pozostałych „Dołącz do drużyny”. Zezwólcie na aparat i dostęp do sieci lokalnej. Gospodarz wybiera wolną rolę. Gość skanuje wyświetlony QR, po czym gospodarz skanuje odpowiedź z telefonu gościa. Powtórzcie dla każdej roli i rozpocznijcie grę. Nie zamykajcie strony gospodarza. Kody pokazujcie wyłącznie uczestnikom gry.
+- Szkolenie solo ma oddzielny zapis i dawne 12 lekcji. Nie obejmuje nowego finału.
+
+## Podział obowiązków
+
+| Osoby | Rola | Wyłączne działania |
+|---|---|---|
+| 2 | Strażnik czasu | Cofnięcie czasu, chronologia, Wizja, Więź, szukanie ech, odczyt, znaki i runy |
+| 2 | Medyk polowy | Prawda, Echo głosu, identyfikacja, stół, butla, używanie przedmiotów |
+| 3 | Kronikarz | Cofnięcie czasu, chronologia, Echo głosu, szukanie ech |
+| 3 | Alchemik | Identyfikacja, stół, butla, używanie przedmiotów, Prawda |
+| 3 | Runista | Wizja, Więź, odczyt, znaki i runy |
+| 4 | Chronomanta | Cofnięcie czasu, chronologia, szukanie ech |
+| 4 | Alchemik | Identyfikacja, stół, butla |
+| 4 | Medium | Prawda, Echo głosu, Wizja, używanie przedmiotów |
+| 4 | Runista | Więź, odczyt, znaki i runy |
+
+Wspólne są oględziny, zbieranie przedmiotów, połączenia, Kronika i Torba. Każdy odnawia własną manę i składa własny raport. Każda rola zaczyna z 8 punktami, rytuał przywraca do 5. Powtarzanie identycznego wyniku zaklęcia nie kosztuje many. Po zmianie świata ten sam cel może dać nowy wynik.
+
+## Prowadzenie sprawy
+
+Przejrzyjcie Akta. Rozwinięcie konkretnego pytania pokazuje rozwiązanie danego kroku. Pierwsze cztery wątki badajcie równolegle. Przekazujcie sobie odkrycia i fizyczne żetony. Kiedy jedna osoba wykonuje eksperyment, inne mogą odtwarzać drogę przesyłki, prowadzić oględziny i szukać znaków.
+
+W Magii wybierz czynność i skieruj aparat na biały numer w czarnym kole. Dotknij obrazu po pojawieniu się złotego kręgu. Przedmioty kładź obok numeru. W pracowni pokaż jednocześnie znacznik KAMERA i oba żetony. Esencję zaznacz w aplikacji. Gotowe odkrycia pojawiają się w Kronice. W trakcie rysowania lub warzenia można dokończyć własną czynność. Jeśli otwarty formularz nie pokazuje nowej informacji, otwórz zakładkę ponownie.
+
+Na zakończenie każda rola oddaje głos. Rozbieżne odpowiedzi można zmienić. Zgodny raport jest automatycznie sprawdzany przez Radę. Po odrzuceniu wszyscy głosują od nowa.
+
+## Łączność i zapis
+
+Gospodarz zatwierdza akcje kolejno. Każdy telefon zachowuje ostatni odebrany stan w pamięci przeglądarki. Aplikacja używa jednego zapisu drużyny i osobnego zapisu szkolenia. Po utracie łączności wejdź w Akta i ponów parowanie z tą samą rolą. Po utracie gospodarza wybierzcie jeden telefon z najnowszym zapisem, wybierzcie „Wznów” i ponownie zaproście pozostałe osoby. Wznawiający przejmuje pierwszą rolę. Można też kontynuować na jednym urządzeniu.
+
+Parowanie jest eksperymentalne. GitHub Pages udostępnia pliki, a WebRTC wymienia stan bez serwera gry, STUN, TURN i zewnętrznych usług. Sieć gościnna, izolacja klientów, brak uprawnień, usypianie karty lub ograniczenia przeglądarki mogą przerwać połączenie. Użyj aktualnej przeglądarki z obsługą WebRTC, CompressionStream i aparatu. Gdy nie udaje się zestawić połączenia, wybierz tryb na jednym urządzeniu. Nie ma automatycznej migracji gospodarza ani trybu zdalnego z gwarancją połączenia.
 
 ## Testy
-`node test-engine.js`, `node test-story-update.js`, `node test-ui.js`, `node test-camera-action.js`, `node test-repeat-mana.js`, `node test-mana.js`, `node test-workshop.js`.
-Dwa pełne przejścia: 45 udanych działań z maną testową, 49 z normalną maną i czterema rytuałami. Testy blokad rozdziałów, błędnych połączeń, błędnego rysunku, kolejności składników, nieodkrytych run, powtórzeń czarów oraz 1000 układów rytuału. Testy Chromium z osadzonym interfejsem: rysowanie ruchem wskaźnika, połączenie 16+4, jawny wybór akcji, animowane okno wyniku. Nie przeprowadzono ponownego testu fizycznej kamery ani telefonu. Animacje i płynność rzeczywistej kamery należy zweryfikować podczas playtestu.
+
+Uruchom node test-case.js dla wszystkich składów, node test-engine.js dla szkolenia. Plik PRZEJSCIE.md zawiera rozwiązanie nowej wersji. SZKOLENIE-0126.md opisuje tylko dawny wariant. Biblioteki jsQR 1.4.0 i qrcode-generator 1.4.4 są dołączone lokalnie z licencjami.
