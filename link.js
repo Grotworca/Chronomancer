@@ -13,7 +13,7 @@ function attach(i,pc,dc){
  let buf='';
  if(peers.get(i)?.pc!==pc){dc.close();return}
  peers.get(i).dc=dc;
- dc.onopen=()=>{if(peers.get(i)?.dc!==dc)return;Room.status();if(Room.host)send(dc,{state:Room.state,seat:i})};
+ dc.onopen=()=>{if(peers.get(i)?.dc!==dc)return;if(Room.host)send(dc,{state:Room.state,seat:i});Room.status()};
  dc.onclose=()=>{if(peers.get(i)?.dc===dc)Room.status()};
  dc.onmessage=ev=>{
   if(peers.get(i)?.dc!==dc||typeof ev.data!=='string')return;
@@ -91,8 +91,49 @@ async function scan(video,cb){
   const d=Math.min(video.videoWidth,video.videoHeight);
   ctx.drawImage(video,(video.videoWidth-d)/2,(video.videoHeight-d)/2,d,d,0,0,c.width,c.height);
   const x=jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});
-  if(x?.data.startsWith('CD1.')){stop();cb(x.data)}else setTimeout(frame,200);
+  if(x&&(x.data.startsWith('CD1.')||x.data.includes('#join='))){stop();cb(x.data)}else setTimeout(frame,200);
  }frame();
 }
-return {pair,drop,ask,scan,stop,broadcast,connected};
+// Each invitation gets its own unpredictable PeerJS address. No game state is stored on the signalling server.
+function quick(i,recipient,ready,fail){
+ drop(i);
+ const id='cd-'+crypto.randomUUID().replaceAll('-','');
+ const peer=new Peer(id,{secure:true,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}});
+ const pc={close:()=>{clearTimeout(timer);peer.destroy()}};
+ const live=()=>peers.get(i)?.pc===pc;
+ peers.set(i,{pc});
+ let assigned=false,timer;
+ function failed(){
+  if(!live()||connected(i))return;
+  drop(i);fail();
+ }
+ function timeout(ms){clearTimeout(timer);timer=setTimeout(failed,ms)}
+ timeout(12000);
+ function wire(c){
+  if(!c||!live()||assigned){c?.close();return}
+  assigned=true;timeout(18000);
+  const dc={readyState:'connecting',send:v=>c.send(v),close:()=>c.close()};
+  attach(i,pc,dc);
+  c.on('data',data=>dc.onmessage({data}));
+  c.on('open',()=>{
+   if(!live())return;
+   clearTimeout(timer);dc.readyState='open';dc.onopen();
+  });
+  const closed=()=>{
+   if(!live())return;
+   if(dc.readyState==='connecting')return failed();
+   dc.readyState='closed';drop(i);Room.status();
+  };
+  c.on('close',closed);c.on('error',closed);
+ }
+ peer.on('connection',c=>{if(recipient)c.close();else wire(c)});
+ peer.on('error',failed);
+ peer.on('disconnected',()=>{if(!assigned)failed()});
+ peer.on('open',()=>{
+  if(!live())return;
+  if(recipient)wire(peer.connect(recipient,{serialization:'raw',reliable:true}));
+  else{timeout(180000);ready(id)}
+ });
+}
+return {quick,pair,drop,ask,scan,stop,broadcast,connected};
 })();

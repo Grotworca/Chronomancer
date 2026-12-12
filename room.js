@@ -2,7 +2,7 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const key='chrono-crew-1',read=()=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
+ const key='chrono-crew-1',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
  const button=(cmd,label,primary=false)=>`<button data-room="${cmd}" class="wide ${primary?'primary':''}">${label}</button>`;
  let pairing=false,seat=0,onlineMode=false,deadline,attempt=0;
  function cancelPending(){
@@ -26,29 +26,69 @@ const Room=(()=>{
   let n=document.getElementById('notice');if(!n){n=document.createElement('div');n.id='notice';document.body.append(n)}
   n.textContent=msg;n.hidden=false;clearTimeout(n.timer);n.timer=setTimeout(()=>n.hidden=true,4200);
  }
- function save(){try{localStorage.setItem(key,JSON.stringify(R.state))}catch{notify('Nie udało się zapisać gry na tym urządzeniu.')}}
+ function save(){try{localStorage.setItem(R.host?key:key+'-guest',JSON.stringify(R.state))}catch{notify('Nie udało się zapisać gry na tym urządzeniu.')}}
  function panel(html){box.hidden=false;box.innerHTML='<section><div class="overline">CHRONO DETECTIVE · 01</div>'+html+'<p id="pairError" role="alert"></p></section>';box.scrollTop=0}
  function choose(count=2){
-  const old=read();
+  const old=read(),guest=read(key+'-guest');
   panel('<h2>Trzynaste uderzenie</h2><p>Po północy dzwon zabrzmiał po raz trzynasty. Strażnik zamarł, a jego cień zniknął. Kto wydał rozkaz dostarczenia lustra?</p>'+
   (old&&!old.ending?button('resume','Wznów · '+old.count+' os. · ruch '+old.turn,true):'')+
+  (guest&&!guest.ending?button('guest','Wznów kopię gościa · ruch '+guest.turn):'')+
   '<div class="numbers">'+[1,2,3,4].map(n=>`<button class="${count===n?'primary':''}" data-room="count:${n}">${n} os.</button>`).join('')+'</div>'+
   Case.roles[count].map(([n,arr],i)=>`<article><b>${i+1}. ${n}</b><small>${arr.map(k=>Case.skills[k]).join(' · ')}</small></article>`).join('')+
   '<p>Wszyscy mogą wykonywać oględziny, zbierać przedmioty, łączyć dowody i odnawiać własną manę.</p>'+
-  (count>1?button('host:'+count,'Utwórz przy stole · Wi-Fi',true):'')+
+  (count>1?button('host:'+count,'Pokaż kod QR',true)+'<small>Jeden skan · internet · PeerJS Cloud i Google STUN</small>'+button('manual:'+count,'Tryb lokalny · dwa skany'):'')+
   button('local:'+count,count===1?'Rozpocznij solo':'Graj na jednym urządzeniu',count===1)+button('hide','Wróć'));
  }
+ let fast=false;
+ function inviteQuick(i){
+  cancelPending();const token=attempt;
+  seat=i;pairing=true;fast=true;
+  const fail=()=>{
+   if(token!==attempt)return;
+   panel('<h2>Zaproszenie wygasło lub sieć jest niedostępna</h2><p>Sprawdź internet na obu telefonach. Najlepiej połącz je z tym samym Wi-Fi.</p>'+button('quick:'+i,'Nowy kod QR',true)+button('roster','Inne sposoby połączenia'));
+  };
+  panel('<h2>Przygotowuję kod QR…</h2>'+button('roster','Inne sposoby połączenia'));
+  try{Link.quick(i,null,id=>{
+   if(token!==attempt)return;
+   const url=new URL(location.href);url.search='';url.hash='join='+i+'.'+id;
+   const qr=qrcode(0,'M');qr.addData(url.href);qr.make();
+   panel('<h2>'+name(i)+'</h2><p>Gracz '+(i+1)+' z '+R.state.count+' · Zeskanuj kod aparatem drugiego telefonu i otwórz link.</p>'+
+    qr.createSvgTag({cellSize:6,margin:24,scalable:true})+
+    '<p style="text-align:center">Czekam na gracza…</p>'+button('roster','Inne sposoby połączenia'));
+  },fail)}catch{fail()}
+ }
+ function follow(code){
+  const found=/^#join=([1-3])\.(cd-[0-9a-f]{32})$/.exec(code);
+  if(!found)return false;
+  cancelPending();const token=attempt;
+  R.host=R.local=false;R.me=Number(found[1]);seat=0;pairing=true;fast=true;
+  const fail=()=>{
+   if(token!==attempt)return;
+   panel('<h2>Brak połączenia</h2><p>Poproś gospodarza o nowy kod. Sprawdźcie, czy obie strony mają dostęp do internetu.</p>'+button('again','Skanuj nowy kod',true)+button('exit','Wróć do menu'));
+  };
+  panel('<h2>Dołączam do drużyny…</h2><p>Pozostaw tę stronę otwartą.</p>'+button('exit','Anuluj'));
+  try{Link.quick(0,found[2],()=>{},fail)}catch{fail()}
+  return true;
+ }
+ function fromURL(){
+  const hash=location.hash;
+  if(!hash.startsWith('#join='))return false;
+  history.replaceState(history.state,'',location.pathname+location.search);
+  if(R.state||pairing)return true;
+  return follow(hash);
+ }
+ window.addEventListener('hashchange',fromURL);
  function roster(){
-  cancelPending();pairing=false;
+  cancelPending();pairing=false;fast=false;
   if(R.local&&R.state.started)return enter();
   const s=R.state;
   if(!R.host)return join();
-  panel('<h2>Drużyna · '+s.count+' os.</h2><p>Połącz urządzenia z tą samą siecią Wi-Fi. Na pozostałych wybierz „Dołącz”. Każdą rolę sparuj osobno. Pozostaw tę kartę otwartą.</p>'+
-  Case.roles[s.count].map(([n,arr],i)=>`<article><b>${n} · ${!i?'Ty':Link.connected(i)?'połączono':'wolne'}</b><small>${arr.map(k=>Case.skills[k]).join(' · ')}</small>${i&&!Link.connected(i)?button('invite:'+i,'Zaproś do roli'):''}</article>`).join('')+
+  panel('<h2>Drużyna · '+s.count+' os.</h2><p>Połącz urządzenia z tą samą siecią Wi-Fi. W trybie lokalnym wybierz „Dołącz do drużyny” w grze na drugim telefonie. Każdą rolę sparuj osobno. Pozostaw tę kartę otwartą.</p>'+
+  Case.roles[s.count].map(([n,arr],i)=>`<article><b>${n} · ${!i?'Ty':Link.connected(i)?'połączono':'wolne'}</b><small>${arr.map(k=>Case.skills[k]).join(' · ')}</small>${i&&!Link.connected(i)?button('quick:'+i,'Jeden skan · internet')+button('invite:'+i,'Lokalnie · dwa skany'):''}</article>`).join('')+
   (s.started||Case.roles[s.count].every((_,i)=>!i||Link.connected(i))?button('start',s.started?'Wróć do gry':'Rozpocznij śledztwo',true):'')+
   button('pass','Kontynuuj na tym urządzeniu')+button('exit','Wróć do menu'));
  }
- function join(){if(R.local&&read()?.turn&&!read().ending&&!confirm('Dołączenie zastąpi zapis drużyny na tym urządzeniu. Kontynuować?'))return;R.host=R.local=false;seat=0;pairing=true;showCode('','Zeskanuj zaproszenie gospodarza.')}
+ function join(){fast=false;R.host=R.local=false;seat=0;pairing=true;showCode('','Skieruj aparat na kod gospodarza.');box.querySelector('[data-room=scan]').click()}
  function showCode(code,instruction){
   let img='';
   if(code){const qr=qrcode(0,'M');qr.addData(code);qr.make();img=qr.createSvgTag({cellSize:6,margin:24,scalable:true})}
@@ -59,6 +99,11 @@ const Room=(()=>{
  }
  async function process(code){
   Link.stop();const id=attempt;
+  if(code.includes('#join=')){
+   const url=new URL(code);
+   if(url.origin!==location.origin||!follow(url.hash))throw Error('Nieprawidłowy link zaproszenia.');
+   return;
+  }
   if(!R.host)panel('<h2>Przygotowanie odpowiedzi…</h2>'+button('again','Skanuj ponownie'));
   let ans;
   try{ans=await Link.pair(seat,code)}catch(e){if(id===attempt)error(e);return}
@@ -71,13 +116,20 @@ const Room=(()=>{
  }
  function status(){
   if(!R.state)return;
+  if(R.host&&fast&&pairing&&Link.connected(seat)){
+   pairing=false;fast=false;
+   const next=Case.roles[R.state.count].findIndex((_,j)=>j>0&&!Link.connected(j));
+   if(next!==-1&&!R.state.started)return inviteQuick(next);
+   if(!R.state.started){R.state.started=true;save();Link.broadcast()}
+   return enter();
+  }
   if(!box.hidden&&R.host&&(!pairing||Link.connected(seat)))roster();
   if(!box.hidden&&!R.host&&!Link.connected(0)&&!pairing)join();
   if(box.hidden&&R.state.started){notify(R.host?'Drużyna · '+online()+'/'+R.state.count+' · ☷ otwiera Akta':Link.connected(0)?'Połączono':'Brak łączności. Otwórz Akta i połącz ponownie.');R.refresh?.()}
  }
  function online(){return R.local?R.state.count:R.host?Case.roles[R.state.count].filter((_,i)=>!i||Link.connected(i)).length:Link.connected(0)?2:1}
  function receive(state,note){
-  pairing=false;R.state=state;save();
+  pairing=false;fast=false;R.state=state;if(state.started)save();
   if(!state.started)return panel('<h2>'+name(R.me)+'</h2><p>Połączono. Gospodarz rozpocznie grę, gdy drużyna będzie gotowa.</p>'+button('exit','Opuść'));
   if(!box.hidden)enter();else R.refresh?.();
   if(note&&note.p!==R.me)notify(name(note.p)+' · '+note.title);
@@ -101,15 +153,15 @@ const Room=(()=>{
    if(a==='count')choose(i);
    if(a==='hide')box.hidden=true;
    if(a==='exit')location.reload();
-   if(['local','host','resume'].includes(a)){
+   if(['local','host','manual','resume','guest'].includes(a)){
     const old=read();if(a!=='resume'&&old?.turn&&!old.ending&&!confirm('Zastąpić poprzedni zapis drużyny?'))return;
-    R.state=a==='resume'?old:Case.initial(i);R.host=true;R.me=0;
+    R.state=a==='resume'?old:a==='guest'?read(key+'-guest'):Case.initial(i);R.host=true;R.me=0;
     R.local=a==='local'||R.state.count===1;
-    if(R.local){R.state.started=true;save();enter()}else roster();
+    if(R.local){R.state.started=true;save();enter()}else if(a==='host')inviteQuick(1);else roster();
    }
    if(a==='pass'){if(confirm('Przenieść wszystkie role na ten ekran? Pozostałe telefony zakończą sesję.')){R.state.started=true;save();sessionStorage.setItem('pass','1');location.reload()}}
    if(a==='start'){R.state.started=true;save();Link.broadcast();enter()}
-   if(a==='roster')roster();
+   if(a==='quick')return inviteQuick(i);if(a==='roster')roster();
    if(a==='trouble')return fallback('Możesz zmienić sposób połączenia dla tej roli.');
    if(a==='again'){cancelPending();return join()}
    if(a==='invite'||a==='stun'){
@@ -130,6 +182,6 @@ const Room=(()=>{
    if(a==='paste')await process(box.querySelector('#code').value.trim());
   }catch(e){error(e)}
  };
- function restore(){if(sessionStorage.getItem('pass')&&read()){sessionStorage.removeItem('pass');R.state=read();enter()}}
+ function restore(){if(fromURL())return;if(sessionStorage.getItem('pass')&&read()){sessionStorage.removeItem('pass');R.state=read();enter()}}
  return Object.assign(R,{choose,join,roster,commit,receive,status,name,online,restore,notify,button});
 })();
