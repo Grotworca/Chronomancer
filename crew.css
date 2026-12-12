@@ -19,3 +19,17 @@
 .dossier .lead p{border-left:2px solid #ccac79;padding-left:9px}
 .new-nav button{min-width:0;overflow-wrap:anywhere}
 .game-shell{padding-bottom:115px}
+.magic{padding:10px 2px}.charms,.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.charms .charm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:123px;border-radius:16px;background:linear-gradient(145deg,#38302a,#231f1e);border:1px solid #625143;padding:12px 4px;line-height:1.2}
+.charms .charm.eye{background:linear-gradient(145deg,#26413e,#1b2b2c);border-color:#50756a}
+.charm .sigil{color:#ebc47f;font-size:32px;height:36px;line-height:1}.eye .sigil{color:#94d1bb}
+.charm b{font:600 clamp(15px,4.2vw,18px) Georgia,serif;color:#fff3dd}.charm small{font-size:12px;font-weight:450;color:#d4c6b4}
+.charms .charm:last-child:nth-child(odd),.tools .tool:last-child:nth-child(odd){grid-column:1/-1}
+.charms .charm:last-child:nth-child(odd){min-height:90px}
+.tools .tool{padding:12px 4px;font-size:14px;color:#edce95}
+.magic .prompt,.help{font-size:14px;color:#cbbba8;line-height:1.45;text-align:center;padding:12px 6px;width:100%;margin:0 auto}
+button.prompt{background:none;border:0;border-top:1px solid #594737;border-radius:0;font-weight:500}
+.help summary{cursor:pointer}.nav.new-nav small{font-size:12px}.nav.new-nav button{max-width:145px}
+button.prompt small{display:block;color:#dbbc86;letter-spacing:1.3px;font-size:11px;text-transform:uppercase;margin-bottom:4px}
+.charm b{line-height:1.2;text-wrap:balance}.charm .duo{display:block;color:#dbbc86;line-height:1.05;font-size:14px}.ar-top h2{line-height:1.2;text-wrap:balance}
+@media(max-width:370px){.charms{gap:7px}.charms .charm{padding:10px 3px}.charm b{font-size:14px}.charm small{font-size:11px}}

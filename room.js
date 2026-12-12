@@ -30,12 +30,12 @@ const Room=(()=>{
  function panel(html){box.hidden=false;box.innerHTML='<section><div class="overline">CHRONO DETECTIVE · 01</div>'+html+'<p id="pairError" role="alert"></p></section>';box.scrollTop=0}
  function choose(count=2){
   const old=read(),guest=read(key+'-guest');
-  panel('<h2>Trzynaste uderzenie</h2><p>Po północy dzwon zabrzmiał po raz trzynasty. Strażnik zamarł, a jego cień zniknął. Kto wydał rozkaz dostarczenia lustra?</p>'+
+  panel('<h2>Trzynaste uderzenie</h2><p>Wybierz liczbę graczy.</p>'+
   (old&&!old.ending?button('resume','Wznów · '+old.count+' os. · ruch '+old.turn,true):'')+
   (guest&&!guest.ending?button('guest','Wznów kopię gościa · ruch '+guest.turn):'')+
   '<div class="numbers">'+[1,2,3,4].map(n=>`<button class="${count===n?'primary':''}" data-room="count:${n}">${n} os.</button>`).join('')+'</div>'+
-  Case.roles[count].map(([n,arr],i)=>`<article><b>${i+1}. ${n}</b><small>${arr.map(k=>Case.skills[k]).join(' · ')}</small></article>`).join('')+
-  '<p>Wszyscy mogą wykonywać oględziny, zbierać przedmioty, łączyć dowody i odnawiać własną manę.</p>'+
+  Case.roles[count].map(([n,arr],i)=>`<article><b>${i+1}. ${n}</b><small>${Case.summary(count,i)}</small></article>`).join('')+
+  (count>1?'<p>Wspólne czary · Rozpoznanie i Wyczuwanie magii</p>':'')+
   (count>1?button('host:'+count,'Pokaż kod QR',true)+'<small>Jeden skan · internet · PeerJS Cloud i Google STUN</small>'+button('manual:'+count,'Tryb lokalny · dwa skany'):'')+
   button('local:'+count,count===1?'Rozpocznij solo':'Graj na jednym urządzeniu',count===1)+button('hide','Wróć'));
  }
@@ -84,7 +84,7 @@ const Room=(()=>{
   const s=R.state;
   if(!R.host)return join();
   panel('<h2>Drużyna · '+s.count+' os.</h2><p>Połącz urządzenia z tą samą siecią Wi-Fi. W trybie lokalnym wybierz „Dołącz do drużyny” w grze na drugim telefonie. Każdą rolę sparuj osobno. Pozostaw tę kartę otwartą.</p>'+
-  Case.roles[s.count].map(([n,arr],i)=>`<article><b>${n} · ${!i?'Ty':Link.connected(i)?'połączono':'wolne'}</b><small>${arr.map(k=>Case.skills[k]).join(' · ')}</small>${i&&!Link.connected(i)?button('quick:'+i,'Jeden skan · internet')+button('invite:'+i,'Lokalnie · dwa skany'):''}</article>`).join('')+
+  Case.roles[s.count].map(([n,arr],i)=>`<article><b>${n} · ${!i?'Ty':Link.connected(i)?'połączono':'wolne'}</b><small>${Case.summary(s.count,i)}</small>${i&&!Link.connected(i)?button('quick:'+i,'Jeden skan · internet')+button('invite:'+i,'Lokalnie · dwa skany'):''}</article>`).join('')+
   (s.started||Case.roles[s.count].every((_,i)=>!i||Link.connected(i))?button('start',s.started?'Wróć do gry':'Rozpocznij śledztwo',true):'')+
   button('pass','Kontynuuj na tym urządzeniu')+button('exit','Wróć do menu'));
  }
