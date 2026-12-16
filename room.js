@@ -2,7 +2,7 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const key='chrono-crew-1',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
+ const key='chrono-city-hybrid-16',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
  const button=(cmd,label,primary=false)=>`<button data-room="${cmd}" class="wide ${primary?'primary':''}">${label}</button>`;
  let pairing=false,seat=0,onlineMode=false,deadline,attempt=0;
  function cancelPending(){
@@ -27,12 +27,12 @@ const Room=(()=>{
   n.textContent=msg;n.hidden=false;clearTimeout(n.timer);n.timer=setTimeout(()=>n.hidden=true,4200);
  }
  function save(){try{localStorage.setItem(R.host?key:key+'-guest',JSON.stringify(R.state))}catch{notify('Nie udało się zapisać gry na tym urządzeniu.')}}
- function panel(html){box.hidden=false;box.innerHTML='<section><div class="overline">CHRONO DETECTIVE · 01</div>'+html+'<p id="pairError" role="alert"></p></section>';box.scrollTop=0}
+ function panel(html){box.hidden=false;box.innerHTML='<section><div class="overline">CHRONO DETECTIVE</div>'+html+'<p id="pairError" role="alert"></p></section>';box.scrollTop=0}
  function choose(count=2){
   const old=read(),guest=read(key+'-guest');
-  panel('<h2>Trzynaste uderzenie</h2><p>Wybierz liczbę graczy.</p>'+
-  (old&&!old.ending?button('resume','Wznów · '+old.count+' os. · ruch '+old.turn,true):'')+
-  (guest&&!guest.ending?button('guest','Wznów kopię gościa · ruch '+guest.turn):'')+
+  panel('<h2>' + Stories[R.mission||'01'].title + '</h2><p>Wybierz liczbę graczy.</p>'+
+  (old&&old.mission===R.mission&&!old.ending?button('resume','Wznów · '+old.count+' os. · ruch '+old.turn,true):'')+
+  (guest&&guest.mission===R.mission&&!guest.ending?button('guest','Wznów kopię gościa · ruch '+guest.turn):'')+
   '<div class="numbers">'+[1,2,3,4].map(n=>`<button class="${count===n?'primary':''}" data-room="count:${n}">${n} os.</button>`).join('')+'</div>'+
   Case.roles[count].map(([n,arr],i)=>`<article><b>${i+1}. ${n}</b><small>${Case.summary(count,i)}</small></article>`).join('')+
   (count>1?'<p>Wspólne czary · Rozpoznanie i Wyczuwanie magii</p>':'')+
@@ -155,7 +155,7 @@ const Room=(()=>{
    if(a==='exit')location.reload();
    if(['local','host','manual','resume','guest'].includes(a)){
     const old=read();if(a!=='resume'&&old?.turn&&!old.ending&&!confirm('Zastąpić poprzedni zapis drużyny?'))return;
-    R.state=a==='resume'?old:a==='guest'?read(key+'-guest'):Case.initial(i);R.host=true;R.me=0;
+    R.state=a==='resume'?old:a==='guest'?read(key+'-guest'):Case.initial(i,R.mission);R.host=true;R.me=0;
     R.local=a==='local'||R.state.count===1;
     if(R.local){R.state.started=true;save();enter()}else if(a==='host')inviteQuick(1);else roster();
    }

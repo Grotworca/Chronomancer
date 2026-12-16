@@ -33,3 +33,48 @@ button.prompt{background:none;border:0;border-top:1px solid #594737;border-radiu
 button.prompt small{display:block;color:#dbbc86;letter-spacing:1.3px;font-size:11px;text-transform:uppercase;margin-bottom:4px}
 .charm b{line-height:1.2;text-wrap:balance}.charm .duo{display:block;color:#dbbc86;line-height:1.05;font-size:14px}.ar-top h2{line-height:1.2;text-wrap:balance}
 @media(max-width:370px){.charms{gap:7px}.charms .charm{padding:10px 3px}.charm b{font-size:14px}.charm small{font-size:11px}}
+
+#atlas{box-sizing:border-box;position:fixed;inset:0;width:100vw;height:100dvh;max-width:100%;max-height:100%;margin:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#27231f;color:#f8e9c9;border:none}
+#atlas[open]{display:flex;flex-direction:column}
+#atlas header,#atlas form{display:flex;align-items:center;gap:6px;padding:7px 10px}
+#atlas strong{flex:1;font-size:19px}
+#atlas button,#atlas input{margin:0;min-height:42px;width:auto;padding:5px 13px;border:1px solid #806c50;border-radius:10px;font-size:16px;background:#38322c;color:#f7e6cc}
+#atlas header button{font-size:21px;width:44px}
+#atlas input{flex:1;min-width:0;background:#171410}
+#atlas section{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;background:#deddd6}
+#atlas section div{position:relative;max-width:none;aspect-ratio:2828/2000}
+#atlas img{display:block;width:100%;height:100%;max-width:none;touch-action:pan-x pan-y pinch-zoom}
+#atlas i{position:absolute;transform:translate(-50%,-50%);width:2.55%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #b7270d,0 0 0 7px white;pointer-events:none}
+#atlas footer{padding:10px 12px;font-size:15px;line-height:1.45;min-height:44px}
+.game-top .atlas-btn{font-size:14px;padding:7px 10px;width:auto;min-width:52px}
+:root{--gold:#efd09c;--ink:#f8eed9;--dim:#b3c8d8}
+body{background:radial-gradient(ellipse at 50% 0%,#263d55 0%,#161e38 36%,#10152a 74%,#0d1021) fixed;color:#fbf0d9}
+body #lobby{background:#0e1426f7}
+body #lobby section,.game-shell .sheet,.game-shell section.panel,.mission-home .mission-card{background:linear-gradient(145deg,#202c43,#141930);border-color:#747891}
+body #lobby button,body button.wide,.game-shell button.icon-button,body .game-top button,.game-shell .tool{background:#19243a;border:1px solid #54637d;color:#e3eef3}
+body button.primary,body #lobby button.primary{background:linear-gradient(110deg,#f9dfae,#dbb16c);border-color:#ffe8b7;color:#241e2e}
+body .mission-home h1{font-family:Georgia,serif;color:#ffdfaa;letter-spacing:-.7px;font-size:clamp(29px,8vw,40px);margin:7px auto 10px}
+body .mission-home .overline,.magic .overline,.ending .overline{color:#abdfe8;font-size:11px;letter-spacing:2px}
+body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell small{color:#cad6e5}
+.orb{position:relative;width:min(34vw,146px);aspect-ratio:1;margin:7px auto 16px;filter:drop-shadow(0 0 15px #65d8ff3b)}
+.orb img{display:block;width:100%;height:auto}
+.orb i{position:absolute;inset:0;pointer-events:none}
+.orb i:after{content:'';position:absolute;top:3%;left:49%;width:2%;height:2%;border-radius:100%;background:#dbffff;box-shadow:0 0 4px 3px #8dfaff,0 0 23px 10px #448eff}
+.flow i{animation:hours 9s linear infinite}
+@keyframes hours{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.flow i{animation:none}}
+.chronoline{display:flex;align-items:center;gap:14px;margin:2px 0 14px}
+.chronoline .orb{width:53px;margin:0}
+.chronoline b{font:20px Georgia,serif;display:block;margin-top:3px}
+.game-shell .compact-status,.game-shell .prompt,body nav.new-nav{background:#171f36;border-color:#485c72}
+.game-shell .charms .charm{background:linear-gradient(125deg,#2c3754,#191d37);border-color:#556b83}
+.game-shell .charms .charm.eye{background:linear-gradient(125deg,#204b5a,#182e43);border-color:#559ba5}
+.game-shell .charms .charm small,.game-shell .prompt,.game-shell .prompt small{color:#c6d9e8}
+.game-shell .ending{text-align:center}
+.game-shell .ending .orb{margin-top:20px}
+#ar-map{margin-left:auto;font-size:15px}
+#ar-perf{display:none}
+#atlas>button:not([hidden]){background:#e8c782;color:#231708;margin:0 12px 12px;font-weight:bold}
+#atlas>button:disabled{opacity:.45}
+#connectionform button,#reportform button{margin-bottom:10px}
+#ar-status{font-size:14px!important;color:#ffe1a0}

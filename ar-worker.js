@@ -1,18 +1,39 @@
 /* All vision CPU work runs here, never on the UI thread. One frame in flight. */
 'use strict';
-importScripts('ar-data.js?v=13.4','ar-tracker.js?v=13.4','natural-tracker.js?v=13.4','number-templates.js?v=13.4','number-reader.js?v=13.4');
-const D=self.ARData,T=self.ARTracker,N=self.NaturalTracker;
-postMessage({type:'ready'});
-let ref=null,prior=null,lastAbsolute=0,lastFull=-Infinity,frameNo=0,misses=0,heavyPass=0;
-let loadingRef=false;function loadReference(){if(ref||loadingRef)return;loadingRef=true;fetch('assets/map-features.json').then(r=>{if(!r.ok)throw Error('Brak danych mapy');return r.json()}).then(r=>{ref=N.indexReference(r);}).catch(()=>{});}
-function estimate(points,w,h){if(points.length<9)return null;const a=p=>[p[0]/1414,p[1]/1000],b=p=>[p[0]/w,p[1]/h];let best=[],H=null,seed=5719;function rand(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n;}function inliers(hh){return points.filter(p=>{const q=T.project(hh,a(p.a));return q&&Math.hypot(q[0]*w-p.b[0],q[1]*h-p.b[1])<3.5;});}for(let i=0;i<100;i++){const ids=new Set();while(ids.size<4)ids.add(rand(points.length));const p=[...ids].map(i=>points[i]);const hh=T.homography(p.map(p=>a(p.a)),p.map(p=>b(p.b)));if(!hh)continue;const inl=inliers(hh);if(inl.length>best.length){best=inl;H=hh;if(best.length>=points.length*.85)break;}}if(best.length<9||best.length<points.length*.55)return null;H=T.homography(best.map(p=>a(p.a)),best.map(p=>b(p.b)));if(!H)return null;best=inliers(H);if(best.length<9)return null;const span=(i)=>Math.max(...best.map(p=>p.b[i]))-Math.min(...best.map(p=>p.b[i]));if(span(0)<w*.19||span(1)<h*.19)return null;const inv=T.homography(best.map(p=>b(p.b)),best.map(p=>a(p.a)));if(!inv)return null;const mid=T.project(inv,[.5,.5]),px=T.project(inv,[.6,.5]),py=T.project(inv,[.5,.6]);if(!mid||!px||!py||!mid.every(Number.isFinite)||mid[0]<-.25||mid[0]>1.25||mid[1]<-.35||mid[1]>1.35)return null;const dx=[(px[0]-mid[0])*1414,(px[1]-mid[1])*1000],dy=[(py[0]-mid[0])*1414,(py[1]-mid[1])*1000],sx=Math.hypot(...dx)/(w*.1),sy=Math.hypot(...dy)/(h*.1);if(sx<.07||sy<.07||sx>8||sy>8||sx/sy>3||sy/sx>3||dx[0]*dy[1]-dx[1]*dy[0]<=0)return null;return{H,inv,points:best,inliers:best.length};}
+importScripts('ar-data.js?v=16.0','ar-tracker.js?v=16.0','natural-tracker.js?v=16.0','features.js?v=16.0');
+const D=self.ARData,T=self.ARTracker;
+function estimate(points,w,h){if(points.length<9)return null;const a=p=>[p[0]/2828,p[1]/2000],b=p=>[p[0]/w,p[1]/h];let best=[],H=null,seed=5719;function rand(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n;}function inliers(hh){return points.filter(p=>{const q=T.project(hh,a(p.a));return q&&Math.hypot(q[0]*w-p.b[0],q[1]*h-p.b[1])<3.5;});}for(let i=0;i<100;i++){const ids=new Set();while(ids.size<4)ids.add(rand(points.length));const p=[...ids].map(i=>points[i]);const hh=T.homography(p.map(p=>a(p.a)),p.map(p=>b(p.b)));if(!hh)continue;const inl=inliers(hh);if(inl.length>best.length){best=inl;H=hh;if(best.length>=points.length*.85)break;}}if(best.length<9||best.length<points.length*.55)return null;H=T.homography(best.map(p=>a(p.a)),best.map(p=>b(p.b)));if(!H)return null;best=inliers(H);if(best.length<9)return null;const span=(i)=>Math.max(...best.map(p=>p.b[i]))-Math.min(...best.map(p=>p.b[i]));if(span(0)<w*.19||span(1)<h*.19)return null;const inv=T.homography(best.map(p=>b(p.b)),best.map(p=>a(p.a)));if(!inv)return null;const mid=T.project(inv,[.5,.5]),px=T.project(inv,[.6,.5]),py=T.project(inv,[.5,.6]);if(!mid||!px||!py||!mid.every(Number.isFinite)||mid[0]<-.25||mid[0]>1.25||mid[1]<-.35||mid[1]>1.35)return null;const dx=[(px[0]-mid[0])*2828,(px[1]-mid[1])*2000],dy=[(py[0]-mid[0])*2828,(py[1]-mid[1])*2000],sx=Math.hypot(...dx)/(w*.1),sy=Math.hypot(...dy)/(h*.1);if(sx<.07||sy<.07||sx>8||sy>8||sx/sy>3||sy/sx>3||dx[0]*dy[1]-dx[1]*dy[0]<=0)return null;return{H,inv,points:best,inliers:best.length};}
 function pick(points,w,h){const cells=new Set(),out=[];for(const p of points){const x=p.b[0],y=p.b[1];if(x<12||y<12||x>w-12||y>h-12)continue;const k=(x/Math.max(14,w/9)|0)+','+(y/Math.max(14,h/7)|0);if(cells.has(k))continue;cells.add(k);out.push(p);if(out.length>=48)break;}return out;}
 // Lightweight short-range patch tracking between absolute map registrations.
 function track(gray,old){const {g,w,h}=gray,prev=old.gray;if(w!==prev.w||h!==prev.h)return null;const out=[];for(const p of old.points){const x=Math.round(p.b[0]),y=Math.round(p.b[1]);if(x<8||y<8||x>=w-8||y>=h-8)continue;const patch=[];let min=255,max=0,sum=0;for(let j=-6;j<=6;j+=2)for(let i=-6;i<=6;i+=2){let v=prev.g[(y+j)*w+x+i];patch.push(v);min=Math.min(min,v);max=Math.max(max,v);sum+=v;}if(max-min<40)continue;const mean=sum/49;let bx=x,by=y,bs=Infinity,second=Infinity;function score(xx,yy){if(xx<7||yy<7||xx>=w-7||yy>=h-7)return Infinity;let ss=0,k=0;for(let j=-6;j<=6;j+=2)for(let i=-6;i<=6;i+=2)ss+=g[(yy+j)*w+xx+i];const shift=ss/49-mean;let d=0;for(let j=-6;j<=6;j+=2)for(let i=-6;i<=6;i+=2)d+=Math.abs(g[(yy+j)*w+xx+i]-patch[k++]-shift);return d/49;}for(let j=-21;j<=21;j+=3)for(let i=-21;i<=21;i+=3){const v=score(x+i,y+j);if(v<bs){if(Math.hypot(x+i-bx,y+j-by)>5)second=bs;bs=v;bx=x+i;by=y+j;}else if(Math.hypot(x+i-bx,y+j-by)>5&&v<second)second=v;}const cx=bx,cy=by;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){let v=score(cx+i,cy+j);if(v<bs){bs=v;bx=cx+i;by=cy+j;}}if(bs<24&&(second===Infinity||bs<second*.86||bs<5))out.push({a:p.a,b:[bx,by]});}return estimate(out,w,h);}
-// v0.12 map reference and printed coordinates already share the same 1414×1000 space.
-function canonical(n,w,h){return n.H&&n.inv?{H:n.H,inv:n.inv,source:'fragment ilustracji',inliers:n.inliers}:null;}
-function handle(m){const begin=performance.now(),{width:w,height:h}=m;const im={width:w,height:h,data:new Uint8ClampedArray(m.buffer)};if(m.mode==='workshop'){let marks=T.detect(im,D.patterns);if(!marks.some(x=>x.id===4||x.id===5)||marks.filter(x=>x.id>=30).length<2){const more=T.detect(im,D.patterns,true);for(const mk of more)if(!marks.some(x=>x.id===mk.id))marks.push(mk);}postMessage({type:'frame',id:m.id,epoch:m.epoch,mode:m.mode,pose:null,markers:marks.map(m=>({...m,center:[m.center[0]/w,m.center[1]/h],corners:m.corners.map(p=>[p[0]/w,p[1]/h])})),ms:Math.round(performance.now()-begin),ready:true});return;}// Read the printed two-digit badge; no feature search for normal spells.
-const aim=m.aim||[.5,.5];let pose=self.NumberReader.read(im,aim,m.mode==='hunt'),markers=[];if(m.mode==='token'){const relevant=Object.fromEntries(Object.entries(D.patterns).filter(([id])=>Number(id)>=30&&Number(id)<100));markers=T.detect(im,relevant);if(!markers.length)markers=T.detect(im,relevant,true);}
-if(!pose&&m.mode==='hunt'&&!ref)loadReference();if(!pose&&m.mode==='hunt'&&ref){const gray=N.gray(im),now=performance.now();let n=prior&&now-lastAbsolute<1700?track(gray,prior):null;if(!n){n=N.register(im,ref,false);if(n)lastAbsolute=performance.now();}if(n){prior={gray,points:pick(n.points,w,h)};pose=canonical(n,w,h);}else prior=null;}
+// v0.12 map reference and printed coordinates already share the same 2828×2000 space.
+
+const N=self.NaturalTracker, ref=N.indexReference(self.MapFeatures);
+self.MapFeatures=null;
+// Six distinctive motifs on each sheet. Prefer stable corners near these
+// landmarks for motion tracking, but allow close-ups anywhere on the drawing.
+const landmarks='01 04 08 17 41 47 49 53 58 71 80 94 97 103 113 124 129 144 145 149 160 174 177 188'.split(' ').map(k=>D.targets[k]);
+const anchored=p=>landmarks.some(([x,y])=>(x-p.a[0])**2+(y-p.a[1])**2<95**2);
+let previous=null,age=0,last=null,miss=0;
+function locate(im,aim,epoch){
+ const gray=N.gray(im);
+ let r=previous&&previous.epoch===epoch&&age<6?track(gray,previous):null;
+ if(!r){
+   r=N.register(im,ref,false,miss%3===2);age=0;
+   if(!r){previous=last=null;miss++;return null}
+   r.points.sort((a,b)=>Number(anchored(b))-Number(anchored(a)));
+ }else age++;
+ miss=0;
+ previous={gray,epoch,points:pick(r.points,im.width,im.height)};
+ const p=T.project(r.inv,aim);
+ if(!p){last=null;return null}
+ const id=D.pick(p[0]*D.width,p[1]*D.height);
+ const target=last&&last.id===id&&last.epoch===epoch?id:null;
+ last={id,epoch};
+ return {H:r.H,inv:r.inv,source:'illustration',target,aimed:!!target,inliers:r.inliers};
+}
+postMessage({type:'ready'});
+function handle(m){const begin=performance.now(),{width:w,height:h}=m;const im={width:w,height:h,data:new Uint8ClampedArray(m.buffer)};if(m.mode==='workshop'){let marks=T.detect(im,D.patterns);if(!marks.some(x=>x.id===4||x.id===5)||marks.filter(x=>x.id>=30).length<2){const more=T.detect(im,D.patterns,true);for(const mk of more)if(!marks.some(x=>x.id===mk.id))marks.push(mk);}postMessage({type:'frame',id:m.id,epoch:m.epoch,mode:m.mode,pose:null,markers:marks.map(m=>({...m,center:[m.center[0]/w,m.center[1]/h],corners:m.corners.map(p=>[p[0]/w,p[1]/h])})),ms:Math.round(performance.now()-begin),ready:true});return;}
+const aim=m.aim||[.5,.5];let pose=locate(im,aim,m.epoch),markers=[];if(m.mode==='token'){const relevant=Object.fromEntries(Object.entries(D.patterns).filter(([id])=>Number(id)>=30&&Number(id)<100));markers=T.detect(im,relevant);if(!markers.length)markers=T.detect(im,relevant,true);}
 postMessage({type:'frame',id:m.id,epoch:m.epoch,mode:m.mode,pose,markers:markers.map(m=>({...m,center:[m.center[0]/w,m.center[1]/h],corners:m.corners.map(p=>[p[0]/w,p[1]/h])})),ms:Math.round(performance.now()-begin),ready:true});}
-self.onmessage=e=>{if(e.data.type==='frame'){try{handle(e.data)}catch(err){prior=null;postMessage({type:'frame',id:e.data.id,epoch:e.data.epoch,mode:e.data.mode,pose:null,markers:[],ms:0,ready:true,error:err.message});}}};
+self.onmessage=e=>{if(e.data.type==='frame'){try{handle(e.data)}catch(err){postMessage({type:'frame',id:e.data.id,epoch:e.data.epoch,mode:e.data.mode,pose:null,markers:[],ms:0,ready:true,error:err.message});}}};
