@@ -1,150 +1,161 @@
-(function(root){'use strict';
-const objects={
-'01':['Dom zegarmistrza','Na drzwiach wisi kartka z symbolem dzwonu. W środku ktoś zostawił dziennik.'],
-'02':['Zastygły strażnik','Strażnik stoi nieruchomo. Pod jego stopami nie ma cienia, choć obok latarni widać cienie innych obiektów.'],
-'03':['Przechodnie','Ich cienie są normalne. Jeden wskazuje na wieżę zegarową.'],
-'04':['Wieża dzwonu','Dzwon ma pęknięcie w kształcie półksiężyca. Od jego podstawy biegnie czarny ślad.'],
-'05':['Kowal','Na kowadle leży rozgrzane żelazo. Kowal ma fartuch i rękawice.'],
-'06':['Kurier przy bramie','Płaszcz z trzema guzikami, torba z klamrą. Kurier nie ma jeszcze przesyłki.'],
-'07':['Handlarka','Handlarka ma stoisko z fiolkami i małymi narzędziami.'],
-'08':['Źródło rosy','Czysta woda kapie do kamiennej misy.'],
-'09':['Alchemiczka','Kobieta w fartuchu miesza składniki. Obok leży notatnik.'],
-'10':['Księżycowe ziele','Trzy liście w kształcie półksiężyca.'],
-'11':['Kryształ światła','Pryzmat błyszczy w słońcu.'],
-'12':['Studnia','Studnia z czystą wodą.'],
-'13':['Szczelina cieni','W łuku pod murami widać nienaturalną ciemność.'],
-'14':['Strażniczka bramy','Strażniczka obserwuje wchodzących do miasta.'],
-'15':['Kurier przy dzwonie','Trzy guziki, ta sama klamra, otwarte pudełko.'],
-'16':['Odłamek zwierciadła','Pęknięty kawałek szkła, na którym nie widać odbicia.'],
-'17':['Archiwum','Szafy pełne książek i zwojów.'],
-'18':['Skrzynia celna','Zamknięta skrzynia przy bramie.'],
-'19':['Wartownik','Drugi strażnik pilnuje wejścia. Ma normalny cień.'],
-'20':['Kamień pieczęci','Na kamieniu wyryto trzy znaki.'],
-'21':['Kurier przy straganie','Trzy guziki i torba z klamrą. Trzyma zamknięte pudełko.'],
-'22':['Stoisko staroci','Wśród towarów leżą stare monety.'],
-'23':['Most nad kanałem','Kamienny most. Pod nim płynie wąski kanał.'],
-'24':['Opuszczona kaplica','Stary budynek, którego drzwi są uchylone.']};
-const spells={inspect:['Oględziny','⌕',0,'Zbadaj widoczne szczegóły.'],vision:['Wizja','◉',1,'Ujawnij ukryte rzeczy.'],truth:['Prawda','✧',1,'Rozprosz zasłonę.'],identify:['Identyfikacja','◇',1,'Rozpoznaj magiczne właściwości.'],time:['Cofnięcie czasu','◷',2,'Odtwórz wcześniejszą scenę.'],echo:['Echo głosu','◌',1,'Odtwórz rozmowę.'],bond:['Więź','∞',1,'Zobacz magiczne połączenie.'],decode:['Odczyt','ᚱ',1,'Rozszyfruj inskrypcję.']};
-const clues={diary:['Dziennik zegarmistrza','Dziennik opisuje fałszywe polecenie dostawy lustra do wieży, trzynaste uderzenie i znak odwróconego słońca.'],origin:['Utracony cień','Strażnik został unieruchomiony przez odebranie cienia, nie przez truciznę.'],sample:['Odłamek','Pryzmat ujawnia na szkle resztkę cienia. Zebrano esencję.'],bell:['Dzwon','Wytrawiona runa w dzwonie zasila lustro. Mechanizm był przygotowany wcześniej.'],timeline06:['Przybycie','Kurier przekracza bramę z pustą torbą i zapieczętowanym poleceniem.'],timeline21:['Odbiór przesyłki','Handlarka oddaje kurierowi pudełko z lustrem i znakiem odwróconego słońca.'],timeline15:['Uruchomienie','Kurier otwiera pudełko przy dzwonie.'],timeline02:['Utrata cienia','Po uderzeniu dzwonu strażnik zastyga.'],culprit:['Sprawca','Kurier wykonał polecenie i uruchomił lustro przy dzwonie. Nie jest dowiedzione, że zaplanował pułapkę.'],maker:['Pochodzenie lustra','Człowiek w kapturze dostarczył lustro z opuszczonej kaplicy. Handlarka nie znała jego działania.'],recipe:['Karta A01','Odkryto recepturę Nalewki świtu. Weź kartę A01; informacje o właściwym procesie odczytaj z karty.'],runes:['Karta R01','Odkryto formułę Pieczęci zmierzchu. Weź kartę R01.'],portal:['Szczelina','Skradziony cień zasila szczelinę pod murami, która pozwala ominąć straż.'],secret:['Znak zleceniodawcy','Ukryta pieczęć ma kształt odwróconego słońca.'],bonusRecipe:['Karta A02','Odkryto recepturę Atramentu cieni. Weź kartę A02.'],bonus:['Dodatkowy dowód','Atrament ujawnił w kaplicy podpis: N. S. i pieczęć odwróconego słońca.']};
-const legacyEvents={'vision:01':['Ukryty dziennik','Dzwon wybił trzynastą godzinę. Strażnik zamarł, a jego cień odpłynął pod mur.',['diary']], 'truth:02':['Cień odebrany','Widać sylwetkę strażnika i pustkę w miejscu jego cienia.',['origin','timeline02']], 'identify:04':['Rezonans dzwonu','Dzwon wzmacnia zaklęcie odbierające cień.',['bell']], 'identify:16':['Niezwykłe szkło','Odłamek zatrzymuje światło. Pryzmat może oddzielić esencję od szkła.',[]], 'time:06':['Pierwsze echo','Kurier wchodzi przez bramę z pustą torbą.',['timeline06']], 'time:21':['Odbiór lustra','Handlarka przekazuje kurierowi zamknięte pudełko.',['timeline21']], 'time:15':['Trzynaste uderzenie','Kurier otwiera pudełko. Dzwon rozbrzmiewa i cień strażnika zostaje wciągnięty do lustra.',['timeline15','culprit']], 'echo:07':['Rozmowa przy straganie','Handlarka mówi: Lustro przyniesiono z opuszczonej kaplicy. Nie wiedziałam, że jest niebezpieczne.',['maker']], 'vision:09':['Zapis alchemiczki','Nalewka świtu przywraca cień, jeśli połączysz czystą rosę i księżycowe ziele. Dokładne proporcje: karta A01.',['recipe']], 'vision:17':['Stary notatnik','W archiwum znaleziono karty A01 i A02. Druga pozwoli ujawnić ślad na starym dokumencie.',['recipe','bonusRecipe']], 'bond:13':['Więź cieni','Szczelina pod murami więzi pozostałe cienie. Dzwon zasila ją przez lustro.',['portal']], 'decode:20':['Pieczęć zmierzchu','Znaki odpowiadają karcie R01. Użyj jej, by przygotować formułę.',['runes']]};
-const events={...legacyEvents,
-'vision:01':['List zza pieczęci','Zegarmistrz ukrył dziennik pod fałszywą okładką. Zapisał, że kurier miał dostarczyć zamknięte lustro do wieży na polecenie osoby podszywającej się pod Radę. Po trzynastym uderzeniu strażnik utracił cień. W dzienniku widnieje znak odwróconego słońca.',['diary']],
- 'truth:02':['Cień odebrany','Prawda odsłania cienką, czarną nić urwaną u stóp strażnika. Nie jest skamieniały: ktoś odłączył jego cień, który stanowi kotwicę jego życia.',['origin','timeline02']],
- 'identify:04':['Rezonans dzwonu','Pęknięcie dzwonu jest wytrawioną runą. Zamienia dźwięk w impuls zasilający lustro. To przygotowany mechanizm, nie przypadek.',['bell']],
- 'identify:16':['Niezwykłe szkło','Odłamek zatrzymuje światło. Pozostała w nim część skradzionego cienia i pamięć impulsu. Pryzmat może oddzielić esencję od szkła.',[]],
- 'time:06':['Pierwsze echo','Kurier przybywa z pustą torbą. Czyta zapieczętowane polecenie: odebrać paczkę i dostarczyć ją do wieży, nie otwierając przed trzynastym uderzeniem.',['timeline06']],
- 'time:21':['Odbiór lustra','Handlarka przekazuje kurierowi pudełko. Na pokrywie widnieje odwrócone słońce. Kurier sprawdza pieczęć i rusza ku wieży.',['timeline21']],
- 'time:15':['Trzynaste uderzenie','Kurier wykonuje polecenie i otwiera pudełko. Dzwon rozbrzmiewa; lustro pęka, a cień strażnika znika. Kurier odskakuje przerażony. To on uruchomił pułapkę, ale ktoś ją wcześniej zaplanował.',['timeline15','culprit']],
- 'echo:07':['Rozmowa przy straganie','Handlarka: Nie otwierałam pudełka. Człowiek w kapturze przywiózł je z opuszczonej kaplicy i zapłacił za przekazanie kurierowi. Pokazał znak odwróconego słońca.',['maker']],
- 'vision:09':['Zapis alchemiczki','Alchemiczka badała dawniej utratę cienia. Nalewka świtu odbudowuje kotwicę życia z rosy, księżycowego ziela i esencji pobranej z artefaktu. Zabezpieczyła instrukcję jako kartę A01.',['recipe']],
- 'vision:17':['Stary notatnik','Archiwum zawiera receptury zakonu dawnych badaczy. Karta A01 opisuje Nalewkę świtu; A02 umożliwia odczytanie ukrytego podpisu w kaplicy.',['recipe','bonusRecipe']],
- 'bond:13':['Więź cieni','Widzisz nić od dzwonu do szczeliny. Cień strażnika miał zasilić przejście pod murami. Ktoś próbował otworzyć drogę, omijając straż miasta.',['portal']],
- 'decode:20':['Pieczęć zmierzchu','Kamień pochodzi z dawnego systemu ochrony miasta. Trzy runy opisują zamknięcie, odłączenie i ustabilizowanie przejścia. Ich kolejność zachowała karta R01.',['runes']]
+(function(root){
+'use strict';
+const drawingPatterns={
+  "sun": {
+    "name": "Odwrócone słońce",
+    "description": "Odtwórz romb i promień biegnący od jego dolnego wierzchołka. To znak słońca.",
+    "paths": [
+      [
+        2,
+        14,
+        22,
+        10,
+        2
+      ],
+      [
+        22,
+        27
+      ]
+    ],
+    "nodes": [
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        5
+      ]
+    ]
+  },
+  "seal": {
+    "name": "Znak zamknięcia",
+    "description": "Narysuj dwa pionowe boki i dwie przekątne, tworząc runę zamknięcia. Możesz rysować w kilku ruchach.",
+    "paths": [
+      [
+        0,
+        20
+      ],
+      [
+        4,
+        24
+      ],
+      [
+        0,
+        24
+      ],
+      [
+        4,
+        20
+      ]
+    ],
+    "nodes": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  }
 };
-
-Object.assign(clues,{
- witnesses:['Świadkowie','Przechodnie wskazują wieżę. Tylko jeden strażnik utracił cień.'],control:['Próba kontrolna','Prawda na wartowniku potwierdza normalny cień: to klątwa wybiórcza.'],sunSketch:['Kopia znaku','Odwrócone słońce: romb i promień skierowany w dół. Zapisano wzorzec w grymuarze.'],prism:['Pryzmat','Pryzmat rozszczepia światło bez zasilania klątwy; nadaje się do bezpiecznej ekstrakcji.'],glassLink:['Wspólny rezonans','Dzwon i szkło mają tę samą sygnaturę. Próbka pochodzi z mechanizmu pułapki.'],gateEcho:['Kontrola przy bramie','Strażniczka sprawdziła dokument przewozowy i otworzyła skrzynię celną.'],chestEcho:['Rejestr celny','Skrzynia zawiera rejestr: kurier dostał zgodę na wejście, nie miał jeszcze lustra.'],gateLink:['Kontrola celna','Strażniczka otworzyła skrzynię z rejestrem, nie przesyłkę z lustrem.'],courierLink:['Ta sama osoba','Trzy guziki i klamra potwierdzają tożsamość kuriera przy bramie i straganie.'],chapelLink:['Trasa lustra','Relacja handlarki i ślady w kaplicy potwierdzają miejsce pochodzenia przesyłki.'],chapelTrace:['Ślad w kaplicy','Na progu widnieje znak odwróconego słońca i pył ze szklanego opakowania.'],pureWater:['Czysta baza','Pryzmat potwierdza, że rosa nie jest skażona.'],herbTest:['Stabilizator','Ziele rozprasza rezonans; nadaje się na dodatek do nalewki.'],recovery:['Próba leczenia','Strażnik rusza ręką i znów rzuca cień.'],recoveryTruth:['Kontrola po leczeniu','Prawda potwierdza, że kotwica życia została odbudowana.'],bellBond:['Kierunek impulsu','Energia płynie od dzwonu w kierunku szczeliny pod murem.'],portalLink:['Obwód pułapki','Dzwon jest źródłem, szczelina odbiornikiem; zamknięcie odbiornika przerywa obwód.'],sealSketch:['Wzorzec pieczęci','Dwie przekątne i dwa pionowe boki odtwarzają strukturę runy zamknięcia.'],sealCheck:['Kontrola pieczęci','Więź potwierdza, że połączenie zostało przerwane.'],orderLink:['Sfałszowane polecenie','Dziennik i echo otwarcia pudełka potwierdzają wykonanie polecenia, nie autorstwo spisku.'],victimLink:['Ofiara i odbiornik','Kradzież cienia miała zasilić przejście. Po leczeniu i zamknięciu obwód jest martwy.']});
-Object.assign(events,{
- 'truth:19':['Cień nienaruszony','Wartownik ma zwykły cień. Klątwa nie objęła wszystkich mieszkańców.',['control']],
- 'identify:11':['Bezpieczne narzędzie','Pryzmat rozdziela sygnatury światła. Można użyć go do analizy szkła.',['prism']],
- 'time:14':['Kontrola przy bramie','Strażniczka sprawdza polecenie kuriera, otwiera skrzynię celną i wpisuje go do rejestru.',['gateEcho']],
- 'time:18':['Rejestr wejścia','W skrzyni są wpisy kontroli. Kurier został odprawiony przed odbiorem przesyłki.',['chestEcho']],
- 'bond:04':['Kierunek impulsu','Z pęknięcia dzwonu biegnie nić w kierunku łuku pod murami.',['bellBond']]
-});
-const drawingPatterns={sun:{name:'Odwrócone słońce',description:'Odtwórz romb i promień biegnący od jego dolnego wierzchołka. To kopia znaku z dziennika.',paths:[[2,14,22,10,2],[22,27]],nodes:[[2,0],[4,2],[2,4],[0,2],[2,5]]},seal:{name:'Znak zamknięcia',description:'Narysuj dwa pionowe boki i dwie przekątne, tworząc runę zamknięcia. Możesz rysować w kilku ruchach.',paths:[[0,20],[4,24],[0,24],[4,20]],nodes:[[0,0],[4,0],[0,4],[4,4]]}};
-// Edges are keyed without direction; each stroke can be drawn in either direction.
+const itemNames={
+  "water": "Czysta rosa",
+  "herbs": "Księżycowe ziele",
+  "antidote": "Nalewka świtu",
+  "crystal": "Pryzmat światła",
+  "empty": "Odłamek zwierciadła",
+  "book": "Księga",
+  "gold": "Złoto",
+  "key": "Klucz",
+  "essence": "Esencja cienia",
+  "elixir": "Atrament cieni"
+};
+const physicalItems=[
+  "water",
+  "herbs",
+  "antidote",
+  "crystal",
+  "empty",
+  "elixir"
+];
+const recipes={
+  "antidote": {
+    "name": "Nalewka świtu",
+    "known": "recipe",
+    "physical": [
+      "water",
+      "herbs"
+    ],
+    "virtual": [
+      "essence"
+    ],
+    "temp": "low",
+    "stir": "right",
+    "power": 2,
+    "card": "A01",
+    "consume": [
+      "water",
+      "herbs",
+      "essence"
+    ]
+  },
+  "elixir": {
+    "name": "Atrament cieni",
+    "known": "bonusRecipe",
+    "physical": [
+      "water",
+      "crystal"
+    ],
+    "virtual": [],
+    "temp": "high",
+    "stir": "left",
+    "power": 1,
+    "card": "A02",
+    "consume": [
+      "water"
+    ]
+  }
+};
+const runeSpells={
+  "seal": {
+    "name": "Pieczęć zmierzchu",
+    "symbol": "ᚾ",
+    "sequence": [
+      "ᚾ",
+      "ᛟ",
+      "ᛞ"
+    ],
+    "known": "runes",
+    "card": "R01"
+  }
+};
 const edge=(a,b)=>[a,b].sort((x,y)=>x-y).join('-');
 function patternEdges(pattern){return pattern.paths.flatMap(path=>path.slice(1).map((b,i)=>edge(path[i],b))).sort();}
 function validDrawing(id,edges){const p=drawingPatterns[id];return !!p&&Array.isArray(edges)&&edges.length===patternEdges(p).length&&[...edges].sort().join(',')===patternEdges(p).join(',');}
-const connections={
- '04+16':{at:3,need:['bell','sample'],clue:'glassLink'},
- '14+18':{at:5,need:['gateEcho','chestEcho'],clue:'gateLink'},
- '06+21':{at:5,need:['timeline06','timeline21'],clue:'courierLink'},
- '07+24':{at:6,need:['maker','chapelTrace'],clue:'chapelLink'},
- '04+13':{at:9,need:['bellBond','portal'],clue:'portalLink'},
- '01+15':{at:11,need:['diary','culprit'],clue:'orderLink'},
- '02+13':{at:11,need:['recoveryTruth','sealCheck','portalLink'],clue:'victimLink'}
-};
-
-// Editorial rewrites do not make a previously seen, unchanged echo cost mana again.
-function canonicalEchoSignature(k,sig){const old=legacyEvents[k],next=events[k];if(!old||!next)return sig;try{const a=JSON.parse(sig);if(a[0]===old[0]&&a[1]===old[1])return JSON.stringify([next[0],next[1],a[2]||'']);}catch{}return sig;}
-const itemNames={water:'Czysta rosa',herbs:'Księżycowe ziele',antidote:'Nalewka świtu',crystal:'Pryzmat światła',empty:'Odłamek zwierciadła',book:'Księga',gold:'Złoto',key:'Klucz',essence:'Esencja cienia',elixir:'Atrament cieni'};const physicalItems=['water','herbs','antidote','crystal','empty','elixir'];
-const recipes={antidote:{name:'Nalewka świtu',known:'recipe',physical:['water','herbs'],virtual:['essence'],temp:'low',stir:'right',power:2,card:'A01',consume:['water','herbs','essence']},elixir:{name:'Atrament cieni',known:'bonusRecipe',physical:['water','crystal'],virtual:[],temp:'high',stir:'left',power:1,card:'A02',consume:['water']}};
-const runeSpells={seal:{name:'Pieczęć zmierzchu',symbol:'ᚾ',sequence:['ᚾ','ᛟ','ᛞ'],known:'runes',card:'R01'}};
-const missions=[{id:'01',name:'Trzynaste uderzenie',desc:'Ktoś podrobił pieczęć Rady i sprowadził do Wroniego Brodu zakazany artefakt. Po trzynastym uderzeniu dzwonu strażnik zamarł bez cienia. Jako adept dostajesz polowy grymuar z pieczęciami bezpieczeństwa. Mentorka Irena prowadzi Cię przez jego nauki za pomocą magicznej więzi; każdą kolejną formułę odpieczętuje, gdy dowody uzasadnią jej użycie. Ustal, kto uruchomił pułapkę, uratuj strażnika i powstrzymaj otwarcie przejścia.'},{id:'02',name:'Zaginiony testament',desc:'Nowa sprawa w tym samym mieście.',locked:true}];
-const lessons=[
-{name:'Pierwszy trop',goal:'Zbadaj zastygłego strażnika i odkryj dziennik zegarmistrza.',brief:'Irena: Dostałeś polowy grymuar, w którym na razie są otwarte tylko najbezpieczniejsze techniki. Oględziny pokażą to, co widoczne. Wizja ujawni rzeczy ukryte. Zanim użyjemy silniejszej magii, musimy wiedzieć, z czym mamy do czynienia. Zbadaj strażnika i poszukaj relacji zegarmistrza.',hint:'Oględziny 02; Wizja 01.',unlock:['Oględziny','Wizja'],why:'Irena przekazuje Ci grymuar adepta i uczy dwóch bezpiecznych technik.'},
-{name:'Zabrane światło',goal:'Ujawnij naturę klątwy.',brief:'Irena: Dziennik wspomina o zakazanym lustrze, a strażnik nie rzuca cienia. To może być iluzja albo uszkodzenie kotwicy życia. Otwieram pieczęć Prawdy. Zastosuj ten czar na ofierze, aby rozstrzygnąć, co naprawdę się stało.',hint:'Prawda 02.',unlock:['Prawda'],why:'Dziennik i oględziny wskazują na zakazaną magię. Irena uczy Prawdy, aby odróżnić iluzję od rzeczywistej klątwy.'},
-{name:'Dwie poszlaki',goal:'Zbadaj dzwon oraz odłamek zwierciadła.',brief:'Irena: Cień został oderwany od życia strażnika. Poszukaj przedmiotów, które mogły przenieść tę energię. Uczę Cię Identyfikacji, abyś nie dotykał nieznanych artefaktów w ciemno. Od tej chwili silniejsze czary zużywają manę; możesz ją odzyskiwać, układając kręgi runiczne pod licznikiem many.',hint:'Identyfikacja 04 i 16.',unlock:['Identyfikacja','Rytuał'],why:'Prawda potwierdziła kradzież cienia. Irena odpieczętowuje Identyfikację i rytuał regeneracji, gdy zaczynasz pracę z aktywną magią.'},
-{name:'Laboratorium',goal:'Zbierz szkło i pryzmat; rozdziel esencję od szkła.',brief:'Irena: Dzwon jest wzmacniaczem, a odłamek przechowuje ślad skradzionego cienia. Skoro znasz ich naturę, zezwalam na bezpieczne pobranie próbki. Masz polową pracownię. Zdobądź szkło i pryzmat światła, potem przejdź do zakładki Pracownia. Pokażę Ci, jak oddzielić esencję od próbki.',hint:'Weź 16 i 11. Pracownia → Zbadaj układ. Górne pole BADANY: odłamek; dolne NARZĘDZIE: pryzmat.',unlock:['Weź','Pracownia','Torba'],why:'Identyfikacja wykazała, że próbkę można bezpiecznie zbadać. Irena zezwala na pobieranie przedmiotów i udostępnia pracownię.'},
-{name:'Pusta torba, pełne pudełko',goal:'Odtwórz trzy echa tego samego kuriera.',brief:'Irena: Pryzmat wydobył z próbki nie tylko esencję, ale też zapis impulsu. Teraz grymuar ma punkt odniesienia do przeszłości. Uczę Cię Cofnięcia czasu. Znajdź kuriera po trzech guzikach i klamrze torby, a następnie odczytaj każde z jego trzech ech. Nie zakładaj jeszcze, że to on zaplanował atak.',hint:'Cofnięcie czasu 06, 21, 15.',unlock:['Cofnięcie czasu'],why:'Wydobyta esencja zawiera pamięć impulsu. Pozwala Irenie dostroić grymuar do przeszłości i odpieczętować Cofnięcie czasu.'},
-{name:'Trzynasta godzina',goal:'Ułóż cztery wydarzenia w kolejności.',brief:'Irena: Masz wszystkie fragmenty, ale same obrazy nie dowodzą kolejności. Otwieram tablicę chronologii. Porównaj stan torby, pudełka i cień strażnika. Oddziel przyczynę od skutku i sprawdź, kiedy pułapka została uruchomiona.',hint:'06 → 21 → 15 → 02.',unlock:['Chronologia'],why:'Zebrane echa tworzą pełny materiał do rekonstrukcji. Irena udostępnia tablicę chronologii.'},
-{name:'Karta świtu',goal:'Odtwórz rozmowę handlarki i odkryj recepturę A01.',brief:'Irena: Kurier uruchomił pułapkę, ale jego reakcja wskazuje, że nie znał skutków. Musimy odnaleźć osobę, która dostarczyła lustro. Uczę Cię Echa głosu, żebyś mógł usłyszeć rozmowę przy straganie. Jednocześnie otwieram Księgę wiedzy: poszukaj u alchemiczki lub w archiwum sposobu na uratowanie strażnika. Gdy odkryjesz recepturę, zabierz fizyczną kartę A01.',hint:'Echo głosu 07; Wizja 09 lub 17.',unlock:['Echo głosu','Księgi'],why:'Chronologia dowodzi, że kurier otrzymał paczkę od handlarki. Potrzebujesz Echa głosu do ustalenia pochodzenia lustra i Księgi do znalezienia lekarstwa.'},
-{name:'Warzenie',goal:'Uwarz Nalewkę świtu w pracowni.',brief:'Irena: Receptura A01 opisuje sposób przywrócenia kotwicy życia. Teraz masz wiedzę potrzebną do bezpiecznego warzenia. Zbierz składniki, otwórz Pracownię i skorzystaj z butli. Fizyczna rosa w BAZIE, ziele w DODATKU, esencja z badania w Torbie. Trzy parametry odczytaj z karty. Nie zgaduj na ślepo.',hint:'Weź 08 (lub 12), 10; esencja z badania. Niska, prawo, moc 2.',unlock:['Alchemia'],why:'Odkryta receptura A01 oraz dowody pochodzenia lustra dają bezpieczną procedurę leczenia. Irena udostępnia butlę.'},
-{name:'Powrót cienia',goal:'Przywróć cień strażnikowi.',brief:'Irena: Nalewka jest stabilna. Uczę Cię, jak przekazać fizyczny przedmiot do zapisu historii. Weź żeton Nalewki świtu z puli i połóż obok numeru strażnika, nie zasłaniając cyfr. Wybierz Przedmiot, pokaż kamerze żeton i numer, potwierdź użycie. Zużyty żeton wróci do puli.',hint:'Nalewka świtu → 02.',unlock:['Użyj przedmiotu'],why:'Udane warzenie daje stabilną miksturę. Irena zezwala na pierwszą fizyczną ingerencję w historię.'},
-{name:'Pod murami',goal:'Odnajdź tajne echo i ustal więź szczeliny.',brief:'Irena: Strażnik żyje. Gdy jego cień wrócił, poczułam drugi koniec zerwanej nici pod murami. Otwieram Szukanie ech i Więź. Pierwsze ujawnia niewidoczne ślady magii, drugie pokazuje, z czym są połączone. Zbadaj aurę w okolicy łuku. Nie wystarczy uratować ofiary, jeśli przejście nadal działa.',hint:'Szukaj echa przy 13 (na lewo od łuku); Więź 13.',unlock:['Szukaj ech','Więź'],why:'Powrót cienia odsłonił aktywną magiczną nić. Można teraz dostroić soczewkę do ukrytych ech i zbadać Więź.'},
-{name:'Pieczęć zmierzchu',goal:'Odkryj kartę R01, ułóż formułę i zamknij szczelinę.',brief:'Irena: Więź dowodzi, że szczelina miała umożliwić komuś wejście do miasta poza strażą. Nie znamy jej konstruktora, ale dawne kamienie ochronne mogą zawierać formułę zamknięcia. Uczę Cię Odczytu. Odszukaj kamień pieczęci, zabierz kartę R01 i odtwórz formułę w Księdze. Dopiero wtedy grymuar pozna nowy czar. Użyj go na szczelinie.',hint:'Odczyt 20; R01: ᚾ ᛟ ᛞ; Pieczęć na 13.',unlock:['Odczyt','Runy'],why:'Odkryłeś mechanizm szczeliny i znak zleceniodawcy. Irena uczy Odczytu, ale zaklęcie Pieczęci musisz sam poznać z kamienia i karty R01.'},
-{name:'Raport Rady',goal:'Złóż raport na podstawie dowodów.',brief:'Irena: Przejście jest zamknięte, a strażnik bezpieczny. Rada potrzebuje faktów, nie domysłów. Wskaż ofiarę, źródło rezonansu, osobę, która uruchomiła lustro, i miejsce jego pochodzenia. Nie oskarżaj kuriera o zaplanowanie pułapki bez dowodów. Jeśli znalazłeś kartę A02, możesz jeszcze ujawnić podpis w kaplicy.',hint:'02, 04, 15, 24.',unlock:['Raport'],why:'Uratowanie strażnika i zamknięcie przejścia zabezpieczyły miasto. Irena otwiera formularz raportu dla Rady.'}
-];
-
-const extendedLessons=[
- ['Zbadaj ofiarę, świadków i dziennik.','Najpierw porównaj strażnika z przechodniami. Dopiero gdy ustalisz, że zdarzenie nie dotyczy całej ulicy, odczytaj zapis zegarmistrza.','Oględziny 02 i 03; Wizja 01.'],
- ['Sprawdź klątwę na dwóch strażnikach i przerysuj znak.','Zanim zaufasz Prawdzie, wykonaj próbę kontrolną na wartowniku z normalnym cieniem. W dzienniku jest odwrócone słońce. Przerysuj je palcem w zakładce Rysuj znak, aby zachować wzorzec do późniejszego porównania.','Prawda 02 i 19; Rysuj znak → Odwrócone słońce.'],
- ['Zbadaj źródło, próbkę i narzędzie.','Nie pobieraj szkła, dopóki nie ustalisz także, czy pryzmat można bezpiecznie wykorzystać.','Identyfikacja 04, 16, 11.'],
- ['Wyizoluj esencję i sprawdź związek szkła z dzwonem.','Po ekstrakcji porównaj dwa dowody. W nowej akcji Połączenia wpisz numery źródła impulsu i próbki. Wniosek musi być oparty na zebranych poszlakach.','Weź 16 i 11; pracownia BADANY: odłamek, NARZĘDZIE: pryzmat; Połączenia 04+16.'],
- ['Odtwórz trzy echa kuriera oraz kontrolę celną.','Nie wystarczą trzy obrazy kuriera: sprawdź, co zrobiła strażniczka przy bramie i co było w skrzyni celnej. Rozróżnij skrzynię od pudełka z lustrem.','Cofnięcie czasu 06, 21, 15, 14 i 18.'],
- ['Ułóż chronologię i potwierdź dwie relacje.','Po ułożeniu wydarzeń zweryfikuj, kto otworzył skrzynię celną i czy kurier przy bramie to ten sam człowiek co przy straganie.','Chronologia 06 → 21 → 15 → 02; Połączenia 14+18 oraz 06+21.'],
- ['Ustal pochodzenie lustra i znajdź lekarstwo.','Relacja handlarki to tylko zeznanie. Obejrzyj kaplicę, połącz jej ślad z relacją, a potem odszukaj recepturę Nalewki świtu.','Echo głosu 07; Oględziny 24; Połączenia 07+24; Wizja 09 lub 17.'],
- ['Sprawdź składniki, potem uwarz nalewkę.','Pryzmat posłuży teraz do dwóch prób jakości: osobno sprawdź rosę i ziele na stole. Dopiero po obu udanych testach użyj butli.','Weź 08 (lub 12) i 10; stół: rosa + pryzmat, ziele + pryzmat; A01: niska, prawo, moc 2, esencja.'],
- ['Ulecz strażnika i potwierdź skuteczność.','Sam ruch strażnika jeszcze nie oznacza, że klątwa ustąpiła. Po podaniu nalewki wykonaj oględziny i kontrolę Prawdą.','Nalewka na 02; Oględziny 02 i Prawda 02 po leczeniu.'],
- ['Odkryj ukryty znak i odtwórz obwód.','Porównaj ukryty znak z kopią w grymuarze. Następnie zbadaj oba końce nici: dzwon i szczelinę. Połącz je w tablicy dedukcji.','Szukaj echa przy 13; Więź 13 i 04; Połączenia 04+13.'],
- ['Odtwórz runę, zamknij szczelinę i sprawdź pieczęć.','Z kamienia odczytaj R01. Zanim zapamiętasz formułę, przerysuj znak zamknięcia palcem. Po rzuceniu pieczęci sprawdź Więzią, czy przepływ naprawdę ustał.','Odczyt 20; Rysuj znak → Znak zamknięcia; Księgi R01; Pieczęć 13; Więź 13.'],
- ['Udowodnij dwie końcowe zależności i złóż raport.','Rada wymaga logicznego uzasadnienia. Połącz dziennik z momentem uruchomienia lustra oraz ofiarę z odbiornikiem energii. Dopiero wtedy złóż raport.','Połączenia 01+15, 02+13; Raport 02, 04, 15, 24.']
-];
-lessons.forEach((l,i)=>{const [goal,extra,hint]=extendedLessons[i];l.goal=goal;l.brief+=' '+extra;l.hint=hint;});
-lessons[1].unlock.push('Rysuj znak');lessons[3].unlock.push('Połączenia');
-
-// Scenario-local responses share the universal target coordinates. Mission 02 is a data preview, not playable.
-const scenarioEvents={'01':events,'02':{'vision:01':['Ukryta koperta','W dzienniku zegarmistrza ukryto kopertę z odciskiem sygnetu. W tej sprawie nie ma związku z dzwonem.',[]],'echo:07':['Rozmowa o testamencie','Handlarka pamięta kupca szukającego wosku do pieczęci.',[]],'time:21':['Zamiana przesyłki','Kurier otrzymuje kopertę z testamentem, nie lustro.',[]]}};
-function resolveEvent(mission,action,target){return scenarioEvents[mission]?.[action+':'+target]||null;}
-const initial=(tutorial=true)=>({version:12,mission:'01',tutorial:{stage:0},mana:8,testMana:false,paradox:0,turn:0,rests:0,seen:{},evidence:[],items:[],taken:[],history:[],runes:[],timeline:[],flags:{},report:null,ending:null});
-const stage=s=>Math.min(s.tutorial.stage,lessons.length-1),lesson=s=>lessons[stage(s)];const unlockAt={inspect:0,vision:0,truth:1,identify:2,rest:2,take:3,workshop:3,time:4,timeline:5,echo:6,brew:7,use:8,arEcho:9,bond:9,decode:10,learnRune:10,rune:10,report:11,draw:1,connect:3};const navAt={spells:0,journal:0,items:3,workshop:3,time:5,book:6,report:11};const allowed=(s,a)=>stage(s)>=(unlockAt[a]??99),navAllowed=(s,a)=>stage(s)>=(navAt[a]??99),runeAllowed=(s,r)=>allowed(s,'rune')&&s.runes.includes(r.name);
-const taken={'16':'empty','11':'crystal','08':'water','12':'water','10':'herbs','17':'book','22':'gold'};
-function execute(state,action,target='',extra={}){const s=JSON.parse(JSON.stringify(state)),n=stage(s);target=String(target).padStart(2,'0');let result={ok:true,title:'',text:'',target,clues:[]};const fail=(title,text)=>({state,result:{ok:false,title,text,target,clues:[]}}),say=(title,text)=>Object.assign(result,{title,text}),grant=(...keys)=>keys.forEach(k=>{if(!s.evidence.includes(k)){s.evidence.push(k);result.clues.push(k)}}),has=k=>s.evidence.includes(k),add=i=>{if(!s.items.includes(i))s.items.push(i)},remove=(...ids)=>s.items=s.items.filter(i=>!ids.includes(i)),spend=c=>{if(s.testMana||n<2)return true;if(s.mana<c)return false;s.mana-=c;return true},seen=(a,b)=>!!s.seen[a+':'+b];
-if(!allowed(s,action)||s.ending)return fail('Jeszcze nie teraz','Ta umiejętność nie jest dostępna na tym etapie.');
-if(spells[action]){if(!objects[target])return fail('Nieznany cel','Wskaż obiekt na mapie.');const k=action+':'+target,e=resolveEvent(s.mission,action,target);if((k==='vision:09'||k==='vision:17')&&n<6)return fail('Brak kontekstu','Jeszcze nie potrafisz zinterpretować zapisu.');
-// Compute the actual response before charging mana. A historical echo stays historical.
-let keys=[];
-if(action==='inspect'){say(...objects[target]);if(target==='03')keys=['witnesses'];if(target==='24'){say('Ślad w kaplicy','Na progu widnieje znak odwróconego słońca i pył ze szklanego opakowania.');keys=['chapelTrace'];}}else if(e){say(e[0],e[1]);keys=e[2];}else say('Brak magicznego echa','Nic nowego. Spróbuj innego tropu.');
-if(k==='truth:02')result.animation='shadow';
-if(s.mission==='01'&&s.flags.restored&&target==='02'){
- if(action==='inspect'){say('Strażnik odzyskał cień','Strażnik znów się porusza. Pod jego stopami widać przywrócony cień.');keys=['recovery'];}
- if(action==='truth'){say('Cień przywrócony','Prawda potwierdza, że cień powrócił. Klątwa już nie działa.');result.animation='restore';keys=['recoveryTruth'];}
-}
-if(s.mission==='01'&&s.flags.portalSealed&&target==='13'){
- if(action==='inspect')say('Zamknięta szczelina','Łuk pod murami jest spokojny. Pieczęć odcina przepływ cieni.');
- if(action==='bond'){say('Więź przerwana','Pieczęć odcięła magiczne połączenie dzwonu i szczeliny. Cienie nie przepływają.');keys=['sealCheck'];}
-}
-const signature=r=>JSON.stringify([r.title,r.text,r.animation||'']);
-const sig=signature(result),historyKey=s.mission+':'+k,previous=s.seen[k];
-s.responseHistory??={};const normalizeSig=s.mission==='01'?v=>canonicalEchoSignature(k,v):v=>v;const known=(s.responseHistory[historyKey]||[]).map(normalizeSig);
-// Existing 0.12.3 saves have the first response in seen; no migration/reset required.
-if(known.includes(sig)||(!known.length&&previous&&normalizeSig(signature(previous))===sig))return{state,result:{...result,cached:true,clues:[]}};
-if(!spend(spells[action][2]))return fail('Za mało many','Ukończ rytuał.');
-grant(...keys);s.responseHistory[historyKey]=[...new Set([...known,...(previous&&!known.length?[normalizeSig(signature(previous))]:[]),sig])];s.seen[k]={...result};}
-else if(action==='draw'){const id=extra.pattern;if(id==='sun'&&!has('diary')||id==='seal'&&!has('runes'))return fail('Brak wzorca','Najpierw odkryj odpowiedni zapis.');if(!validDrawing(id,extra.edges))return fail('Niepełny znak','Odtwórz wszystkie linie wzorca.');const clue=id==='sun'?'sunSketch':'sealSketch';if(has(clue))return{state,result:{ok:true,title:'Znak zachowany',text:'Ten wzorzec już znajduje się w grymuarze.',clues:[],cached:true}};grant(clue);say('Znak odtworzony',clues[clue][1]);}
-else if(action==='connect'){const nums=extra.numbers||[];const k=nums.length===2?nums.map(v=>String(v).padStart(2,'0')).sort().join('+'):'';const c=connections[k];if(!c||n<c.at||!c.need.every(has))return fail('Brak potwierdzenia','Te dwa obiekty nie tworzą jeszcze udowodnionej zależności. Poszukaj poszlak.');if(has(c.clue))return{state,result:{ok:true,title:'Znana zależność',text:clues[c.clue][1],clues:[],cached:true}};grant(c.clue);say(clues[c.clue][0],clues[c.clue][1]);}
-else if(action==='take'){const i=taken[target];if(!i||s.taken.includes(target)||s.items.includes(i))return fail('Niedostępny przedmiot','Nie ma tu dostępnego przedmiotu.');if(['water','herbs'].includes(i)&&n<7)return fail('Jeszcze nie teraz','Najpierw poznaj recepturę.');if(!['empty','crystal','water','herbs'].includes(i))return fail('Niepotrzebny przedmiot','Nie jest potrzebny w tej sprawie.');s.taken.push(target);add(i);say('Zdobyto',itemNames[i]+'. Weź odpowiedni żeton z puli.');}
-else if(action==='workshop'){const a=extra.items||[];if(a.length!==2||a.some(i=>!s.items.includes(i)))return fail('Brak przedmiotów','Połóż dwa zdobyte żetony na właściwych polach.');if(a[1]==='crystal'&&['water','herbs','antidote','elixir'].includes(a[0])){const info={water:'Pryzmat nie ujawnia żadnego osadu: rosa jest czysta.',herbs:'Liście reagują na światło pryzmatu. Zwalniają rezonans klątwy.',antidote:'Nalewka ma stabilną aurę świtu. Można jej użyć na ofierze.',elixir:'Atrament ujawni pismo ukryte magią światła.'};say('Analiza materiału',info[a[0]]);if(a[0]==='water')grant('pureWater');if(a[0]==='herbs')grant('herbTest');}else {if(a[0]!=='empty'||a[1]!=='crystal')return fail('Nieprawidłowy układ','Próbka na polu BADANY, pryzmat na polu NARZĘDZIE.');if(s.flags.sampleExtracted)return fail('Próbka zbadana','Esencja jest w torbie.');s.flags.sampleExtracted=true;add('essence');grant('sample');say('Ekstrakcja','Pryzmat rozszczepia światło, odsłaniając pamięć impulsu. Esencja cienia trafia do Torby jako składnik wirtualny. Odłóż oba fizyczne żetony na półkę - nie zostały zużyte.');}}
-else if(action==='brew'){const r=recipes[extra.recipe];if(extra.recipe==='antidote'&&(!has('pureWater')||!has('herbTest')))return fail('Najpierw sprawdź składniki','Zbadaj rosę i ziele osobno z pryzmatem na stole.');if(!r||!has(r.known))return fail('Nieznana receptura','Odkryj kartę A01.');const items=extra.items||[],v=extra.virtual||[];if(items.join(',')!==r.physical.join(',')||v.join(',')!==r.virtual.join(',')||[...items,...v].some(i=>!s.items.includes(i)))return fail('Zły układ','Sprawdź bazę, dodatek i wirtualną esencję.');if(extra.temp!==r.temp||extra.stir!==r.stir||Number(extra.power)!==r.power)return fail('Niestabilna mikstura','Składniki nie zostały zużyte. Sprawdź kartę '+r.card+'.');if(s.items.includes(extra.recipe)||(extra.recipe==='antidote'&&s.flags.restored)||(extra.recipe==='elixir'&&s.flags.inkUsed))return fail('Mikstura gotowa','Nie potrzebujesz drugiej.');remove(...r.consume);add(extra.recipe);say(r.name,extra.recipe==='elixir'?'Rosa została zużyta, pryzmat pozostaje. Weź żeton atramentu z puli.':'Rosa, ziele i wirtualna esencja zostały zużyte. Odłóż żetony rosy i ziela do puli i weź z niej żeton Nalewki świtu. Połóż go na półce.');}
-else if(action==='use'){if(extra.item==='elixir'&&target==='24'&&s.items.includes('elixir')&&!s.flags.inkUsed){remove('elixir');s.flags.inkUsed=true;grant('bonus');say('Ukryty podpis','Atrament ujawnia podpis N. S. i znak odwróconego słońca na dokumencie w kaplicy.');}else {if(extra.item!=='antidote'||target!=='02'||!s.items.includes('antidote')||s.flags.restored)return fail('Brak efektu','Potrzebujesz zdobytej Nalewki świtu na strażniku.');remove('antidote');s.flags.restored=true;s.paradox++;say('Cień powrócił','Strażnik odzyskuje cień i znów się porusza.');result.animation='restore';}}
-else if(action==='timeline'){if((extra.order||[]).join(',')!=='06,21,15,02'||!['06','21','15','02'].every(i=>has('timeline'+i)))return fail('Niespójna historia','Porównaj stan pudełka i cień strażnika.');s.timeline=[...extra.order];say('Chronologia ustalona','Przybycie, odbiór, otwarcie, utrata cienia. Kurier jest wykonawcą polecenia, ale nie musi być jego autorem.');}
-else if(action==='arEcho'){if(extra.echo!=='a'||(s.flags.arEchoes||[]).includes('a'))return fail('Brak echa','Nie ma tu nowego echa.');s.flags.arEchoes=['a'];grant('secret');say('Ukryta pieczęć','Znak odwróconego słońca prowadzi do szczeliny.');}
-else if(action==='learnRune'){const r=runeSpells.seal;if(!has('sealSketch')||!has(r.known)||extra.sequence?.join('')!==r.sequence.join(''))return fail('Niepoprawna formuła','Sprawdź kartę R01.');if(!s.runes.includes(r.name))s.runes.push(r.name);say('Nowy czar','Odczytałeś kamień i odtworzyłeś formułę z karty R01. Grymuar zapamiętał Pieczęć zmierzchu; możesz teraz skierować ją na szczelinę.');}
-else if(action==='rune'){const r=runeSpells.seal;if(!runeAllowed(s,r)||extra.sequence?.join('')!==r.sequence.join('')||target!=='13'||!has('portal'))return fail('Nie można rzucić','Odkryj formułę i więź szczeliny.');if(s.flags.portalSealed)return{state,result:{ok:true,title:'Szczelina zamknięta',text:'Pieczęć odcina przepływ cieni.',target,clues:[],cached:true}};if(!spend(2))return fail('Za mało many','Ukończ rytuał.');s.flags.portalSealed=true;s.paradox++;say('Szczelina zamknięta','Pieczęć odcina przepływ cieni.');result.animation='seal';}
-else if(action==='rest'){if(!extra.ritualWon)return fail('Rytuał nieukończony','Usuń wszystkie runy.');const d=Math.min(5,8-s.mana);s.mana+=d;s.rests++;say('Odnowienie','Odzyskano '+d+' many.');}
-else if(action==='report'){const a=extra.answers||{};if([a.origin,a.bell,a.culprit,a.maker].join(',')!=='02,04,15,24'||!s.flags.restored||!s.flags.portalSealed||!has('maker')||!has('culprit')||!has('orderLink')||!has('victimLink'))return fail('Raport niespójny','Sprawdź kronikę i mapę.');s.report=a;s.ending={method:'Przywrócenie cienia',paradox:s.paradox,rests:s.rests};say('Sprawa rozwiązana','Rada przyznaje Ci tytuł Maga Śledczego. Kurier wykonał sfałszowane polecenie, strażnik żyje, a przejście zostało zamknięte. Prawdziwy zleceniodawca nadal pozostaje nieznany. Znak odwróconego słońca prowadzi do kolejnej sprawy.');}
-else return fail('Nieznana akcja','Wybierz umiejętność.');
-s.turn++;s.history.unshift({turn:s.turn,action,target,title:result.title,text:result.text,ok:true});const done=[()=>has('diary')&&seen('inspect','02')&&has('witnesses'),()=>has('origin')&&has('control')&&has('sunSketch'),()=>has('bell')&&seen('identify','16')&&has('prism'),()=>s.flags.sampleExtracted&&has('glassLink'),()=>['06','21','15'].every(i=>has('timeline'+i))&&has('gateEcho')&&has('chestEcho'),()=>s.timeline.length===4&&has('gateLink')&&has('courierLink'),()=>has('maker')&&has('recipe')&&has('chapelLink'),()=>s.items.includes('antidote')&&has('pureWater')&&has('herbTest'),()=>s.flags.restored&&has('recovery')&&has('recoveryTruth'),()=>has('portal')&&has('secret')&&has('bellBond')&&has('portalLink'),()=>s.flags.portalSealed&&has('sealCheck'),()=>!!s.ending];if(n<lessons.length-1&&done[n]()){s.tutorial.stage++;result.lesson={stage:n+1,name:lessons[n+1].name,unlock:lessons[n+1].unlock,why:lessons[n+1].why};}return{state:s,result};}
-root.Game={drawingPatterns,patternEdges,validDrawing,connections,objects,spells,clues,events,scenarioEvents,resolveEvent,itemNames,physicalItems,recipes,runeSpells,missions,lessons,initial,stage,lesson,allowed,navAllowed,runeAllowed,execute};if(typeof module!=='undefined')module.exports=root.Game;
-})(typeof window!=='undefined'?window:globalThis);
+const initial=()=>({version:18,mission:'01',tutorial:{stage:0},mana:8,testMana:false,turn:0,rests:0,seen:{},evidence:[],items:[],history:[],runes:[],timeline:[],flags:{},report:null,ending:null});
+root.Game={drawingPatterns,patternEdges,validDrawing,itemNames,physicalItems,recipes,runeSpells,initial};
+if(typeof module!=='undefined')module.exports=root.Game;
+})(globalThis);

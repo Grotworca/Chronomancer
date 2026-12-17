@@ -8,7 +8,7 @@ const roles={
 3:[['Kronikarz','time timeline echo truth'],['Alchemik','identify workshop brew use'],['Runista','bond decode draw learnRune rune']],
 4:[['Chronomanta','time timeline'],['Alchemik','identify workshop brew'],['Medium','truth echo use'],['Runista','bond decode draw learnRune rune']]};
 for(const list of Object.values(roles))for(const r of list)if(typeof r[1]==='string')r[1]=r[1].split(' ');
-const common=['inspect','vision','take','connect','rest','report','arEcho'];
+const common=['connect','rest','report'];
 const powers={
  eye:['Rozpoznanie','Ślady i przedmioty','vision'],
  past:['Wizja przeszłości','Minione zdarzenia','time'],
@@ -22,24 +22,36 @@ const powers={
 };
 const byCount={1:['past','matter','spirit','thread'],2:['weave','pulse'],3:['memory','matter','thread'],4:['past','matter','spirit','thread']};
 const unique=(n,p)=>n===1?byCount[1]:[byCount[n][p]];
+function chapter(s){
+ if(s.mission!=='01')return -1;
+ return story(s).steps.find(x=>!s.evidence.includes(x.id))?.chapter??8;
+}
 function deck(s,p){
+ if(s.mission==='01'){
+  const c=chapter(s);
+  return ['eye',...['spirit','past','thread','matter'].filter(a=>roles[s.count][p][1].includes(skill[a])&&c>=({spirit:1,past:2,thread:4,matter:6})[a]),...(c>=3&&s.evidence.includes('sunSketch')?['spark']:[])];
+ }
+
  return ['eye',...unique(s.count,p),...(s.evidence.includes('sunSketch')&&!s.evidence.includes('secret')?['spark']:[])];
 }
-function summary(n,p){
+function summary(n,p,mission){
+ if(mission==='01'&&n>1)return 'W toku nauki · '+[...new Set(roles[n][p][1].filter(k=>['time','truth','identify','bond','draw','workshop','use','timeline'].includes(k)).map(k=>skills[k]))].join(' · ');
+
  return n===1?'Wszystkie czary i narzędzia':[powers[byCount[n][p]][0],...roles[n][p][1].filter(k=>['timeline','workshop','draw','use'].includes(k)).map(k=>skills[k])].join(' · ');
 }
-const can=(s,p,a)=>!!roles[s.count]?.[p]&&(common.includes(a)||roles[s.count][p][1].includes(a)||deck(s,p).includes(a));
+const can=(s,p,a)=>(s.mission!=='01'||chapter(s)>=({draw:3,connect:3,timeline:4,workshop:6,brew:6,use:6,learnRune:7,report:8}[a]??0))&&!!roles[s.count]?.[p]&&(common.includes(a)||roles[s.count][p][1].includes(a)||deck(s,p).includes(a));
 const owner=(s,a)=>roles[s.count].findIndex((_,p)=>can(s,p,a));
 const story=s=>root.Stories[s.mission], initial=(count,mission='01')=>({...G.initial(),mission,tutorial:{stage:11},count,pools:Array(count).fill(8),votes:{},rev:0});
 const skill={past:'time',matter:'identify',spirit:'truth',thread:'bond'};
-const power=(s,a)=>skill[a]&&s.count>1?byCount[s.count][owner(s,skill[a])]:a;
+const power=(s,a)=>s.mission!=='01'&&skill[a]&&s.count>1?byCount[s.count][owner(s,skill[a])]:a;
 const ready=(s,x)=>!s.evidence.includes(x.id)&&x.need.every(k=>s.evidence.includes(k));
 const available=(s,a)=>story(s).steps.some(x=>x.a===a&&ready(s,x));
 const sealReady=s=>s.evidence.includes('learned')&&!s.evidence.includes('sealed');
 const title=(s,a)=>powers[a]?.[0]||({connect:'Połącz tropy',learnRune:'Księga run',draw:'Rysuj znak',use:'Użyj mikstury',brew:'Warzenie',workshop:'Stół badawczy'})[a]||skills[a]||a;
+const look={"01": "tarcza wieży na lewo od ratusza", "02": "hełm i halabarda pod wieżą zegara", "03": "na lewo od Oda, wskazuje w prawo", "06": "na prawo od błazna, torba i paczka przy piersi", "04": "dzwonnica na prawo od ratusza", "47": "wysoki obelisk po lewej stronie bramy", "20": "mniejszy kamień po prawej stronie bramy", "16": "pod dzwonnicą, na prawo od radnej", "11": "na podstawce między apteką a archiwum", "10": "roślina przy szklarni", "08": "studnia obok kramu", "50": "broda i uniesione dłonie, przed gabinetem", "57": "kaptur i kryształ w dłoni", "59": "szata w gwiazdy i długa laska", "98": "futrzany kołnierz i mała waga przed Domem Miar", "111": "chusta na głowie, wiosło przy targu rybnym", "102": "szeroki pas, rękawice i uniesiona ręka", "148": "lusterko w dłoni, na lewo od sadzawki", "149": "owalne lustro na stojaku pod sadzawką", "175": "siedzi na stołku przed lecznicą", "191": "mały zbiornik nad Bramą Snów", "192": "pęknięcie po lewej stronie Bramy Snów", "76": "na południe od laboratorium", "115": "księga pod komorą celną", "69": "studnia w prawym górnym rogu dzielnicy", "64": "otwarta księga poniżej biblioteki"};
 const hint=x=>{
  const v=root.ARData.places[x.t];
- if(v)return v[2]+' · '+v[0];
+ if(v)return v[2]+' · '+v[0]+(look[x.t]?' · '+look[x.t]:'');
  if(x.a==='connect')return x.t.split('+').map(k=>root.ARData.places[k][0]).join(' + ');
  if(x.a==='workshop')return x.t.split(',').map(k=>G.itemNames[k]).join(' + ');
  if(x.a==='brew')return x.t==='antidote'?'A01 · rosa + ziele + esencja · niska, w prawo, 2':'A02 · rosa + pryzmat · wysoka, w lewo, 1';
@@ -92,20 +104,20 @@ function apply(state,p,a,t='',e={}){
   if(old)return {state,result:{ok:true,cached:true,title:old.q,text:old.text,clues:[]}};
   const place=root.ARData.places[v];
   const echoes={
-   '01':'Sekundnik stoi. Pod tarczą odwróciło się jedno ziarnko piasku. Tak Zakon oznacza wejście do strumienia zatrzymanego czasu.',
+   '01':'Wskazówki zamarły, lecz pod szklaną tarczą słychać cichy stuk.',
    '22':'Piłki błazna wiszą nad rynkiem. W każdej widzisz swoje odbicie, o ułamek sekundy starsze od poprzedniego.',
-   '42':'Z mostu widzisz skrzydlatą klepsydrę nad rzeką. Jej cień nie dotyka wody.',
-   '62':'Na szczycie Wieży Snu siedzi kruk. Zatrzymał się w połowie krakania. W jego dziobie błyszczy maleńki księżyc.',
+   '42':'Pod deskami mostu zastygła fala. W jej grzbiecie widzisz odbicie zegara z rynku.',
+   '62':'Półksiężyc na Wieży Snu drży pod dotykiem magii. W ciszy słychać szelest piór.',
    '89':'Zdejmujesz z fontanny kroplę wody. Gdy puszczasz ją wolno, wraca dokładnie na swoje miejsce.',
-   '94':'W portalu widzisz smoka nad rzeką. W odbiciu właśnie kończy uderzenie skrzydeł, które w mieście jeszcze trwa.',
+   '94':'W łuku widać trzy mosty Wroniego Brodu. W wodzie odbija się jeszcze czwarty.',
    '103':'W latarni zamiast płomienia śpi ognik. Pod twoją dłonią na chwilę otwiera oko.',
-   '131':'Na każdym zębie koła śluzy wyryto inną fazę księżyca. Woda pod kołem przypomina szkło.',
+   '131':'Na belkach śluzy wyryto fazy księżyca. Woda w kanale przypomina szkło.',
    '143':'Kotwica tkwi w cieniu pomostu. To nią magowie cumują statki, które potrafią żeglować przez sny.',
    '172':'Nad ulem zawisł rój. Między skrzydłami jednej z pszczół dostrzegasz pojedyncze ziarno złotego czasu.',
    '176':'Cień wskazówki obraca się za twoją dłonią. W tej chwili tylko ty rzucasz ruchomy cień.',
    '190':'Spod obelisku dochodzi cichy szelest. To sny mieszkańców, uwięzione w jednej chwili.'
   };
-  if(a==='eye'&&echoes[v]){
+  if(a==='eye'&&echoes[v]&&!candidates.length){
    if(s.seen[v])return {state,result:{ok:true,cached:true,title:place[0],text:echoes[v],clues:[]}};
    s.seen[v]=true;return finish(place[0]+' · Echo miasta',echoes[v],v,'memory');
   }
@@ -129,8 +141,11 @@ function apply(state,p,a,t='',e={}){
  const cost=x.id==='sealed'?2:skill[x.a]?1:0;
  if(s.pools[p]<cost)return fail('Ukończ rytuał +5.','Brak many');
  s.pools[p]-=cost;s.evidence.push(x.id);
- return finish(x.q,x.text,root.ARData.places[v]?v:'',({past:'memory',thread:'bond',use:'restore'})[x.a]||'reveal');
+ const c=chapter(s),next=st.chapters?.[c];
+ const message=next&&c!==x.chapter?'\n\n'+(c===5?'Zlecenie Gildii':'Gildia udostępnia: '+next[1])+'. '+next[2]:'';
+ const done=finish(x.q,x.text+message,root.ARData.places[v]?v:'',x.id==='sealed'?'seal':x.id==='stop'?'shadow':x.a==='use'&&s.mission==='02'?'reveal':({past:'memory',thread:'bond',use:'restore'})[x.a]||'reveal');
+ done.result.nextChapter=!!message;return done;
 }
-root.Case={deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
+root.Case={chapter,deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
 if(typeof module!=='undefined')module.exports=root.Case;
 })(globalThis);

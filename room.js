@@ -2,7 +2,7 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const key='chrono-city-hybrid-16',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
+ const key='chrono-city-hybrid-18',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
  const button=(cmd,label,primary=false)=>`<button data-room="${cmd}" class="wide ${primary?'primary':''}">${label}</button>`;
  let pairing=false,seat=0,onlineMode=false,deadline,attempt=0;
  function cancelPending(){
@@ -34,8 +34,8 @@ const Room=(()=>{
   (old&&old.mission===R.mission&&!old.ending?button('resume','Wznów · '+old.count+' os. · ruch '+old.turn,true):'')+
   (guest&&guest.mission===R.mission&&!guest.ending?button('guest','Wznów kopię gościa · ruch '+guest.turn):'')+
   '<div class="numbers">'+[1,2,3,4].map(n=>`<button class="${count===n?'primary':''}" data-room="count:${n}">${n} os.</button>`).join('')+'</div>'+
-  Case.roles[count].map(([n,arr],i)=>`<article><b>${i+1}. ${n}</b><small>${Case.summary(count,i)}</small></article>`).join('')+
-  (count>1?'<p>Wspólne czary · Rozpoznanie i Wyczuwanie magii</p>':'')+
+  Case.roles[count].map(([n,arr],i)=>`<article><b>${i+1}. ${n}</b><small>${Case.summary(count,i,R.mission)}</small></article>`).join('')+
+  (R.mission==='01'?'<p>Na początku wszyscy mają Rozpoznanie. Gildia udostępnia kolejne umiejętności w trakcie śledztwa.</p>':count>1?'<p>Wspólne czary · Rozpoznanie i Wyczuwanie magii</p>':'')+
   (count>1?button('host:'+count,'Pokaż kod QR',true)+'<small>Jeden skan · internet · PeerJS Cloud i Google STUN</small>'+button('manual:'+count,'Tryb lokalny · dwa skany'):'')+
   button('local:'+count,count===1?'Rozpocznij solo':'Graj na jednym urządzeniu',count===1)+button('hide','Wróć'));
  }
@@ -84,7 +84,7 @@ const Room=(()=>{
   const s=R.state;
   if(!R.host)return join();
   panel('<h2>Drużyna · '+s.count+' os.</h2><p>Połącz urządzenia z tą samą siecią Wi-Fi. W trybie lokalnym wybierz „Dołącz do drużyny” w grze na drugim telefonie. Każdą rolę sparuj osobno. Pozostaw tę kartę otwartą.</p>'+
-  Case.roles[s.count].map(([n,arr],i)=>`<article><b>${n} · ${!i?'Ty':Link.connected(i)?'połączono':'wolne'}</b><small>${Case.summary(s.count,i)}</small>${i&&!Link.connected(i)?button('quick:'+i,'Jeden skan · internet')+button('invite:'+i,'Lokalnie · dwa skany'):''}</article>`).join('')+
+  Case.roles[s.count].map(([n,arr],i)=>`<article><b>${n} · ${!i?'Ty':Link.connected(i)?'połączono':'wolne'}</b><small>${Case.summary(s.count,i,s.mission)}</small>${i&&!Link.connected(i)?button('quick:'+i,'Jeden skan · internet')+button('invite:'+i,'Lokalnie · dwa skany'):''}</article>`).join('')+
   (s.started||Case.roles[s.count].every((_,i)=>!i||Link.connected(i))?button('start',s.started?'Wróć do gry':'Rozpocznij śledztwo',true):'')+
   button('pass','Kontynuuj na tym urządzeniu')+button('exit','Wróć do menu'));
  }

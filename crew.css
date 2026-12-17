@@ -78,3 +78,10 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 #atlas>button:disabled{opacity:.45}
 #connectionform button,#reportform button{margin-bottom:10px}
 #ar-status{font-size:14px!important;color:#ffe1a0}
+.guild{background:#302921;color:#f5e8d1;border-left:3px solid #d3ac69;padding:10px 14px;margin-bottom:10px;border-radius:4px 12px 12px 4px}
+.guild small{color:#dcb77c;font-size:11px;letter-spacing:1px}
+.guild b{display:block;font: bold 20px Georgia,serif;margin:4px 0}
+.guild p{font-size:14px;line-height:1.35;margin:0}
+.chronoline[hidden]{display:none}
+
+.ar-result-content p,.sheet p{white-space:pre-line}

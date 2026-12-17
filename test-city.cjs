@@ -10,6 +10,7 @@ for(const [id,m] of Object.entries(Stories))for(let n=1;n<=4;n++)for(const rever
  assert(C.apply(s,0,'eye',m.steps[0].t).result.ok);
  assert(!C.can(s,0,'freeze'));
  for(const id of ['01','22','42','62','89','94','103','131','143','172','176','190']){
+  if(m.steps.some(x=>x.t===id&&x.a==="eye")){assert(!C.apply(s,0,"eye",id).result.ok);continue}
   let echo=C.apply(s,0,'eye',id);
   assert(echo.result.ok && echo.state.seen[id] && echo.state.evidence.length===0);
   assert(C.apply(echo.state,0,'eye',id).state===echo.state);
