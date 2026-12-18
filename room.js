@@ -2,7 +2,7 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const key='chrono-city-hybrid-18',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
+ const key='chrono-city-hybrid-191',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
  const button=(cmd,label,primary=false)=>`<button data-room="${cmd}" class="wide ${primary?'primary':''}">${label}</button>`;
  let pairing=false,seat=0,onlineMode=false,deadline,attempt=0;
  function cancelPending(){
@@ -32,10 +32,10 @@ const Room=(()=>{
   const old=read(),guest=read(key+'-guest');
   panel('<h2>' + Stories[R.mission||'01'].title + '</h2><p>Wybierz liczbę graczy.</p>'+
   (old&&old.mission===R.mission&&!old.ending?button('resume','Wznów · '+old.count+' os. · ruch '+old.turn,true):'')+
-  (guest&&guest.mission===R.mission&&!guest.ending?button('guest','Wznów kopię gościa · ruch '+guest.turn):'')+
+  (guest&&guest.mission===R.mission&&!guest.ending?button('guest','Wznów grę z zapisu gościa · ruch '+guest.turn):'')+
   '<div class="numbers">'+[1,2,3,4].map(n=>`<button class="${count===n?'primary':''}" data-room="count:${n}">${n} os.</button>`).join('')+'</div>'+
   Case.roles[count].map(([n,arr],i)=>`<article><b>${i+1}. ${n}</b><small>${Case.summary(count,i,R.mission)}</small></article>`).join('')+
-  (R.mission==='01'?'<p>Na początku wszyscy mają Rozpoznanie. Gildia udostępnia kolejne umiejętności w trakcie śledztwa.</p>':count>1?'<p>Wspólne czary · Rozpoznanie i Wyczuwanie magii</p>':'')+
+  (R.mission==='01'?'<p>Każdy mag zaczyna od Rozpoznania. Gildia nauczy cię kolejnych zaklęć w miarę postępów w śledztwie.</p>':count>1?'<p>Każdy zna Rozpoznanie. Wyczuwanie magii stanie się dostępne po narysowaniu runy.</p>':'')+
   (count>1?button('host:'+count,'Pokaż kod QR',true)+'<small>Jeden skan · internet · PeerJS Cloud i Google STUN</small>'+button('manual:'+count,'Tryb lokalny · dwa skany'):'')+
   button('local:'+count,count===1?'Rozpocznij solo':'Graj na jednym urządzeniu',count===1)+button('hide','Wróć'));
  }
@@ -45,7 +45,7 @@ const Room=(()=>{
   seat=i;pairing=true;fast=true;
   const fail=()=>{
    if(token!==attempt)return;
-   panel('<h2>Zaproszenie wygasło lub sieć jest niedostępna</h2><p>Sprawdź internet na obu telefonach. Najlepiej połącz je z tym samym Wi-Fi.</p>'+button('quick:'+i,'Nowy kod QR',true)+button('roster','Inne sposoby połączenia'));
+   panel('<h2>Zaproszenie wygasło lub sieć jest niedostępna</h2><p>Sprawdź połączenie z internetem na obu telefonach i wygeneruj nowy kod.</p>'+button('quick:'+i,'Nowy kod QR',true)+button('roster','Inne sposoby połączenia'));
   };
   panel('<h2>Przygotowuję kod QR…</h2>'+button('roster','Inne sposoby połączenia'));
   try{Link.quick(i,null,id=>{
@@ -64,7 +64,7 @@ const Room=(()=>{
   R.host=R.local=false;R.me=Number(found[1]);seat=0;pairing=true;fast=true;
   const fail=()=>{
    if(token!==attempt)return;
-   panel('<h2>Brak połączenia</h2><p>Poproś gospodarza o nowy kod. Sprawdźcie, czy obie strony mają dostęp do internetu.</p>'+button('again','Skanuj nowy kod',true)+button('exit','Wróć do menu'));
+   panel('<h2>Brak połączenia</h2><p>Poproś gospodarza o nowy kod. Sprawdźcie, czy oba telefony mają dostęp do internetu.</p>'+button('again','Skanuj nowy kod',true)+button('exit','Wróć do menu'));
   };
   panel('<h2>Dołączam do drużyny…</h2><p>Pozostaw tę stronę otwartą.</p>'+button('exit','Anuluj'));
   try{Link.quick(0,found[2],()=>{},fail)}catch{fail()}
@@ -83,7 +83,7 @@ const Room=(()=>{
   if(R.local&&R.state.started)return enter();
   const s=R.state;
   if(!R.host)return join();
-  panel('<h2>Drużyna · '+s.count+' os.</h2><p>Połącz urządzenia z tą samą siecią Wi-Fi. W trybie lokalnym wybierz „Dołącz do drużyny” w grze na drugim telefonie. Każdą rolę sparuj osobno. Pozostaw tę kartę otwartą.</p>'+
+  panel('<h2>Drużyna · '+s.count+' os.</h2><p>Każda rola ma własny kod. W trybie lokalnym połącz telefony z tą samą siecią Wi-Fi. Na drugim telefonie wybierz „Dołącz do drużyny”. Zostaw tę kartę otwartą.</p>'+
   Case.roles[s.count].map(([n,arr],i)=>`<article><b>${n} · ${!i?'Ty':Link.connected(i)?'połączono':'wolne'}</b><small>${Case.summary(s.count,i,s.mission)}</small>${i&&!Link.connected(i)?button('quick:'+i,'Jeden skan · internet')+button('invite:'+i,'Lokalnie · dwa skany'):''}</article>`).join('')+
   (s.started||Case.roles[s.count].every((_,i)=>!i||Link.connected(i))?button('start',s.started?'Wróć do gry':'Rozpocznij śledztwo',true):'')+
   button('pass','Kontynuuj na tym urządzeniu')+button('exit','Wróć do menu'));
@@ -111,7 +111,7 @@ const Room=(()=>{
   if(ans)showCode(ans,'Pokaż ten kod gospodarzowi. Jeżeli gospodarz ponowi próbę, wybierz „Skanuj nowe zaproszenie”.');
   else if(!Link.connected(seat)){
    panel('<h2>Łączenie…</h2><p>'+(onlineMode?'Tryb awaryjny · STUN':'Sieć lokalna')+' · Czekamy do 10 sekund.</p>'+button('roster','Lista drużyny'));
-   deadline=setTimeout(()=>{if(id===attempt)fallback('Po 10 sekundach nie otrzymano potwierdzenia.')},10000);
+   deadline=setTimeout(()=>{if(id===attempt)fallback('Drugi telefon nie odpowiedział w ciągu 10 sekund.')},10000);
   }
  }
  function status(){
@@ -125,7 +125,7 @@ const Room=(()=>{
   }
   if(!box.hidden&&R.host&&(!pairing||Link.connected(seat)))roster();
   if(!box.hidden&&!R.host&&!Link.connected(0)&&!pairing)join();
-  if(box.hidden&&R.state.started){notify(R.host?'Drużyna · '+online()+'/'+R.state.count+' · ☷ otwiera Akta':Link.connected(0)?'Połączono':'Brak łączności. Otwórz Akta i połącz ponownie.');R.refresh?.()}
+  if(box.hidden&&R.state.started){notify(R.host?'Drużyna · '+online()+'/'+R.state.count+' · ☷ otwiera Akta':Link.connected(0)?'Połączono':'Utracono połączenie. Otwórz Akta i wybierz „Połącz ponownie”.');R.refresh?.()}
  }
  function online(){return R.local?R.state.count:R.host?Case.roles[R.state.count].filter((_,i)=>!i||Link.connected(i)).length:Link.connected(0)?2:1}
  function receive(state,note){
@@ -159,7 +159,7 @@ const Room=(()=>{
     R.local=a==='local'||R.state.count===1;
     if(R.local){R.state.started=true;save();enter()}else if(a==='host')inviteQuick(1);else roster();
    }
-   if(a==='pass'){if(confirm('Przenieść wszystkie role na ten ekran? Pozostałe telefony zakończą sesję.')){R.state.started=true;save();sessionStorage.setItem('pass','1');location.reload()}}
+   if(a==='pass'){if(confirm('Przenieść wszystkie role na to urządzenie? Pozostali gracze zostaną rozłączeni.')){R.state.started=true;save();sessionStorage.setItem('pass','1');location.reload()}}
    if(a==='start'){R.state.started=true;save();Link.broadcast();enter()}
    if(a==='quick')return inviteQuick(i);if(a==='roster')roster();
    if(a==='trouble')return fallback('Możesz zmienić sposób połączenia dla tej roli.');
@@ -175,7 +175,7 @@ const Room=(()=>{
     if(!pairing||seat!==i||id!==attempt)return;
     try{
      const code=await Link.pair(i,null,onlineMode);
-     if(pairing&&seat===i&&attempt===id)showCode(code,(onlineMode?'Tryb awaryjny · STUN. ':'Sieć lokalna. ')+'Niech drugi gracz zeskanuje ten kod. Następnie zeskanuj jego odpowiedź.');
+     if(pairing&&seat===i&&attempt===id)showCode(code,(onlineMode?'Tryb awaryjny · STUN. ':'Sieć lokalna. ')+'Pokaż kod drugiemu graczowi. Gdy go zeskanuje, zeskanuj kod z jego telefonu.');
     }catch(e){if(id===attempt)fallback(e.message)}
    }
    if(a==='scan'){const video=box.querySelector('video');video.hidden=false;video.scrollIntoView({block:'center'});await Link.scan(video,c=>process(c).catch(error))}

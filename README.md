@@ -1,38 +1,40 @@
-# Chrono Detective 0.18.0 | Wroni Bród
+# Chrono Detective 0.19.1 | Wroni Bród
 
-## Pierwszy test
+## Uruchomienie
 
-1. Rozpakuj ZIP. Umieść zawartość w osobnym katalogu GitHub Pages, np. wroni-brod-18/, z index.html bezpośrednio w tym katalogu. Otwórz adres HTTPS na telefonie. Wersja 0.18.0 ma osobny zapis gry.
-2. Wydrukuj stronę A z assets/mapa-a4.pdf w poziomie na A4, w skali 100%. Do testu aparatu wystarczy ta strona.
-3. Uruchom „Trzynaste uderzenie”, wybierz 1 gracza i grę na jednym urządzeniu. Wybierz Rozpoznanie i zezwól na dostęp do aparatu.
-4. Skieruj środek kręgu na strażnika pod wieżą zegarową. Zacznij tak, by było widać też wieżę i studnię. Gdy pojawi się „Strażnik Odo”, dotknij złotego kręgu. Pierwszy trop dotyczy cienia strażnika.
-5. Dotknij DALEJ. Przesuń telefon nad studnię i z powrotem. Sprawdź zmianę nazwy. Samo celowanie nie wywołuje akcji.
-6. Jeśli aparat gubi cel, pokaż więcej otoczenia, unikaj odblasków i trzymaj telefon równolegle do kartki. Przycisk Mapa w aparacie pozwala wskazać ten sam cel dotykiem. Zatwierdź przyciskiem Wybierz.
+Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie wyboru sprawy sprawdź numer 0.19.1. Na wszystkich urządzeniach użyj tej samej wersji.
 
-## Pełna gra
+Wersja 0.19.1 ma osobny zapis gry, żeby do nowej Kroniki nie trafiły wpisy z wcześniejszego wydania. Aby dokończyć rozpoczętą sprawę, zachowaj poprzednią wersję pod jej dotychczasowym adresem.
 
-Wydrukuj cztery arkusze z assets/mapa-a4.pdf. Przytnij według znaczników (6 mm z każdej strony). Na górze połóż A i B, pod nimi C i D. Sklej z tyłu. Gotowy wymiar 570 × 396 mm. Samouczek potrzebuje tylko A. Użyj mapy 0.18.0. Poprzedni wydruk ma inny układ oraz inne postacie.
+## Przygotowanie stołu
 
-Pracownia i żetony z wersji 0.15.2 pozostają zgodne. Ich osobne znaczniki służą do wykrywania składników. Do pełnej rozgrywki z fizycznymi elementami wydrukuj też assets/pracownia-a4.pdf oraz assets/zetony-przedmioty-a4.pdf. Wytnij 6 żetonów i 3 karty. Karty zakryj.
+Mapa z wydania 0.19.0 pozostaje aktualna. Jeśli masz już cały zestaw 0.19.0, możesz go używać. Na dawnym arkuszu Pracowni pole BADANY odpowiada polu PRÓBKA.
 
-- W Aktach rozwiń pytanie, aby poznać nazwę celu i dzielnicę. Mapa w nagłówku służy do przeglądania i wyszukiwania. Przy powtarzających się nazwach użyj ponownie przycisku Szukaj.
-- W Magii możesz przełączyć aparat na mapę. Przy łączeniu tropów i w raporcie wybieraj po kolei pola odpowiedzi, wskazując cel aparatem albo na ekranie. Potem zatwierdź całość.
-- W pracowni pokaż oba żetony i znacznik stanowiska. W trybie ręcznym wpisz pozycje z wyświetlonej listy z plusem, najpierw górne pole. Przy użyciu gotowej mikstury ułóż żeton obok celu i skieruj krąg na cel.
-- Kronika i Torba są wspólne. Rozpoznanie zbiera przedmioty automatycznie. Przy rozgrywce na jednym urządzeniu zmień rolę w Aktach w sekcji Drużyna. Każdy składa własny raport.
+1. Wydrukuj assets/0191/mapa-a4.pdf na czterech arkuszach A4 w poziomie, w skali 100%. Do samouczka wystarczy arkusz A.
+2. Przytnij arkusze wzdłuż znaczników. U góry ułóż A i B, pod nimi C i D. Sklej arkusze od spodu. Cała mapa ma 570 × 396 mm.
+3. Wydrukuj assets/pracownia-a4.pdf i assets/0191/zetony-przedmioty-a4.pdf. Wytnij sześć żetonów i trzy karty. Karty połóż zakryte. Odkrywaj je zgodnie z poleceniami w grze.
 
-## Osobne urządzenia
+## Pierwsze śledztwo
 
-Gospodarz wybiera liczbę osób i pokazuje osobny kod QR dla każdej roli. Jeden skan wymaga internetu do zestawienia połączenia (PeerJS Cloud i Google STUN). W trybie lokalnym wybierzcie tę samą sieć Wi-Fi i wymieńcie kody z poziomu gry.
+Wybierz „Rozbita pieczęć”, liczbę graczy i sposób gry. W Magii wybierz Rozpoznanie. Odszukaj strażnika z halabardą pod zegarem. Skieruj na niego środek kręgu. Gdy pojawi się imię Oda, dotknij złotego kręgu. Przeczytaj wynik i wybierz „DALEJ”.
 
+- W Aktach dotknij pytania, gdy potrzebujesz podpowiedzi. Przy zadaniu znajdziesz potrzebne zaklęcie i rolę osoby, która może go użyć.
+- W Kronice możesz wrócić do wcześniejszych odkryć. Godziny zapisane przy tropach pomogą ci ułożyć wydarzenia na Osi czasu.
+- Gdy zabraknie many, dotknij „+5” i ułóż osiem trójek run. Mag może mieć najwyżej 8 punktów many.
+- W Pracowni pokaż w kadrze oba żetony i znacznik stanowiska. W trybie ręcznym wpisz numery z listy, najpierw górne pole, potem dolne, np. 1+2. Esencję echa dodajesz w aplikacji.
+- Kiedy mikstura będzie gotowa, połóż jej żeton obok celu. Wybierz „Użyj mikstury” i skieruj krąg na cel.
+- Po zakończeniu śledztwa każdy mag składa własny raport. Rada przyjmie tylko zgodne i poprawne odpowiedzi.
 
-## Jak działa skaner
+## Gra w drużynie
 
-Przeglądarka porównuje detale widoczne w kadrze z wzorcem całej ilustracji. Podczas ruchu śledzi detale, dając pierwszeństwo okolicom 24 charakterystycznych elementów miasta. Wybór celu wymaga zgodności dwóch kolejnych klatek. Obraz aparatu jest przetwarzany lokalnie. Zakrycie rysunku, zbyt duże zbliżenie i silne pochylenie telefonu mogą uniemożliwić dopasowanie.
+Kronika i Torba są wspólne. Jeśli korzystacie z jednego telefonu, zmieniajcie role w sekcji Drużyna w Aktach.
 
-Test logiki gry uruchom poleceniem node test-city.cjs. Obejmuje 24 przejścia, po dwie kolejności dla każdej kombinacji scenariusza i liczby graczy. Skanowanie wydruku wymaga osobnego sprawdzenia na telefonie.
+Na osobnych telefonach gospodarz zaprasza każdą osobę oddzielnie. Wariant z jednym skanem wymaga internetu do zestawienia połączenia przez PeerJS Cloud i Google STUN. W trybie lokalnym połączcie telefony z tą samą siecią Wi-Fi. Gość wybiera „Dołącz do drużyny” i skanuje kod gospodarza. Następnie gospodarz skanuje kod z telefonu gościa.
 
-## Nauka w Gildii
+## Aparat i mapa ekranowa
 
-Osiem etapów samouczka obejmuje 29 zadań i raport. Pierwsze trzy cele to strażnik z halabardą pod zegarem, świadek wskazujący ręką w prawo i kurier z torbą i paczką przy piersi. Zacznij od Rozpoznania. Po trzecim odkryciu Gildia udostępnia Czytanie myśli. Użyj go na kurierze. W grupie tę moc otrzymuje medyk polowy, kronikarz lub medium, zależnie od liczby osób. Zadania i właścicieli mocy znajdziesz w Aktach.
+Aparat rozpoznaje szczegóły ilustracji na urządzeniu. Pokaż również otoczenie celu, trzymaj telefon równolegle do kartki i nie zasłaniaj rysunku. Jeśli aparat gubi cel, odsuń telefon lub wybierz „Wskaż na mapie”. Przy łączeniu tropów i składaniu raportu wskaż każde pole osobno.
 
-Nową wersję trzeba otworzyć na wszystkich urządzeniach. Zachowaj poprzedni katalog dla rozpoczętych spraw. Testy na symulowanych obrazach nie gwarantują skuteczności aparatu przy każdym oświetleniu. Jeśli aparat nie rozpoznaje celu, pokaż także sąsiednie obiekty i unikaj ostrych cieni od telefonu.
+## Testy
+
+Polecenie node test-city.cjs sprawdza każdą sprawę dla 1-4 graczy w dwóch kolejnościach badania tropów, nazwy żetonów, obszary wyboru na mapie oraz godziny na Osi czasu. Test aparatu na wydruku wykonaj osobno.

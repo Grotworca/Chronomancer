@@ -2,8 +2,8 @@
 'use strict';
 const drawingPatterns={
   "sun": {
-    "name": "Odwrócone słońce",
-    "description": "Odtwórz romb i promień biegnący od jego dolnego wierzchołka. To znak słońca.",
+    "name": "Odwrócone Słońce",
+    "description": "Narysuj romb. Od dolnego wierzchołka poprowadź krótką kreskę w dół.",
     "paths": [
       [
         2,
@@ -42,7 +42,7 @@ const drawingPatterns={
   },
   "seal": {
     "name": "Znak zamknięcia",
-    "description": "Narysuj dwa pionowe boki i dwie przekątne, tworząc runę zamknięcia. Możesz rysować w kilku ruchach.",
+    "description": "Narysuj dwie pionowe kreski. Połącz ich końce na krzyż.",
     "paths": [
       [
         0,
@@ -86,12 +86,12 @@ const itemNames={
   "herbs": "Księżycowe ziele",
   "antidote": "Nalewka świtu",
   "crystal": "Pryzmat światła",
-  "empty": "Odłamek zwierciadła",
+  "empty": "Odłamek szkła",
   "book": "Księga",
   "gold": "Złoto",
   "key": "Klucz",
-  "essence": "Esencja cienia",
-  "elixir": "Atrament cieni"
+  "essence": "Esencja echa",
+  "elixir": "Atrament prawdy"
 };
 const physicalItems=[
   "water",
@@ -123,7 +123,7 @@ const recipes={
     ]
   },
   "elixir": {
-    "name": "Atrament cieni",
+    "name": "Atrament prawdy",
     "known": "bonusRecipe",
     "physical": [
       "water",
@@ -155,7 +155,7 @@ const runeSpells={
 const edge=(a,b)=>[a,b].sort((x,y)=>x-y).join('-');
 function patternEdges(pattern){return pattern.paths.flatMap(path=>path.slice(1).map((b,i)=>edge(path[i],b))).sort();}
 function validDrawing(id,edges){const p=drawingPatterns[id];return !!p&&Array.isArray(edges)&&edges.length===patternEdges(p).length&&[...edges].sort().join(',')===patternEdges(p).join(',');}
-const initial=()=>({version:18,mission:'01',tutorial:{stage:0},mana:8,testMana:false,turn:0,rests:0,seen:{},evidence:[],items:[],history:[],runes:[],timeline:[],flags:{},report:null,ending:null});
+const initial=()=>({version:19,mission:'01',tutorial:{stage:0},mana:8,testMana:false,turn:0,rests:0,seen:{},evidence:[],items:[],history:[],runes:[],timeline:[],flags:{},report:null,ending:null});
 root.Game={drawingPatterns,patternEdges,validDrawing,itemNames,physicalItems,recipes,runeSpells,initial};
 if(typeof module!=='undefined')module.exports=root.Game;
 })(globalThis);

@@ -35,3 +35,25 @@ for(const [id,m] of Object.entries(Stories))for(let n=1;n<=4;n++)for(const rever
  assert(s.ending);if(!reverse)console.log(id,n,s.turn,m.steps.length);
  if(!reverse&&process.env.ROUTES)require('fs').writeFileSync('../route'+id+n+'.json',JSON.stringify(route))
 }
+
+const fs=require('node:fs'),path=require('node:path');
+const asset=f=>path.join(__dirname,'assets','0191',f);
+const svg=fs.readFileSync(asset('mapa.svg'),'utf8');
+for(const [id,pt] of Object.entries(ARData.targets)){
+ assert.equal(ARData.pick(...pt),id);
+ assert(fs.statSync(asset('obj-'+id+'.webp')).size>0)
+}
+for(const [id,x,y] of [['02',40,24],['06',-41,15],['04',-16,52],['47',0,14],['99',36,15],['115',27,10],['149',0,32],['60',0,29],['142',-15,52],['188',0,-24],['175',32,20]]){
+ const [u,v]=ARData.targets[id];assert(svg.includes('id="clue-'+id+'"'));assert.equal(ARData.pick(u+x,v+y),id);
+}
+for(const [name,kind,key] of Object.values(ARData.tokens))assert.equal(Game.itemNames[key],name)
+for(const m of Object.values(Stories)){
+ const times=m.order.map(t=>{
+  const events=m.steps.filter(x=>x.t===t&&/^\d\d:\d\d/.test(x.text));
+  assert.equal(events.length,1,t);
+  return events[0].text.slice(0,5)
+ });
+ assert.deepEqual(times,times.slice().sort());
+ assert.equal(new Set(times).size,times.length);
+ for(const x of m.steps)assert(x.text.trim()&&x.q.endsWith('?'));
+}

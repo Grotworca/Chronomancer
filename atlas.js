@@ -21,7 +21,7 @@ const Atlas=(()=>{
  form.onsubmit=e=>{
   e.preventDefault();const q=slug(input.value.trim());if(!q)return;
   const ids=entries.filter(([n])=>slug(ARData.places[n][0]).includes(q));
-  if(!ids.length){ring.hidden=true;label.textContent='Nie znaleziono. Sprawdź nazwę na mapie.';return}
+  if(!ids.length){ring.hidden=true;label.textContent='Nie ma takiej nazwy na mapie. Wpisz jej fragment.';return}
   idx=q===match?(idx+1)%ids.length:0;match=q;input.blur();show(ids[idx][0],true,ids.length>1?' · '+(idx+1)+'/'+ids.length+' · Szukaj dalej':'')
  };
  img.onclick=e=>{
@@ -41,7 +41,7 @@ const Atlas=(()=>{
   label.textContent='Dotknij postaci, budynku lub przedmiotu.';
   form.hidden=!!fn;form.style.display=fn?'none':'flex';
 
-  if(!img.hasAttribute('src'))img.src='assets/mapa.png';
+  if(!img.hasAttribute('src'))img.src='assets/0191/mapa.png';
   map.showModal();document.body.style.overflow='hidden';quit.focus();
   if(zoom===1)scale(view.clientWidth<700?4:2,.25,.25)
  }

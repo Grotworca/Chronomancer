@@ -35,7 +35,7 @@ function attach(i,pc,dc){
 function broadcast(note){for(const [i,v] of peers)if(connected(i))send(v.dc,{state:Room.state,seat:i,note})}
 function ask(a,t,e){
  return new Promise(resolve=>{
-  const id=++seq,fail=()=>{waiting.delete(id);resolve({ok:false,title:'Brak potwierdzenia',text:'Sprawdź połączenie z gospodarzem i Kronikę przed ponowieniem akcji.'})};
+  const id=++seq,fail=()=>{waiting.delete(id);resolve({ok:false,title:'Brak potwierdzenia',text:'Sprawdź połączenie z gospodarzem. Zanim spróbujesz ponownie, zajrzyj do Kroniki. Być może trop jest już zapisany.'})};
   if(!connected(0))return fail();
   const timer=setTimeout(fail,9000);waiting.set(id,r=>{clearTimeout(timer);resolve(r)});
   try{send(peers.get(0).dc,{id,a,t,e})}catch{clearTimeout(timer);fail()}
@@ -46,7 +46,7 @@ async function encode(obj){
  return 'CD1.'+btoa(String.fromCharCode(...bytes));
 }
 async function decode(str){
- if(!str.startsWith('CD1.')||str.length>12000)throw Error('To nie jest kod tej wersji gry.');
+ if(!str.startsWith('CD1.')||str.length>12000)throw Error('Kod pochodzi z innej wersji gry.');
  return JSON.parse(await new Response(new Blob([Uint8Array.from(atob(str.slice(4)),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'))).text());
 }
 async function pair(i,code,online=false){
@@ -58,7 +58,7 @@ async function pair(i,code,online=false){
  }
  if(!!incoming===Room.host||incoming&&incoming.type!=='offer')throw Error('Zeskanuj kod drugiego urządzenia.');
  if(incoming){
-  if(![1,2,3].includes(incoming.seat))throw Error('Niepoprawne miejsce w drużynie.');
+  if(![1,2,3].includes(incoming.seat))throw Error('Ta rola nie jest dostępna w tej drużynie.');
   online=incoming.online===true;
   if(online&&!confirm('Tryb awaryjny używa serwera STUN Google, który zobaczy Twój adres IP. Kontynuować?'))throw Error('Anulowano tryb awaryjny.');
   i=0;Room.me=incoming.seat
