@@ -1,484 +1,510 @@
 globalThis.Stories={
   "01": {
-    "title": "Głos nad rynkiem",
-    "desc": "Pierwsza sprawa Gildii. O czwartej po południu miejska brama zaczęła się otwierać. Nikt nie dotknął zasuwy. Wartownicy zgodnie twierdzą, że padł rozkaz. Każdy słyszał go z innej strony.",
+    "title": "Zaginiona przesyłka",
+    "desc": "Pierwsza sprawa Gildii. Hilary zapłacił za jedno nasiono więcej niż za cały swój kram. Od rana wypatruje kuriera. Gdyby nie to, że czas stanął, kupiec zdążyłby już osiwieć.",
     "questions": [
-      "Kto przyniósł na rynek przesyłkę Gildii?",
-      "Czyj głos rozpoznała warta?",
-      "Skąd dobiegł zmieniony rozkaz?",
-      "Co wprawiło zasuwę w ruch?"
+      "Kto miał dostarczyć przesyłkę?",
+      "Z kim zderzył się kurier?",
+      "Kto otworzył szkatułkę?",
+      "Gdzie wykiełkowało nasiono?"
     ],
     "answers": [
       "06",
-      "02",
-      "04",
-      "47"
+      "22",
+      "44",
+      "193"
     ],
-    "ending": "W księdze warty zostają dwa zeznania. Odo twierdzi, że zabronił otwierać bramę. Wartownicy słyszeli, jak kazał ją otworzyć. Pod każdym zeznaniem kapitan pisze to samo słowo. „Prawda”.",
+    "ending": "W księdze pocztowej Lew skreśla „jedno nasiono” i wpisuje „trzy”. Rubryka na wyjaśnienie jest za krótka. Hilary wypłaca ci dziesięć srebrników, a do Gildii posyła list pochwalny. Dla sroki zostawia na parapecie trzy błyszczące guziki.",
     "steps": [
       {
+        "id": "merchant",
         "a": "eye",
-        "t": "02",
-        "id": "body",
-        "need": [],
-        "group": "Meldunek z rynku",
-        "q": "Co się przydarzyło Odowi?",
-        "text": "Odo zaciska palce na drzewcu halabardy. Przy jego bucie leży pół szklanego słońca. Kiedy się nad nim pochylasz, w gardle czujesz ostre ukłucie. Ktoś po lewej stronie placu chyba też zauważył szkło.",
+        "t": "27",
+        "group": "Kupiec bez towaru",
         "chapter": 0,
-        "note": "Kapitan pamięta, że z miejsca, w którym stał Odo, wystarczyło zadrzeć głowę, żeby odczytać godzinę."
+        "need": [],
+        "q": "Za co Hilary zapłacił małą fortunę?",
+        "note": "Kupiec stoi od strony szklarni. Z całego kramu najpilniej strzeże pustego worka.",
+        "text": "„Jedno nasionko złotolista. W szklanej osłonce, w szkatułce, w torbie kuriera. Za tę cenę spodziewałem się przynajmniej kuriera”. Na odwrocie kwitu widnieje stempel miejscowej poczty i dopisek „Do rąk własnych”."
       },
       {
-        "id": "witness",
+        "id": "post",
+        "a": "eye",
+        "t": "28",
+        "group": "Kupiec bez towaru",
+        "chapter": 0,
+        "need": [
+          "merchant"
+        ],
+        "q": "Czy przesyłka w ogóle wyszła z rąk poczmistrza?",
+        "note": "Drzwi są zamknięte, ale dla oka maga mur jest równie przejrzysty jak szyba. W środku powinna zostać kopia kwitu.",
+        "text": "Ściana poczty blednie. Na ladzie leży księga doręczeń. „Lew. Przesyłka ubezpieczona. Odbiór przy południowej bramie”. Na końcu wiersza ktoś narysował parę butów. Jeden ma osobliwie wyszczerbiony obcas."
+      },
+      {
+        "id": "gate",
+        "a": "eye",
+        "t": "41",
+        "group": "Człowiek w dwóch miejscach",
+        "chapter": 1,
+        "need": [
+          "post"
+        ],
+        "q": "Którędy Lew wszedł na rynek?",
+        "note": "Znad rzeki najkrótsza droga prowadzi między dwiema basztami.",
+        "text": "W pyle pod łukiem widać ślady butów. W prawym obcasie brakuje rożka. Po wewnętrznej stronie bramy odciski nagle stają się głębsze. Tutaj Lew odebrał przesyłkę."
+      },
+      {
+        "id": "heel",
+        "a": "eye",
+        "t": "07",
+        "group": "Człowiek w dwóch miejscach",
+        "chapter": 1,
+        "need": [
+          "gate"
+        ],
+        "q": "Kto zostawił pierwszy ślad za bramą?",
+        "note": "Z torby wystaje koperta. Na tym obrazie kurier jest jeszcze blisko wejścia na plac.",
+        "text": "09:10 · Lew poprawia torbę. Przez niedomkniętą klapę prześwituje wstążka na szkatułce. Na widok pustego placu kurier rusza truchtem. Ktoś właśnie zaczyna występ."
+      },
+      {
+        "id": "late",
+        "a": "eye",
+        "t": "06",
+        "group": "Człowiek w dwóch miejscach",
+        "chapter": 1,
+        "need": [
+          "heel"
+        ],
+        "q": "Gdzie kończy się ślad wyszczerbionego obcasa?",
+        "note": "Te same buty, ta sama koperta. Tym razem bliżej wozu niż bramy.",
+        "text": "Przy wozie Lew wciąż przyciska paczkę do piersi. Na papierze widnieje napis „Dwanaście łyżeczek”. Torba na listy jest pusta. Do podeszwy przylgnęła odrobina kredy, jaką artyści znaczą miejsce występu."
+      },
+      {
+        "id": "collision",
+        "a": "past",
+        "t": "22",
+        "group": "Numer popisowy",
+        "chapter": 2,
+        "need": [
+          "late"
+        ],
+        "q": "Skąd na bruku tyle piłek?",
+        "note": "Występ trwa w najlepsze, choć pod nogami artysty leżą już rekwizyty. Co wydarzyło się chwilę wcześniej?",
+        "text": "09:12 · Kuglarz cofa się o krok. Lew wpada na niego z całym rozpędem. W powietrzu wirują piłki, czapka i mała szkatułka. Publiczność wybucha śmiechem. Kurier kłania się odruchowo."
+      },
+      {
+        "id": "pair",
+        "a": "connect",
+        "t": "06+22",
+        "group": "Numer popisowy",
+        "chapter": 2,
+        "need": [
+          "collision"
+        ],
+        "q": "Czy Lew w ogóle zauważył, co zgubił?",
+        "note": "Kredowy pył na bucie przy wozie ma ten sam kolor co kreda na podeszwach artysty.",
+        "text": "Oba ślady łączą się w połowie ukłonu. Lew patrzy na widzów. Kuglarz liczy piłki. Kiedy szkatułka uderza o bruk, tylko jeden człowiek wyciąga po nią rękę. Na jego kieszeni widać łatę zszytą na krzyż."
+      },
+      {
+        "id": "coat",
         "a": "eye",
         "t": "03",
-        "q": "Kto jeszcze zauważył, co spadło na bruk?",
-        "text": "Jan wyciągnął rękę. Gdy podążasz wzrokiem za jego palcem, wśród nóg przechodniów dostrzegasz znajomy połysk. Tuż nad nim kołysze się torba na szerokim pasku.",
-        "group": "Meldunek z rynku",
-        "chapter": 0,
-        "need": [
-          "body"
-        ],
-        "note": "W tłumie łatwo przeoczyć człowieka, który zamiast patrzeć na Oda, pokazuje coś innym."
-      },
-      {
-        "id": "wax",
-        "a": "eye",
-        "t": "06",
-        "q": "Czy oba kawałki były kiedyś całością?",
-        "text": "Przy bucie kuriera leży druga połowa słońca. Każdy ząbek pasuje do wyszczerbienia w szkle przy Odzie. Na paczce, którą Lew przyciska do piersi, widnieje pieczęć Gildii.",
-        "group": "Meldunek z rynku",
-        "chapter": 0,
-        "need": [
-          "witness"
-        ],
-        "note": "Jan nie wskazuje na wóz. Tuż przed nim ktoś przyciska do piersi paczkę."
-      },
-      {
-        "a": "spirit",
-        "t": "06",
-        "id": "parcel",
-        "need": [
-          "body",
-          "witness",
-          "wax"
-        ],
-        "group": "Zeznanie bez słów",
-        "q": "Czego tak się przestraszył Lew?",
-        "text": "15:57 · „Miałem ją tylko zanieść do naprawy. Otworzyłem pudełko i trach! Odo schylił się po kawałek. A potem wysoko za mną coś zadzwoniło. Raz, bardzo cicho”.",
-        "chapter": 1,
-        "note": "Kurczowo trzyma paczkę. Wciąż chyba przeżywa chwilę, w której ją otworzył."
-      },
-      {
-        "id": "metal",
-        "a": "eye",
-        "t": "04",
-        "q": "Co odpowiedziało na brzęk szkła?",
-        "text": "Pod dzwonem na prawo od ratusza widnieje całe słońce. Sznur zwisa luźno, a w spiżu wciąż drga ostatnia sylaba rozkazu. Dzwonnik upiera się, że o tej porze miał jeszcze chwilę wolnego.",
-        "group": "Zeznanie bez słów",
-        "chapter": 1,
-        "need": [
-          "parcel"
-        ],
-        "note": "Na rynku jest więcej niż jedna wieża. Lew zapamiętał na murze taki sam znak jak na przesyłce."
-      },
-      {
-        "id": "dial",
-        "a": "eye",
-        "t": "01",
-        "q": "Czy nadeszła już pora bicia w dzwony?",
-        "text": "Obie wskazówki znieruchomiały dokładnie o czwartej. Na tę godzinę przypadają cztery uderzenia. Lew słyszał jedno i to jeszcze przed czasem.",
-        "group": "Zeznanie bez słów",
-        "chapter": 1,
-        "need": [
-          "metal"
-        ],
-        "note": "Dzwonnik zawsze czekał na znak z drugiej strony ratusza."
-      },
-      {
-        "a": "past",
-        "t": "04",
-        "id": "sound",
-        "need": [
-          "parcel",
-          "metal",
-          "dial"
-        ],
-        "group": "Trzy minuty",
-        "q": "Jak zabrzmiało pierwsze uderzenie?",
-        "text": "15:58 · Nad rynkiem unosi się wysoki, cienki ton. W dzwonnicy nie ma żywej duszy. Sznur nawet nie drgnął, a spiż odpowiada tak głośno, że Odo odwraca się ku bramie.",
-        "chapter": 2,
-        "note": "Dziś sznur jest nieruchomy. Czy wisiał tak również chwilę wcześniej?"
-      },
-      {
-        "a": "past",
-        "t": "02",
-        "id": "stop",
-        "need": [
-          "sound"
-        ],
-        "group": "Trzy minuty",
-        "q": "Co usłyszałby ktoś stojący tuż obok Oda?",
-        "text": "15:59 · „Nie otwierać!” Z ust Oda padają dwa słowa. Pierwsze urywa się z cichym trzaskiem. Nad dachami niesie się już tylko „Otwierać!”. Na rękawie strażnika widać godło dawnej straży miejskiej.",
-        "chapter": 2,
-        "note": "Z daleka słowa strażnika zlewały się z echem. Tylko przy nim można było odróżnić jedno od drugiego."
-      },
-      {
-        "a": "eye",
-        "t": "17",
-        "id": "diary",
-        "need": [
-          "stop"
-        ],
-        "group": "Trzy minuty",
-        "q": "Po co dawnej straży były szklane słońca?",
-        "text": "Między stronicami starego regulaminu tkwi kartka. „Mów do szkła. Dzwon usłyszy nawet szept”. Niżej ktoś skreślił romb z jednym promieniem. Rozpoznajesz Odwrócone Słońce.",
-        "chapter": 2,
-        "note": "Ratusz zmieniał regulamin warty kilkanaście razy. Wszystkie wydania trafiły pod opiekę miejskich archiwistów."
-      },
-      {
-        "a": "draw",
-        "t": "sun",
-        "id": "sunSketch",
-        "need": [
-          "sound",
-          "stop",
-          "diary"
-        ],
-        "group": "Na marginesie",
-        "q": "Dlaczego jedyny promień biegnie w dół?",
-        "text": "Gdy domykasz znak, palce zaczynają ci mrowić. Od bramy napływa nikłe drżenie. Gdzieś w tamtej stronie głos Oda musiał dotknąć ziemi.",
+        "group": "Uczciwy znalazca",
         "chapter": 3,
-        "note": "Stare runy nabierają mocy dopiero pod ręką tego, kto odtworzy ich kształt."
+        "need": [
+          "pair"
+        ],
+        "q": "Do kogo należała ręka w łatanym rękawie?",
+        "note": "Po lewej stronie placu, niedaleko Archiwum, ktoś wyciąga rękę. Ważny jest ścieg na kieszeni.",
+        "text": "09:13 · To Jan, pomocnik introligatora. Podnosi szkatułkę i wskazuje na oddalającego się kuriera. „Panie! Coś panu wypadło!” Ostatnie słowa giną w oklaskach."
       },
       {
-        "a": "spark",
-        "t": "47",
-        "id": "secret",
-        "need": [
-          "sunSketch"
-        ],
-        "group": "Na marginesie",
-        "q": "Gdzie urywa się ślad głosu?",
-        "text": "16:00 · Słońce na wysokim obelisku rozbłyska. Z wnętrza kamienia pada rozkaz i zasuwa zaczyna się cofać. W tej chwili cały Wroni Bród nieruchomieje.",
+        "id": "walk",
+        "a": "eye",
+        "t": "44",
+        "group": "Uczciwy znalazca",
         "chapter": 3,
-        "note": "Podobno słońce wschodzi nad rynkiem dwa razy. Raz wysoko nad dachami, drugi raz tuż przy bramie. Wokół niego powietrze drży jak nad rozgrzanym brukiem."
+        "need": [
+          "coat"
+        ],
+        "q": "Dokąd poszedł Jan, kiedy Lew go nie usłyszał?",
+        "note": "Łatę z grubym krzyżykiem można dostrzec po raz drugi, bliżej rzeki.",
+        "text": "Ten sam płaszcz. Tym razem Jan ma mokry mankiet. Wyciąga palec w stronę kamiennej misy, a z jego ust można wyczytać „Przecież przed chwilą tu było!”."
       },
       {
-        "a": "connect",
-        "t": "04+47",
-        "id": "link",
-        "need": [
-          "secret"
-        ],
-        "group": "Na marginesie",
-        "q": "Dlaczego ten sam rozkaz słychać w dwóch końcach rynku?",
-        "text": "Spiż odzywa się pierwszy. Kamień powtarza słowo, po czym odsyła je na wieżę. Przy każdym obiegu rozkaz brzmi odrobinę głośniej.",
+        "id": "splash",
+        "a": "eye",
+        "t": "13",
+        "group": "Uczciwy znalazca",
         "chapter": 3,
-        "note": "Jeden głos dobiegał znad dachów, drugi spod samej bramy. Oba miejsca noszą to samo godło."
+        "need": [
+          "walk"
+        ],
+        "q": "Gdzie Jan zamoczył rękaw?",
+        "note": "Woda wytryska z kamiennej misy między gospodą a bramą. Nie trzeba było schodzić aż do rzeki.",
+        "text": "Na brzegu fontanny zaczepiła się wstążka. Drugi koniec zwisa nad brukiem, tuż obok małego, otwartego pudełka."
       },
       {
-        "a": "thread",
-        "t": "47",
-        "id": "tie",
+        "id": "box",
+        "a": "eye",
+        "t": "31",
+        "group": "Uczciwy znalazca",
+        "chapter": 3,
         "need": [
-          "sunSketch",
-          "secret",
-          "link"
+          "splash"
         ],
-        "group": "Rozkaz warty",
-        "q": "Dlaczego głos nie cichnie?",
-        "text": "W obelisk wpleciono przysięgę posłuszeństwa. Dopóki strażnik nie odwoła rozkazu własnym głosem, kamień będzie go powtarzał. Tylko w którym momencie rozkaz zmienił znaczenie?",
+        "q": "Co zostało z przesyłki?",
+        "note": "Na prawo od misy widać odchylone wieczko. Zamek jest cały.",
+        "text": "Złoty listek na wieczku wygląda dokładnie jak godło Hilarego. W wyściółce została połowa szklanej osłonki. Po nasionku ani śladu. Czy Jan znalazł już pustą szkatułkę?"
+      },
+      {
+        "id": "empty",
+        "a": "matter",
+        "t": "31",
+        "group": "Ślad w aksamicie",
         "chapter": 4,
-        "note": "Kamień przy bramie powinien tylko słuchać. Coś jednak zmusza go do powtarzania rozkazów."
+        "need": [
+          "box"
+        ],
+        "q": "Czy szkatułka była pusta, kiedy Jan ją otworzył?",
+        "note": "Wgniecenie w aksamicie jest świeże. Najwięcej powiedzą drobiny tkwiące w jego włóknach.",
+        "text": "09:15 · W chwili otwarcia nasionko wciąż leżało w szkatułce. Na aksamicie zachował się jego złoty odcisk. Ślad urywa się gwałtownie w górze. Do Torby trafia szklany odłamek z osłonki nasiona."
       },
       {
-        "a": "timeline",
-        "t": "06,04,02,47",
         "id": "clock",
-        "need": [
-          "tie"
-        ],
-        "group": "Rozkaz warty",
-        "q": "W którym momencie zniknęło pierwsze słowo?",
-        "text": "Szkło pękło, zanim Odo zdążył się odezwać. Dzwon poniósł dalej wszystko, co do niego dotarło. Brakujące „nie” musiało zostać w którymś z odprysków.",
+        "a": "timeline",
+        "t": "07,22,03,31",
+        "group": "Ślad w aksamicie",
         "chapter": 4,
-        "note": "Lew zapamiętał trzask. Potem na rynku rozległy się trzy różne dźwięki. W Kronice zachowały się dokładne godziny."
+        "need": [
+          "empty"
+        ],
+        "q": "Kiedy po raz ostatni można było mieć pewność, że nasiono jest na miejscu?",
+        "note": "W Kronice zachowały się cztery chwile z drogi przez rynek. Jedna z nich wyklucza kradzież podczas zderzenia.",
+        "text": "Lew zgubił zamkniętą szkatułkę. Jan otworzył ją dopiero przy wodzie. Między skrzypnięciem zawiasu a okrzykiem Jana upłynęło jedno uderzenie serca. Tylko on widział, co się stało."
       },
       {
-        "a": "eye",
-        "t": "09",
-        "id": "recipe",
+        "id": "thought",
+        "a": "spirit",
+        "t": "44",
+        "group": "Zeznanie Jana",
+        "chapter": 5,
         "need": [
           "clock"
         ],
-        "group": "Rozkaz warty",
-        "q": "Kto we Wronim Brodzie potrafi leczyć tak osobliwą przypadłość?",
-        "text": "W księdze aptekarki znajdujesz recepturę A01, Nalewkę świtu. „Rosa i księżycowe ziele przywrócą głos, o ile ocalała choć odrobina echa”. Obok naszkicowano szklany pryzmat.",
-        "chapter": 4,
-        "note": "Na Starym Rynku jest miejsce, w którym nawet na utratę głosu znajdzie się flakonik z odręczną etykietą."
+        "q": "Co Jan tak bardzo chciałby wyrzucić z pamięci?",
+        "note": "Najżywsze wspomnienie zostało przy wodzie, w chwili gdy Jan stał z mokrym rękawem.",
+        "text": "„Myślałem, że to cukierek. Tylko powąchać chciałem! A tu trzepot, dziobem mnie po nosie i już jej nie ma!” W myślach Jana miga długi czarny ogon. Sroka z nasionkiem w dziobie siada na ulicznej latarni."
       },
       {
+        "id": "diary",
         "a": "eye",
-        "t": "16",
-        "id": "empty",
-        "need": [
-          "tie",
-          "clock",
-          "recipe"
-        ],
-        "group": "Recepta na chrypkę",
-        "q": "Gdzie mogło utknąć zgubione słowo?",
-        "text": "Na bruku pod dzwonnicą leży ostry odprysk. Przykładasz go do ucha. Słychać krótki wdech, jak tuż przed krzykiem.",
+        "t": "38",
+        "group": "Zeznanie Jana",
         "chapter": 5,
-        "note": "Dwie duże części pieczęci nie wypełniają całego pudełka. Drobina mogła odskoczyć aż pod wieżę, która odpowiedziała na trzask."
+        "need": [
+          "thought"
+        ],
+        "q": "Co zaczepiło się o daszek latarni?",
+        "note": "Latarnia stoi między gospodą a rzeką. Na jej szczycie siedzi pierwszy z kilku obrazów tego samego ptaka.",
+        "text": "Czarno-białe piórko. Pod warstwą sadzy na oprawie latarni rozpoznajesz znak Odwróconego Słońca. Tak pocztowi magowie odnajdują ptaki, które zboczyły z trasy."
       },
       {
+        "id": "sunSketch",
+        "a": "draw",
+        "t": "sun",
+        "group": "Zeznanie Jana",
+        "chapter": 5,
+        "need": [
+          "diary"
+        ],
+        "q": "Dlaczego słońce latarnika ma tylko jeden promień?",
+        "note": "Tę runę dawniej kreślono palcem na szybie. Romb na górze, krótka kreska na dole.",
+        "text": "Wokół piórka zapala się złota obwódka. Ten sam blask znaczy drogę nasionka. Teraz da się odróżnić srokę Jana od wszystkich innych ptaków Wroniego Brodu."
+      },
+      {
+        "id": "lamp",
+        "a": "spark",
+        "t": "19",
+        "group": "Podniebna poczta",
+        "chapter": 6,
+        "need": [
+          "sunSketch"
+        ],
+        "q": "Czy ptak na latarni wciąż coś niesie?",
+        "note": "Na daszku, od strony rzeki, złocisty ślad jest najświeższy. Interesuje nas ptak, nie słup pod nim.",
+        "text": "Sroka obraca nasionko w dziobie. Z gospody dobiega brzęk talerzy. Ptak podrywa się w stronę dachu nad szynkiem."
+      },
+      {
+        "id": "inn",
+        "a": "spark",
+        "t": "23",
+        "group": "Podniebna poczta",
+        "chapter": 6,
+        "need": [
+          "lamp"
+        ],
+        "q": "Co skusiło srokę nad gospodą?",
+        "note": "Tuż nad dachem, pod szklarnią, widać znajomy ogon. W dziobie wciąż tkwi coś, co promieniuje magią.",
+        "text": "Ktoś wystawił łyżkę na parapet. Sroka waha się przez chwilę, lecz zatrzymuje nasionko. Po chwili leci nad budynek, w którym miasto przechowuje swoje najstarsze dokumenty."
+      },
+      {
+        "id": "roof",
+        "a": "spark",
+        "t": "25",
+        "group": "Podniebna poczta",
+        "chapter": 6,
+        "need": [
+          "inn"
+        ],
+        "q": "Gdzie ptak przysiadł przed ostatnim lotem?",
+        "note": "Wysoko nad napisem „Archiwum”, z lewej strony kalenicy, widać ostatni ślad złotolista w locie.",
+        "text": "Na dachu Archiwum sroka przekłada zdobycz w dziobie. Potem już tylko kilka uderzeń skrzydeł. Z sąsiedniej wieży dobiega tykanie i bardzo niezadowolone skrzeczenie."
+      },
+      {
+        "id": "nest",
+        "a": "eye",
+        "t": "193",
+        "group": "Podniebna poczta",
+        "chapter": 6,
+        "need": [
+          "roof"
+        ],
+        "q": "Co sroka ukryła tak wysoko nad placem?",
+        "note": "Tuż przy spiczastym dachu wieży zegarowej sterczą patyki. Między nimi widać dwa listki.",
+        "text": "W gnieździe leżą trzy nakrapiane jajka. Spomiędzy nich wyrasta maleńka roślina o dwóch złotych liściach. Ziarna nie ma. Hilary kupił nasiono, a my możemy mu zaoferować co najwyżej sadzonkę."
+      },
+      {
+        "id": "warm",
+        "a": "thread",
+        "t": "193",
+        "group": "Najmniejsza cieplarnia świata",
+        "chapter": 7,
+        "need": [
+          "nest"
+        ],
+        "q": "Jak siedem lat zmieściło się w kilku minutach?",
+        "note": "Z listków do skorup biegną delikatne nici. To samo zaklęcie wiąże ciepło ptasiego brzucha z każdym z jaj.",
+        "text": "Zaklęcie lęgowe! Ciepło wysiadywanych jaj obudziło złotolist. Korzonki otoczyły każdą skorupkę z osobna. W zielniku Hilarego ktoś dopisał „W razie przedwczesnego kiełkowania pytać w aptece”."
+      },
+      {
+        "id": "recipe",
+        "a": "eye",
+        "t": "09",
+        "group": "Najmniejsza cieplarnia świata",
+        "chapter": 7,
+        "need": [
+          "warm"
+        ],
+        "q": "Czy da się cofnąć wiosnę o jeden poranek?",
+        "note": "Za ścianą apteki na rynku stoją setki flakonów. Najcenniejsza jest jednak zapisana ręką aptekarki receptura.",
+        "text": "Między słoikami znajdujesz przepis A01. Nalewka świtu przywraca roślinie postać, jaką miała o poranku. Potrzeba rosy, księżycowego ziela i echa nasiona. Szkło z jego osłonki mogło je zachować. Na marginesie widać szkic pryzmatu."
+      },
+      {
+        "id": "crystal",
         "a": "eye",
         "t": "11",
-        "id": "crystal",
+        "group": "Poranek w butelce",
+        "chapter": 8,
         "need": [
-          "tie",
-          "clock",
           "recipe"
         ],
-        "group": "Recepta na chrypkę",
-        "q": "Czym aptekarka oddziela echo od szkła?",
-        "text": "Pryzmat ma na spodzie inicjały aptekarki. Obracasz go w palcach. Każda ścianka oddaje inny dźwięk rynku.",
-        "chapter": 5,
-        "note": "Szkic na recepcie przypomina przedmiot wystawiony na światło między dwiema kamienicami. W jednej leczą ludzi, w drugiej przechowują stare księgi."
+        "q": "Co aptekarka narysowała obok przepisu?",
+        "note": "Między apteką a Archiwum światło rozszczepia się na ściankach małego przyrządu.",
+        "text": "Na spodzie pryzmatu widać inicjały aptekarki. W jego świetle szkło, liście i woda ujawniają swoje tajemnice."
       },
       {
+        "id": "water",
         "a": "eye",
         "t": "08",
-        "id": "water",
+        "group": "Poranek w butelce",
+        "chapter": 8,
         "need": [
-          "tie",
-          "clock",
           "recipe"
         ],
-        "group": "Recepta na chrypkę",
-        "q": "Gdzie na rozgrzanym rynku zachowała się poranna wilgoć?",
-        "text": "Spod daszku studni zwisa kropla rosy. Wystarcza akurat na dno fiolki.",
-        "chapter": 5,
-        "note": "Kupcy przy kramie chłodzą dzbany na kamiennym brzegu, tuż nad wodą."
+        "q": "Gdzie na rynku zachowała się poranna rosa?",
+        "note": "Przy kramie Hilarego jest studnia. Pod jej daszkiem nawet w południe panuje chłód.",
+        "text": "Na kamiennej cembrowinie perli się rosa. Wystarczy na jedną butlę nalewki."
       },
       {
+        "id": "herbs",
         "a": "eye",
         "t": "10",
-        "id": "herbs",
+        "group": "Poranek w butelce",
+        "chapter": 8,
         "need": [
-          "tie",
-          "clock",
           "recipe"
         ],
-        "group": "Recepta na chrypkę",
-        "q": "Co aptekarka hoduje pod szkłem?",
-        "text": "Pod najniższym liściem widać drobne włoski w kształcie półksiężyca. Zapach księżycowego ziela długo zostaje na palcach.",
-        "chapter": 5,
-        "note": "Niektóre sadzonki trafiły już na zewnątrz. Jedną z donic zostawiono tuż przy wejściu."
+        "q": "Co hoduje się obok szklarni?",
+        "note": "Wystawiona na rynek donica stoi po tej samej stronie placu co apteka.",
+        "text": "Na spodzie każdego liścia widnieje srebrny półksiężyc. To ziele z przepisu aptekarki."
       },
       {
-        "a": "matter",
-        "t": "16",
-        "id": "glass",
-        "need": [
-          "empty",
-          "crystal",
-          "water",
-          "herbs"
-        ],
-        "group": "Głos w butelce",
-        "q": "Czy w odprysku rzeczywiście zachował się głos?",
-        "text": "W miejscu, gdzie szkło pękło, tkwi maleńki pęcherzyk powietrza. Z jego wnętrza dobiega wyraźne „nie”. Głos należy do Oda.",
-        "chapter": 6,
-        "note": "Sam słuch na niewiele się tu zda. Warto zajrzeć głębiej, w strukturę szkła, zanim trafi na stół."
-      },
-      {
+        "id": "essence",
         "a": "workshop",
         "t": "empty,crystal",
-        "id": "essence",
+        "group": "Poranek w butelce",
+        "chapter": 8,
         "need": [
-          "glass"
+          "crystal"
         ],
-        "group": "Głos w butelce",
-        "q": "Jak uwolnić słowo, żeby nie uleciało?",
-        "text": "Pęcherzyk pęka w świetle pryzmatu. Z fiolki dobiega oburzone „nie!”. Udało się zachować esencję echa.",
-        "chapter": 6,
-        "note": "Na stole aptekarki widać dwa ślady. Wąską rysę po ostrym szkle i trójkątny odcisk po narzędziu."
+        "q": "Czy w osłonce zostało jeszcze echo nasiona?",
+        "note": "W Pracowni szklane próbki bada się w świetle rozszczepionym przez drugie szkło. Odprysk ze szkatułki to wszystko, co zostało z porannej dostawy.",
+        "text": "W świetle pryzmatu na odłamku pojawia się złoty punkcik. Wędruje do fiolki. Esencja echa pachnie miodem i odrobinę sroką."
       },
       {
+        "id": "pureWater",
         "a": "workshop",
         "t": "water,crystal",
-        "id": "pureWater",
+        "group": "Poranek w butelce",
+        "chapter": 8,
         "need": [
-          "glass"
+          "crystal",
+          "water"
         ],
-        "group": "Głos w butelce",
-        "q": "Czy w rosie nie zostało nic z gwaru targowiska?",
-        "text": "W kropli załamuje się światło. Cisza. Rosa jest czysta.",
-        "chapter": 6,
-        "note": "Nawet w przejrzystej kropli mogło uwięznąć obce słowo. Aptekarka sprawdza każdą próbkę w rozszczepionym świetle."
+        "q": "Czy rosa pamięta jeszcze świt?",
+        "note": "Woda zebrana zbyt późno w świetle pryzmatu przybiera barwę bursztynu.",
+        "text": "Kropla pozostaje przejrzysta. To poranna rosa, idealna baza nalewki."
       },
       {
+        "id": "herbTest",
         "a": "workshop",
         "t": "herbs,crystal",
-        "id": "herbTest",
+        "group": "Poranek w butelce",
+        "chapter": 8,
         "need": [
-          "glass"
+          "crystal",
+          "herbs"
         ],
-        "group": "Głos w butelce",
-        "q": "Czy ziele zebrano w porę?",
-        "text": "Na spodzie liści pojawia się srebrna siateczka. Jeszcze wczoraj ziele byłoby za młode. Dziś nadaje się do nalewki.",
-        "chapter": 6,
-        "note": "W notatkach aptekarki jest wzmianka o żyłkach widocznych tylko w świetle przepuszczonym przez szlifowane szkło."
+        "q": "Czy liście są już dojrzałe?",
+        "note": "Dojrzałe ziele zdradza się w rozszczepionym świetle. Na spodzie liści widać wtedy srebrne żyłki.",
+        "text": "Pod pryzmatem liście srebrzą się aż po ogonki. Jedna garść wystarczy."
       },
       {
+        "id": "potion",
         "a": "brew",
         "t": "antidote",
-        "id": "potion",
+        "group": "Poranek w butelce",
+        "chapter": 8,
         "need": [
           "essence",
           "pureWater",
           "herbTest"
         ],
-        "group": "Głos w butelce",
-        "q": "Jak sprawić, żeby głos znów zabrzmiał w ludzkim gardle?",
-        "text": "Znad butli unosi się znajomy szept. Nalewka świtu jest gotowa. Wystarczy jedna kropla, pod warunkiem że trafi na właściwe usta.",
-        "chapter": 6,
-        "note": "Na marginesie przepisu A01 aptekarka podkreśliła dwa razy słowo „powoli”. Zbyt gorący wywar wygotuje echo."
+        "q": "Jak zamknąć poranek w butelce?",
+        "note": "Na karcie A01 jest przepis na Nalewkę świtu. Obok składników na etykiecie pozostało miejsce na esencję echa z Torby.",
+        "text": "W butli wschodzi maleńkie słońce. Nalewka świtu jest gotowa. Aptekarka odsuwa się o krok i na wszelki wypadek chowa za plecami ulubioną paprotkę."
       },
       {
+        "id": "seed",
         "a": "use",
-        "t": "02",
-        "id": "rescue",
+        "t": "193",
+        "group": "Poranek w butelce",
+        "chapter": 8,
         "need": [
           "potion"
         ],
-        "group": "Głos w butelce",
-        "q": "Czy brama pozna jeszcze głos swojego strażnika?",
-        "text": "Nalewka dotyka warg Oda. „Nie otwierać!” Tym razem słychać każde słowo. Zasuwa wraca na miejsce. Z wieży, bardzo cicho, odpowiada jej zgrzyt.",
-        "chapter": 6,
-        "note": "Kamień przysiągł posłuszeństwo człowiekowi. Ani spiż, ani szkło nie mają prawa odwołać rozkazu."
+        "q": "Czy złotolist znów zmieści się w szkatułce?",
+        "note": "Tylko roślinie przy zegarze przyda się odrobina dzisiejszego poranka. Kropla powinna trafić na liście.",
+        "text": "Listek po listku roślina zwija się w złoty kłębek. Zdejmujesz go z gniazda. Wszystkie trzy jajka są całe. W zamkniętej szkatułce coś grzechocze odrobinę głośniej, niż można by oczekiwać."
       },
       {
-        "id": "runes",
+        "id": "delivery",
         "a": "eye",
-        "t": "20",
-        "q": "Jak kończyła służbę dawna warta?",
-        "text": "Na niskim kamieniu zachował się znak z dwóch pionowych kresek połączonych na krzyż. Pod nim numer wpisu w Księdze run. R01, Pieczęć zmierzchu.",
-        "group": "Zmiana warty",
-        "chapter": 7,
+        "t": "27",
+        "group": "Do rąk własnych",
+        "chapter": 9,
         "need": [
-          "glass",
-          "essence",
-          "pureWater",
-          "herbTest",
-          "potion",
-          "rescue"
+          "seed"
         ],
-        "note": "Przy bramie zawsze stoją dwaj kamienni wartownicy. Większy przyjmuje rozkazy. Po co postawiono mniejszego?"
-      },
-      {
-        "id": "sealSketch",
-        "a": "draw",
-        "t": "seal",
-        "q": "Co pozostało z ryciny na kamieniu?",
-        "text": "Pod palcem domyka się znak zamknięcia. W Księdze run, na karcie R01, atrament odzyskuje barwę. Na pergaminie widać trzy runy.",
-        "group": "Zmiana warty",
-        "chapter": 7,
-        "need": [
-          "runes"
-        ],
-        "note": "Wytarte linie są najlepiej widoczne na krawędziach. W środku przecinają się tylko raz."
-      },
-      {
-        "id": "learned",
-        "a": "learnRune",
-        "t": "R01",
-        "q": "Jak brzmiała ostatnia formuła warty?",
-        "text": "Trzy runy stapiają się w Pieczęć zmierzchu. Przez chwilę słychać dwa głosy Oda. Jeden już umilkł. Drugi wciąż rozbrzmiewa w kamieniu.",
-        "group": "Zmiana warty",
-        "chapter": 7,
-        "need": [
-          "sealSketch"
-        ],
-        "note": "Dawni strażnicy czytali od lewej do prawej. Na końcu zostawiali runę, która przypomina sam znak zamknięcia."
-      },
-      {
-        "id": "sealed",
-        "a": "thread",
-        "t": "47",
-        "q": "Co wciąż trzyma wartę, choć Odo odwołał rozkaz?",
-        "text": "Przysięga wygasa. Dzwon próbuje powtórzyć ostatnie słowo, ale z wieży dobiega tylko krótki metaliczny stuk. Zasuwa pozostaje na miejscu.",
-        "group": "Zmiana warty",
-        "chapter": 7,
-        "need": [
-          "learned"
-        ],
-        "note": "Źródłem powracającego echa jest zaklęcie posłuszeństwa. Tam właśnie powinna zakończyć się służba."
+        "q": "Kto może pokwitować odbiór?",
+        "note": "Na Starym Rynku ktoś wciąż czeka przy worku z listkiem. Wróciła do niego przesyłka, choć stanowczo później, niż obiecywała poczta.",
+        "text": "Hilary otwiera szkatułkę. Na ladę spada jedno nasionko. Potem drugie. Potem trzecie. „Po jednym na każde jajko!” Kupiec śmieje się tak głośno, że sroka zagląda z dachu. „A ja, głupi, chciałem składać reklamację”. Pod kwitem czeka sakiewka z nagrodą."
       }
-    ],
-    "order": [
-      "06",
-      "04",
-      "02",
-      "47"
     ],
     "chapters": [
       [
-        "Meldunek z rynku",
+        "Kupiec bez towaru",
         "Rozpoznanie",
-        "Udaj się pod ratusz. Pełni tam wartę strażnik imieniem Odo. Tuż przed czwartą stało się z nim coś dziwnego. Ludzie widzieli, jak porusza ustami, ale głos dobiegał z dachów. Kapitan podejrzewa czary. Aptekarka pyta, co Odo dziś pił.",
-        "body witness wax"
+        "Na Starym Rynku czeka na ciebie Hilary. Poznasz go po worku z listkiem, tuż przy pasiastym kramie. Podobno zaginęło mu coś, co mieści się pod paznokciem, a kosztuje tyle co dom.",
+        "merchant post",
+        ""
       ],
       [
-        "Zeznanie bez słów",
-        "Czytanie myśli",
-        "„Ludziom zdarza się kłamać nawet w myślach” - ostrzega mistrzyni Gildii. „Ale w chwili strachu każdy pamięta, czego się zląkł”.",
-        "parcel metal dial"
+        "Człowiek w dwóch miejscach",
+        "Ślady czasu",
+        "Czasem po człowieku zostaje w strumieniu czasu kilka obrazów. Hilary twierdzi, że jednego kuriera w zupełności by mu wystarczyło.",
+        "gate heel late",
+        ""
       ],
       [
-        "Trzy minuty",
+        "Numer popisowy",
         "Wizja przeszłości",
-        "Od trzasku szkła do poruszenia zasuwy minęły ledwie trzy minuty. Połowa rynku słyszała wtedy Oda. Nikt nie pamięta, czy najpierw odezwał się człowiek, czy dzwon.",
-        "sound stop diary"
+        "Na rynku trwa pokaz żonglerki. Publiczność klaszcze. Tylko jeden z widzów wygląda tak, jakby bardzo chciał wycofać swój udział w przedstawieniu.",
+        "collision pair",
+        "Gildia odsłania przed tobą Wizję przeszłości. To, co przemknęło ludziom przed oczami, można zobaczyć raz jeszcze."
       ],
       [
-        "Na marginesie",
-        "Rysowanie run i Wyczuwanie magii",
-        "Dawni strażnicy przekazywali sobie rozkazy ponad dachami miasta. W regulaminie warty nie poświęcono temu ani słowa. Ktoś uznał jednak, że warto zostawić następcom mały rysunek.",
-        "sunSketch secret link"
+        "Uczciwy znalazca",
+        "Wspomnienia rynku",
+        "Na posterunek nie trafiło dziś żadne znaleźne. Za to od strony rynku niesie się głos człowieka, który bardzo głośno zapewnia, że niczego nie zabrał.",
+        "coat walk splash box",
+        ""
       ],
       [
-        "Rozkaz warty",
-        "Badanie zaklęć i Oś czasu",
-        "„Każdy rozkaz obowiązuje aż do odwołania”. Dla ludzi to zwykły przepis. Z kamieniem bywa trudniej.",
-        "tie clock recipe"
+        "Ślad w aksamicie",
+        "Magiczna analiza",
+        "Hilary zarzeka się, że złotolist pachnie miodem jeszcze przez godzinę po wyjęciu z pudełka. Jan twierdzi, że ma katar.",
+        "empty clock",
+        "Gildia powierza ci Magiczną analizę. W materii zostaje ślad wszystkiego, czego dotykała."
       ],
       [
-        "Recepta na chrypkę",
-        "Rozpoznanie",
-        "W księdze aptekarki przy nazwisku Oda pełno jest recept na chrypkę. Ostatni dopisek jest świeży. „Na wypadek, gdyby znów połknął słowo”.",
-        "empty crystal water herbs"
+        "Zeznanie Jana",
+        "Czytanie myśli",
+        "Jan wyraźnie coś przemilcza. Po chwili pojmujesz dlaczego. Próbuje ułożyć zeznanie tak, żeby straż nie wybuchła śmiechem.",
+        "thought diary sunSketch",
+        "Mistrzyni Gildii dopuszcza cię do sekretu Czytania myśli."
       ],
       [
-        "Głos w butelce",
-        "Magiczna analiza i Pracownia",
-        "Na stole w Pracowni stoi pusta fiolka. Na szyjce ktoś wydrapał przestrogę. „Po otwarciu nie odpowiadać, nawet jeżeli zawartość przemówi znajomym głosem”.",
-        "glass essence pureWater herbTest potion rescue"
+        "Podniebna poczta",
+        "Wyczuwanie magii",
+        "Z góry rynek musi wyglądać jak stół zastawiony błyskotkami. Złotolist ma jedną przewagę nad guzikami i monetami. Nawet przez zamknięty dziób pachnie miodem.",
+        "lamp inn roof nest",
+        "Odwrócone Słońce budzi Wyczuwanie magii."
       ],
       [
-        "Zmiana warty",
-        "Księga run",
-        "Strażnik odwołał rozkaz. Mimo to spod bramy wciąż dobiega zgrzyt zasuwy. Jeśli echo wróci po zmianie warty, kto zdoła je uciszyć?",
-        "runes sealSketch learned sealed"
+        "Najmniejsza cieplarnia świata",
+        "Badanie zaklęć",
+        "Według katalogu złotolist kiełkuje po siedmiu latach. Od wypadku na rynku minęło zaledwie kilka minut. Hilary zapewnia, że w katalogu nie ma błędu. Sam go drukował.",
+        "warm recipe",
+        "Gildia udostępnia Badanie zaklęć. Czasem czar kryje się w najzwyklejszym miejscu."
+      ],
+      [
+        "Poranek w butelce",
+        "Pracownia i alchemia",
+        "„Jedna kropla wystarczy” - ostrzega aptekarka. „Po dwóch nawet dorosły dąb trzeba by szukać w trawie”. Po namyśle prosi jeszcze, żeby oszczędzić jajka.",
+        "crystal water herbs essence pureWater herbTest potion seed",
+        "Gildia przysyła klucz do Pracowni. Na stole czeka miejsce na próbkę i narzędzie, obok stoi pusta butla."
+      ],
+      [
+        "Do rąk własnych",
+        "Doręczenie",
+        "Na kwicie zostało jedno puste miejsce. Hilary moczy już pióro w kałamarzu. Chyba po raz pierwszy w życiu nie zamierza się targować.",
+        "delivery",
+        ""
       ]
     ],
+    "order": [
+      "07",
+      "22",
+      "03",
+      "31"
+    ],
     "events": {
-      "06": "W paczce pęka szklana pieczęć.",
-      "04": "Dzwon odzywa się, choć sznur pozostaje nieruchomy.",
-      "02": "Odo próbuje powstrzymać wartę.",
-      "47": "Kamień przy bramie powtarza rozkaz."
+      "07": "Lew przechodzi przez bramę.",
+      "22": "Piłki rozsypują się po bruku.",
+      "03": "Mężczyzna z łatą podnosi szkatułkę.",
+      "31": "Wieczko otwiera się przy fontannie."
     }
   },
   "02": {

@@ -1,15 +1,18 @@
 global.Game=require('./engine');require('./stories');require('./ar-data');const C=require('./case'),assert=require('node:assert/strict');
-assert.equal(Object.keys(ARData.targets).length,163);
-assert.equal(Object.values(ARData.places).filter(x=>x[1]).length,59);
+require('./vision');
+for(const [k,index] of Object.entries(C.interiors)){const o=C.apply(C.initial(1,'01'),0,'eye',k).result;assert.equal(o.room,index,k);assert(Vision.scene(o,k).includes('room-view'))}
+console.log('Wnętrza',Object.keys(C.interiors).length)
+assert.equal(Object.keys(ARData.targets).length,171);
+assert.equal(Object.values(ARData.places).filter(x=>x[1]).length,61);
 for(const [id,m] of Object.entries(Stories))for(let n=1;n<=4;n++)for(const reverse of [false,true]){
  let s=C.initial(n,id),route=[];
  for(const x of [...m.answers,...m.order,...m.steps.flatMap(x=>x.t.split('+')).filter(k=>/^\d+$/.test(k))]) assert(ARData.places[x],x);
  for(let i=1;i<=192;i++){let k=String(i).padStart(2,'0');if(!ARData.targets[k])assert(!C.apply(s,0,'eye',k).result.ok)}
- const run=(p,a,t,e)=>{let r=C.apply(s,p,a,t,e);assert(r.result.ok,JSON.stringify([id,n,p,a,t,e,r.result]));s=r.state;route.push([p,a,t,e])};
+ const run=(p,a,t,e)=>{let r=C.apply(s,p,a,t,e);assert(r.result.ok,JSON.stringify([id,n,p,a,t,e,r.result]));const art=Vision.scene(r.result,t);assert(art.includes('stage20')&&/<(?:img|svg)\b|room-view/.test(art),a+' '+t);s=r.state;route.push([p,a,t,e])};
  assert(!C.apply(s,0,'report','',{}).result.ok);
  assert(C.apply(s,0,'eye',m.steps[0].t).result.ok);
  assert(!C.can(s,0,'freeze'));
- for(const id of ['01','22','42','62','89','94','103','131','143','172','176','190']){
+ for(const id of ['01','42','62','89','94','103','131','143','172','176','190']){
   if(m.steps.some(x=>x.t===id&&x.a==="eye")){assert(!C.apply(s,0,"eye",id).result.ok);continue}
   let echo=C.apply(s,0,'eye',id);
   assert(echo.result.ok && echo.state.seen[id] && echo.state.evidence.length===0);
@@ -31,19 +34,19 @@ for(const [id,m] of Object.entries(Stories))for(let n=1;n<=4;n++)for(const rever
  run(p,a,t,e);assert(s.evidence.includes(x.id));assert(C.apply(s,p,a,t,e).state===s);
  }
  assert(C.tracks(s).every(g=>!g.left));
- for(let p=0;p<n;p++)run(p,'report','',{answers:Object.fromEntries(C.fields.map((k,i)=>[k,m.answers[i]]))});
- assert(s.ending);if(!reverse)console.log(id,n,s.turn,m.steps.length);
+ for(let p=0;p<n;p++)run(p,'report','',{answers:Object.fromEntries(C.fields.map((k,i)=>[k,id==="01"&&reverse&&p%2===0?["07","22","03","193"][i]:m.answers[i]]))});
+ assert(s.ending);if(id==='01')assert.equal(s.reward.silver,10);if(!reverse)console.log(id,n,s.turn,m.steps.length);
  if(!reverse&&process.env.ROUTES)require('fs').writeFileSync('../route'+id+n+'.json',JSON.stringify(route))
 }
 
 const fs=require('node:fs'),path=require('node:path');
-const asset=f=>path.join(__dirname,'assets','0191',f);
+const asset=f=>path.join(__dirname,'assets','0200',f);
 const svg=fs.readFileSync(asset('mapa.svg'),'utf8');
 for(const [id,pt] of Object.entries(ARData.targets)){
  assert.equal(ARData.pick(...pt),id);
  assert(fs.statSync(asset('obj-'+id+'.webp')).size>0)
 }
-for(const [id,x,y] of [['02',40,24],['06',-41,15],['04',-16,52],['47',0,14],['99',36,15],['115',27,10],['149',0,32],['60',0,29],['142',-15,52],['188',0,-24],['175',32,20]]){
+for(const [id,x,y] of [['99',36,15],['115',27,10],['149',0,32],['60',0,29],['142',-15,52],['188',0,-24],['175',32,20]]){
  const [u,v]=ARData.targets[id];assert(svg.includes('id="clue-'+id+'"'));assert.equal(ARData.pick(u+x,v+y),id);
 }
 for(const [name,kind,key] of Object.values(ARData.tokens))assert.equal(Game.itemNames[key],name)

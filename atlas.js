@@ -41,7 +41,7 @@ const Atlas=(()=>{
   label.textContent='Dotknij postaci, budynku lub przedmiotu.';
   form.hidden=!!fn;form.style.display=fn?'none':'flex';
 
-  if(!img.hasAttribute('src'))img.src='assets/0191/mapa.png';
+  if(!img.hasAttribute('src'))img.src='assets/0200/mapa.png';
   map.showModal();document.body.style.overflow='hidden';quit.focus();
   if(zoom===1)scale(view.clientWidth<700?4:2,.25,.25)
  }

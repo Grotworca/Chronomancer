@@ -8,9 +8,10 @@ const roles={
 3:[['Kronikarz','time timeline echo truth'],['Alchemik','identify workshop brew use'],['Runista','bond decode draw learnRune rune']],
 4:[['Chronomanta','time timeline'],['Alchemik','identify workshop brew'],['Medium','truth echo use'],['Runista','bond decode draw learnRune rune']]};
 for(const list of Object.values(roles))for(const r of list)if(typeof r[1]==='string')r[1]=r[1].split(' ');
+const interiors={'01':2,'04':3,'05':5,'09':1,'17':4,'24':9,'28':0,'32':8,'36':6,'40':7,'49':5,'51':11,'55':4,'62':11,'65':5,'71':3,'74':11,'81':12,'97':14,'101':10,'113':14,'117':10,'124':12,'129':15,'140':10,'142':3,'145':7,'158':9,'160':3,'170':12,'174':13,'177':9,'185':9};
 const common=['connect','rest','report'];
 const powers={
- eye:['Rozpoznanie','Ślady i przedmioty','vision'],
+ eye:['Rozpoznanie','Ślady i wnętrza','vision'],
  past:['Wizja przeszłości','Minione zdarzenia','time'],
  matter:['Magiczna analiza','Właściwości materii','identify'],
  spirit:['Czytanie myśli','Myśli i wspomnienia','echo'],
@@ -24,12 +25,12 @@ const byCount={1:['past','matter','spirit','thread'],2:['weave','pulse'],3:['mem
 const unique=(n,p)=>n===1?byCount[1]:[byCount[n][p]];
 function chapter(s){
  if(s.mission!=='01')return -1;
- return story(s).steps.find(x=>!s.evidence.includes(x.id))?.chapter??8;
+ return story(s).steps.find(x=>!s.evidence.includes(x.id))?.chapter??story(s).chapters.length;
 }
 function deck(s,p){
  if(s.mission==='01'){
   const c=chapter(s);
-  return ['eye',...['spirit','past','thread','matter'].filter(a=>roles[s.count][p][1].includes(skill[a])&&c>=({spirit:1,past:2,thread:4,matter:6})[a]),...(c>=3&&s.evidence.includes('sunSketch')?['spark']:[])];
+  return ['eye',...['spirit','past','thread','matter'].filter(a=>roles[s.count][p][1].includes(skill[a])&&c>=({spirit:5,past:2,thread:7,matter:4})[a]),...(c>=3&&s.evidence.includes('sunSketch')?['spark']:[])];
  }
 
  return ['eye',...unique(s.count,p),...(s.evidence.includes('sunSketch')&&!s.evidence.includes('secret')?['spark']:[])];
@@ -39,7 +40,7 @@ function summary(n,p,mission){
 
  return n===1?'Wszystkie czary i narzędzia':[powers[byCount[n][p]][0],...roles[n][p][1].filter(k=>['timeline','workshop','draw','use'].includes(k)).map(k=>skills[k])].join(' · ');
 }
-const can=(s,p,a)=>(s.mission!=='01'||chapter(s)>=({draw:3,connect:3,timeline:4,workshop:6,brew:6,use:6,learnRune:7,report:8}[a]??0))&&!!roles[s.count]?.[p]&&(common.includes(a)||roles[s.count][p][1].includes(a)||deck(s,p).includes(a));
+const can=(s,p,a)=>(s.mission!=='01'||chapter(s)>=({draw:5,connect:2,timeline:4,workshop:8,brew:8,use:8,learnRune:11,report:10}[a]??0))&&!!roles[s.count]?.[p]&&(common.includes(a)||roles[s.count][p][1].includes(a)||deck(s,p).includes(a));
 const owner=(s,a)=>roles[s.count].findIndex((_,p)=>can(s,p,a));
 const story=s=>root.Stories[s.mission], initial=(count,mission='01')=>({...G.initial(),mission,tutorial:{stage:11},count,pools:Array(count).fill(8),votes:{},rev:0});
 const skill={past:'time',matter:'identify',spirit:'truth',thread:'bond'};
@@ -64,7 +65,7 @@ function apply(state,p,a,t='',e={}){
  const s=JSON.parse(JSON.stringify(state)),st=story(s);
  const finish=(title,text,target='',animation)=>{
   s.rev++;s.turn++;s.mana=s.pools[0];s.history.unshift({title,text,target,player:p});
-  return {state:s,result:{ok:true,title,text,clues:[],animation}};
+  return {state:s,result:{ok:true,title,text,clues:[],target,action:a,animation:animation||a}};
  };
  if(a==='rest'){
   if(!e.ritualWon||s.pools[p]>=8)return fail('Masz już pełny zapas many albo rytuał jeszcze trwa.');
@@ -72,12 +73,13 @@ function apply(state,p,a,t='',e={}){
  }
  if(a==='report'){
   const arr=fields.map(k=>norm(e.answers?.[k]));
+  if(s.mission==='01'){if(arr[0]==='07')arr[0]='06';if(arr[2]==='03')arr[2]='44';}
   if(s.evidence.length!==st.steps.length||arr.some(v=>!root.ARData.places[v]))return fail('Zbadaj wszystkie tropy i wskaż na mapie odpowiedź na każde pytanie.');
   s.votes[p]=arr.join(' · ');
   if(Object.keys(s.votes).length<s.count)return finish('Raport przyjęty','Czekamy na raporty pozostałych magów.');
   if(new Set(Object.values(s.votes)).size>1)return finish('Raporty się różnią','Porównajcie odpowiedzi i poprawcie te, w których się nie zgadzacie.');
   if(arr.join()!=st.answers.join()){s.votes={};return finish('Rada prosi o wyjaśnienia','Co najmniej jedna odpowiedź przeczy zebranym dowodom. Zajrzyj do Kroniki i złóż raport ponownie.');}
-  s.ending=st.ending;s.report=arr;return finish('Sprawa rozwiązana',s.ending);
+  if(s.mission==='01')s.reward={silver:10,commendation:true};s.ending=st.ending;s.report=arr;return finish('Sprawa rozwiązana',s.ending);
  }
  let v=norm(t);
  if(a==='draw')v=e.pattern;
@@ -91,7 +93,7 @@ function apply(state,p,a,t='',e={}){
  const x=candidates.find(x=>ready(s,x));
  if(!x){
   const old=candidates.findLast(x=>s.evidence.includes(x.id));
-  if(old)return {state,result:{ok:true,cached:true,title:old.q,text:old.text,clues:[]}};
+  if(old)return {state,result:{ok:true,cached:true,title:old.q,text:old.text,clues:[],step:old.id,action:a,target:v,animation:old.a,room:a==='eye'?interiors[v]:undefined}};
   const place=root.ARData.places[v];
   const echoes={
    '01':'Wskazówki stoją. Kiedy przykładasz ucho do tarczy, słyszysz, jak zegar odmierza twój puls.',
@@ -107,9 +109,13 @@ function apply(state,p,a,t='',e={}){
    '176':'Na krawędzi tarczy widnieje dopisek zegarmistrza. „W dni pochmurne proszę pytać na rynku”.',
    '190':'Na kamieniu widać setki drobnych liter. Z bliska rozpoznajesz pierwsze słowa snów, które mieszkańcy zdążyli już zapomnieć.'
   };
+  if(a==='eye'&&interiors[v]!==undefined&&(!echoes[v]||candidates.length)){
+    const text=['W przegródkach piętrzą się listy. Na ladzie czeka przewiązana sznurkiem paczka.','Z półek patrzą na ciebie dziesiątki szklanych oczu. Pachnie szałwią i spirytusem.','Zęby przekładni zastygły o włos od siebie.','Z bliska widać drobne rysy na krawędzi dzwonu.','Wzdłuż półek stoi drabina. Ktoś zostawił na pulpicie otwartą księgę.','Krzesła wokół stołu stoją puste.','W prasie tkwi jeszcze świeży arkusz.','Pod szkłem nawet zimą pachnie wiosną.','Piana na piwie zastygła tuż nad brzegiem kufla.','Światło wpada przez wysokie okna.','Skrzynie stoją w równych rzędach.','Na biurku połyskuje kryształ.','W alembiku zawisła kropla destylatu.','Za parawanem czeka świeżo posłane łóżko.','Na stole obok wagi leży księga rachunkowa.','Mąka wisi w powietrzu nad żarnami.'][interiors[v]];
+    return {state,result:{ok:true,title:place[0],text,clues:[],target:v,action:a,animation:'inside',room:interiors[v]}};
+  }
   if(a==='eye'&&echoes[v]&&!candidates.length){
-   if(s.seen[v])return {state,result:{ok:true,cached:true,title:place[0],text:echoes[v],clues:[]}};
-   s.seen[v]=true;return finish(place[0]+' · Echo miasta',echoes[v],v,'memory');
+   if(s.seen[v])return {state,result:{ok:true,cached:true,title:place[0],text:echoes[v],clues:[],action:a,target:v,room:interiors[v]}};
+   s.seen[v]=true;const z=finish(place[0]+' · Echo miasta',echoes[v],v,'memory');z.result.room=interiors[v];return z;
   }
   return fail(place?'Na razie nic więcej nie udaje się ustalić.':'Ta wersja nie zgadza się z zebranymi dowodami.',place?place[0]:'Trop się urywa');
  }
@@ -132,10 +138,19 @@ function apply(state,p,a,t='',e={}){
  if(s.pools[p]<cost)return fail('Odpraw rytuał odnowy, żeby odzyskać manę.','Brak many');
  s.pools[p]-=cost;s.evidence.push(x.id);
  const c=chapter(s),next=st.chapters?.[c];
- const message=next&&c!==x.chapter?'\n\n'+['','Mistrzyni Gildii otwiera przed tobą rozdział o czytaniu w myślach.','Po raz pierwszy Gildia pozwala ci zajrzeć w przeszłość.','W twoim grymuarze pojawia się miejsce na runy.','W grymuarze ukazują się zapiski o dawnych zaklęciach straży.','Na odwrocie recepty widnieje podpis mistrzyni Gildii.','Gildia przysyła klucz do Pracowni.','Gildia powierza ci Księgę run.'][c]:'';
+ const message=next&&c!==x.chapter&&next[4]?'\n\n'+next[4]:'';
+ if(s.mission==='01'&&x.id==='seed')s.items.push('goldseed');
+ if(s.mission==='01'&&x.id==='delivery')s.items=s.items.filter(i=>i!=='goldseed');
  const done=finish(x.q,x.text+message,root.ARData.places[v]?v:'',x.id==='sealed'?'seal':x.a==='use'&&s.mission==='02'?'reveal':({past:'memory',thread:'bond',use:'reveal'})[x.a]||'reveal');
- done.result.nextChapter=!!message;return done;
+ done.result.nextChapter=!!next&&c!==x.chapter;
+ done.result.step=x.id;done.result.mission=s.mission;
+ if(x.a==='eye')done.result.room=interiors[v];
+ if(x.a==='connect')done.result.pair=x.t.split('+');
+ if(x.a==='workshop')done.result.samples=e.items;
+ if(x.a==='brew')done.result.brew=v;
+ if(x.a==='timeline')done.result.sequence=st.order;
+ if(x.id==='delivery')done.result.nextChapter=true;return done;
 }
-root.Case={chapter,deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
+root.Case={interiors,chapter,deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
 if(typeof module!=='undefined')module.exports=root.Case;
 })(globalThis);
