@@ -1,7 +1,7 @@
 globalThis.Stories={
   "01": {
     "title": "Zaginiona przesyłka",
-    "desc": "Jedenaście lat zajęło Hilaremu spłacenie długu za kram. Wczoraj zastawił go znowu, żeby kupić jedno nasionko. Kurier miał je przynieść w południe.",
+    "desc": "Jedenaście lat Hilary spłacał dług za kram. Wczoraj zastawił go znowu, żeby kupić jedno nasionko złotolista. Z wybiciem południa miał je odebrać na rynku. Zegar wybił, kupiec czeka, a po kurierze ani śladu. Poczmistrz przysiągł na honor cechu, że jego człowiek dotarł do miasta. Zresztą ma na to świadków.",
     "questions": [
       "Kto miał dostarczyć przesyłkę?",
       "Z kim zderzył się kurier?",
@@ -470,7 +470,7 @@ globalThis.Stories={
       [
         "Numer popisowy",
         "Wizja przeszłości",
-        "Na bruku bieleje krąg z kredy. Publiczność wciąż bije brawo, chociaż kuglarz nie ma już w rękach ani jednej piłki.",
+        "Kuglarz obiecał dzieciom, że złapie wszystkie piłki za plecami. W kredowym kręgu na rynku leżą trzy. Żadna z nich nie jest tym, po co tak zgodnie schylają się ludzie w pierwszym rzędzie.",
         "collision pair",
         "Gildia odsłania przed tobą Wizję przeszłości. To, co przemknęło ludziom przed oczami, można zobaczyć raz jeszcze."
       ],
@@ -498,7 +498,7 @@ globalThis.Stories={
       [
         "Podniebna poczta",
         "Wyczuwanie magii",
-        "Ludzie na rynku patrzą pod nogi. Tylko Jan zadziera głowę, osłaniając dłonią oczy przed słońcem.",
+        "Nad rynkiem odezwał się suchy stukot. Potem drugi, nieco dalej. Jan zna ten dźwięk. Zeszłej wiosny przez tydzień zdejmował z dachu błyszczące guziki, których tak brakowało w warsztacie introligatora.",
         "lamp inn roof nest",
         "Odwrócone Słońce budzi Wyczuwanie magii."
       ],
@@ -519,7 +519,7 @@ globalThis.Stories={
       [
         "Do rąk własnych",
         "Doręczenie",
-        "Na kwicie zostało jedno puste miejsce. Podpis odbiorcy. Hilary czeka przy kramie z piórem w ręku.",
+        "Na kwicie zostało jedno puste miejsce. Hilary już trzy razy maczał pióro w kałamarzu. Teraz trzyma je nad kartką, a na końcu stalówki wisi kropla atramentu. Wystarczy na jeden podpis.",
         "delivery",
         ""
       ]
@@ -539,7 +539,7 @@ globalThis.Stories={
   },
   "02": {
     "title": "Suchy pokój",
-    "desc": "„Utonął” - tyle medyk napisał w protokole śmierci miejskiego mierniczego. Na żądanie Rady dopisał jeszcze, że oględzin dokonał na piętrze Domu Miar, a podeszwy miał przez cały czas suche.",
+    "desc": "„Utonął” - tyle medyk napisał w protokole śmierci miejskiego mierniczego. Na żądanie Rady dopisał, że oględzin dokonał na piętrze Domu Miar, a podeszwy miał przez cały czas suche. Tymczasem z portu nadeszła druga wiadomość. Kilku tragarzy widziało Iwa na placu, z księgą pod pachą. Podali nawet godzinę. Według medyka Iwo już wtedy nie żył.",
     "questions": [
       "Kto zginął w zamkniętym pokoju?",
       "Skąd pochodziła woda, w której utonęła ofiara?",
@@ -623,7 +623,7 @@ globalThis.Stories={
         ],
         "group": "Pokój na piętrze",
         "q": "Czy Lea miała czas wrócić na brzeg?",
-        "text": "Od 21:00 do 21:10 łódź ani razu nie przybija do brzegu. Przez cały rejs Lea siedzi naprzeciw przewoźnika. Z wody rzeczywiście widać okno Iwa.",
+        "text": "Od 21:00 do 21:10 łódź ani razu nie przybija do brzegu. Przez cały rejs Lea siedzi naprzeciw przewoźnika. Z wody rzeczywiście widać okno Iwa. Dopiero kiedy łódź mija pomost, Lea odwraca głowę. W oknie gaśnie światło. Po chwili w tym samym miejscu pojawia się odbicie księżyca, choć księżyc jest za jej plecami.",
         "note": "Przy zachodnim pomoście została łódź. W drewnie dobrze zachowują się wspomnienia przeprawy."
       },
       {
@@ -914,7 +914,7 @@ globalThis.Stories={
   },
   "03": {
     "title": "Ostatnie słowo Erazma",
-    "desc": "Erazm zdołał wypowiedzieć ledwie pół zaklęcia. Potem stracił głos i całą moc. Kilka minut później rybacy w porcie usłyszeli, jak tuż nad ich głowami ktoś kończy czar głosem mistrza.",
+    "desc": "Erazm zdążył wypowiedzieć pół zaklęcia. Potem stracił głos i całą moc. Sześć minut później rybacy w porcie usłyszeli, jak tuż nad ich głowami ktoś kończy czar głosem mistrza. W Kolegium trwa spór, kto miał klucz do gabinetu. Tylko stary odźwierny milczy. O świcie sam widział, jak drzwi ustępują, choć nikt nie przekręcił klucza.",
     "questions": [
       "Kto utracił moc w Kolegium?",
       "Kto odebrał magowi moc?",
@@ -946,7 +946,7 @@ globalThis.Stories={
         "need": [],
         "group": "Przed świtem",
         "q": "Kogo zamek wpuścił do gabinetu przed świtem?",
-        "text": "04:10 · Ktoś w płaszczu mistrza przykłada laskę do zamka. Za długi rękaw zsuwa się aż po końce palców. Drzwi ustępują. Pod oknem rozbłyska kryształ.",
+        "text": "04:10 · Ktoś w płaszczu mistrza przykłada laskę do zamka. Za długi rękaw zsuwa się aż po końce palców. Drzwi ustępują. Pod oknem rozbłyska kryształ. Przez szparę w drzwiach słychać cichy szept. Ktoś liczy pod nosem. Przy siódemce urywa i zaczyna od początku.",
         "note": "Zamek pamięta ostatni dotyk lepiej niż odźwierny twarze gości."
       },
       {

@@ -1,14 +1,14 @@
-# Chrono Detective 0.29.0 | Wroni Bród
+# Chrono Detective 0.30.0 | Wroni Bród
 
 ## Uruchomienie
 
-Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie wyboru sprawy sprawdź numer 0.29.0. Na wszystkich urządzeniach użyj tej samej wersji.
+Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie tytułowym sprawdź numer 0.30.0. Na wszystkich urządzeniach użyj tej samej wersji.
 
-Wersja 0.29.0 zachowuje zapis z wydania 0.28.0 pod tym samym adresem i w tej samej przeglądarce. Wszystkie urządzenia drużyny powinny korzystać z nowej wersji. Na mapie i kartach wnętrz aparat rozpoznaje ilustracje. Żetony i stanowiska Pracowni działają jak wcześniej.
+Kontynuuj wznawia zapis w tej samej przeglądarce pod tym samym adresem. Nowa gra otwiera wybór spraw. Ukończenie „Zaginionej przesyłki” odblokowuje obie dalsze sprawy. Odblokowanie jest przechowywane oddzielnie od bieżącego zapisu. Wyczyszczenie danych strony usuwa oba zapisy.
 
 ## Przygotowanie stołu
 
-Z wydania 0.28.0 wymień tylko talię wnętrz. Przy starszych wydaniach wymień również mapę. Zacznij sprawy od nowa, aby zobaczyć pełne historie świadków. Na dawnym arkuszu Pracowni pole BADANY odpowiada polu PRÓBKA.
+Jeśli masz wydanie 0.28.0 lub 0.29.0, wymień tylko karty wnętrz. Drukuj w skali 100%. Na starszym arkuszu Pracowni pole BADANY odpowiada polu PRÓBKA.
 
 1. Wydrukuj assets/0200/mapa-a4.pdf na czterech arkuszach A4 w poziomie, w skali 100%. Do samouczka wystarczy arkusz A.
 2. Przytnij arkusze wzdłuż znaczników. U góry ułóż A i B, pod nimi C i D. Sklej arkusze od spodu. Cała mapa ma 570 × 396 mm.
@@ -20,7 +20,7 @@ Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie s�
 
 - Kiedy w wyniku odkrycia pojawi się nazwa karty, odłóż tę kartę obok mapy. Dostęp jest wspólny dla całej drużyny. Kronika zachowuje nazwę karty.
 - Rozpoznanie na mapie bada tylko to, co widać z ulicy. We wnętrzu skieruj aparat na wyciętą kartę. Trzymaj telefon równolegle do karty. W kadrze powinien być widoczny rysunek wokół celu. Nazwa może pozostać poza kadrem. Naprowadź krąg na interesujący Cię szczegół. Kiedy pojawi się jego nazwa, dotknij ekranu.
-- Bez aparatu w zakładce Magia otwórz Karty wnętrz. Z listy odblokowanych kart wybierz budynek i dotknij szczegółu. Nie trzeba wpisywać numerów. Niewłaściwe miejsce nie zużywa many.
+- Cele na mapie i kartach, składniki na stole oraz odpowiedzi w raporcie rozpoznaje aparat. Na ekranie pod Księgą czarów znajdziesz Notatnik. Dotknięcie pytania rozwija zapisaną poszlakę.
 - Na wszystkich urządzeniach muszą być pliki cards.js, card-features.js i pictures.js z tej wersji. Wgraj całą zawartość ZIP, zachowując katalog assets. Najłatwiej sprawdzić wydanie w nowym katalogu na GitHub Pages.
 
 ## Pierwsze śledztwo
@@ -31,19 +31,19 @@ Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie s�
 - W Kronice zostają odkryte dowody. Przy porządkowaniu zdarzeń na Osi czasu warto porównać je z wpisami w Kronice.
 - Karty A01, A02 i R01 pozostają zakryte do chwili, gdy ich symbole pojawią się w Torbie. Odkrycie kart nie wymaga osobnej akcji.
 - Gdy zabraknie many, dotknij „+5” i ułóż osiem trójek run. Mag może mieć najwyżej 8 punktów many.
-- W Pracowni pokaż w kadrze oba żetony i znacznik stanowiska. W trybie ręcznym wpisz numery z listy, najpierw górne pole, potem dolne, np. 1+2. Esencję echa dodajesz w aplikacji.
+- W Pracowni pokaż oba żetony i znacznik stanowiska. Esencję echa dodajesz w aplikacji.
 - Kiedy mikstura będzie gotowa, połóż jej żeton obok celu. Wybierz „Użyj mikstury” i skieruj krąg na cel.
 - Po zakończeniu śledztwa każdy mag składa własny raport. Rada przyjmie tylko zgodne i poprawne odpowiedzi.
 
 ## Gra w drużynie
 
-Kronika i Torba są wspólne. Jeśli korzystacie z jednego telefonu, zmieniajcie role w sekcji Drużyna w Aktach.
+Gospodarz wybiera sprawę i liczbę graczy. Każdy gracz ma swój telefon i kod zaproszenia. Kronika i Torba są wspólne.
 
-Na osobnych telefonach gospodarz zaprasza każdą osobę oddzielnie. Wariant z jednym skanem wymaga internetu do zestawienia połączenia przez PeerJS Cloud i Google STUN. W trybie lokalnym połączcie telefony z tą samą siecią Wi-Fi. Gość wybiera „Dołącz do drużyny” i skanuje kod gospodarza. Następnie gospodarz skanuje kod z telefonu gościa.
+Gość wybiera „Dołącz do drużyny” i skanuje kod QR gospodarza. Do zestawienia połączenia potrzebny jest internet (PeerJS Cloud i Google STUN). Przy wznowieniu gry gospodarz otwiera zapis, a goście skanują nowe zaproszenia swoich ról.
 
-## Aparat i mapa ekranowa
+## Aparat
 
-Aparat rozpoznaje szczegóły ilustracji na urządzeniu. Pokaż również otoczenie celu, trzymaj telefon równolegle do kartki i nie zasłaniaj rysunku. Jeśli aparat gubi cel, odsuń telefon lub wybierz „Wskaż na mapie”. Przy łączeniu tropów i składaniu raportu wskaż każde pole osobno.
+Pozwól przeglądarce korzystać z aparatu. Trzymaj telefon równolegle do kartki. Pokaż cel wraz z otoczeniem i dotknij ekranu, gdy krąg zmieni kolor na złoty. W razie problemów sprawdź oświetlenie i odległość.
 
 ## Testy
 

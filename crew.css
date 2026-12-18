@@ -143,3 +143,41 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 #cards21 .choices21:has(button:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}
 #cards21 .choices21:has(button:nth-child(7)) button{grid-column:auto;font-size:12px;padding:3px;line-height:1.15}
 #cards21 .detail21 span:not([data-spot="0"],[data-spot="1"],[data-spot="2"]){transform:translate(-50%,-233%);font-size:13px;width:9%;height:5.25%}
+.title30{min-height:91dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 12px}
+.title30 .orb{width:min(52vw,25dvh,210px);margin:0 auto 30px}
+.title30 .overline{font:600 12px system-ui;letter-spacing:4px;text-transform:uppercase}
+.title30 h1{font-size:clamp(29px,8.4vw,47px);margin:10px 0 32px}
+.title30 small{margin-top:24px;color:#99aec7}
+.choices30{display:grid;gap:12px;width:min(100%,345px)}
+.choices30 button,.cases30 button.wide,#lobby button.wide{min-height:52px;font-weight:650;border-radius:12px}
+.choices30 button:not(.primary){background:#152238;border:1px solid #53667f;color:#e3ecff}
+.choices30 button:disabled{opacity:.45}
+.cases30{padding:18px 12px;text-align:left}.cases30 .mission-card{padding:20px;margin-top:18px}.cases30 h1{font-size:30px}
+.cases30 p,.notes p{line-height:1.55}.cases30 h2,.codex h2{color:#f4dfbb;font:600 22px Georgia,serif}
+.codex .rubric{display:flex;align-items:center;justify-content:center;gap:12px;margin:17px 0 14px}
+.codex .rubric:before,.codex .rubric:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#b8965b)}
+.codex .rubric:after{transform:rotate(180deg)}
+.codex .charms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.codex .charms .charm{grid-column:auto;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;min-height:96px;padding:12px 6px;border-radius:12px}
+.codex .charm .sigil{font:28px/1 Georgia;color:#addddc;height:auto;width:auto}
+.codex .charm b{font:600 17px/1.18 Georgia;color:#fff4db}
+.codex .charm small{font-size:12px}
+.codex .charms .charm:first-child:nth-last-child(odd){grid-column:1/-1}
+.codex .charms .charm:only-child{padding:18px}
+.codex .charm:only-child b{font-size:21px}
+.notes{margin-top:22px;padding-bottom:24px}
+.notes .guild{background:none;border:0;padding:0 3px 14px;margin:0}
+.notes .guild b{display:block;font:600 21px Georgia;color:#f5dbad;margin:6px 0}
+.notes .guild p{color:#e1e8f4;font-size:16px;margin:0}
+.notes .guild small,.held30{color:#accbd5;letter-spacing:1px}
+.clue30{border-top:1px solid #45536b;padding:12px 3px;color:#d7e9ef}
+.clue30 summary{cursor:pointer;line-height:1.45;font-weight:600}
+.clue30 p{margin:8px 0 0;color:#e5cda9}
+.held30{display:block;margin:10px 3px}
+#lobby article small{display:block;line-height:1.5;margin-top:4px}
+
+#lobby>section{background:none;padding:14px 0}
+#lobby article{background:#1b273d;border-color:#485c72}
+#lobby article small{color:#c6d9e8}
+.cases30 .icon-button{background:#172337;border-color:#50617b}
+.codex .charm b{overflow-wrap:anywhere}
