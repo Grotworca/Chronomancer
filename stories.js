@@ -1,7 +1,7 @@
 globalThis.Stories={
   "01": {
     "title": "Zaginiona przesyłka",
-    "desc": "Pierwsza sprawa Gildii. Hilary zapłacił za jedno nasiono więcej niż za cały swój kram. Od rana wypatruje kuriera. Gdyby nie to, że czas stanął, kupiec zdążyłby już osiwieć.",
+    "desc": "Jedenaście lat zajęło Hilaremu spłacenie długu za kram. Wczoraj zastawił go znowu, żeby kupić jedno nasionko. Kurier miał je przynieść w południe.",
     "questions": [
       "Kto miał dostarczyć przesyłkę?",
       "Z kim zderzył się kurier?",
@@ -23,9 +23,23 @@ globalThis.Stories={
         "group": "Kupiec bez towaru",
         "chapter": 0,
         "need": [],
-        "q": "Za co Hilary zapłacił małą fortunę?",
-        "note": "Kupiec stoi od strony szklarni. Z całego kramu najpilniej strzeże pustego worka.",
-        "text": "„Jedno nasionko złotolista. W szklanej osłonce, w szkatułce, w torbie kuriera. Za tę cenę spodziewałem się przynajmniej kuriera”. Na odwrocie kwitu widnieje stempel miejscowej poczty i dopisek „Do rąk własnych”."
+        "q": "Dlaczego Hilary zamknął kram w sam dzień targowy?",
+        "note": "Na Starym Rynku tylko jeden kupiec nosi na worku takie samo godło, jakie widnieje na kwicie. Mały listek na krótkiej łodydze.",
+        "text": "„Dostawa do rąk własnych. Tak stoi w umowie. Ręce, jak widać, mam obie”. Hilary pokazuje puste dłonie. Do kwitu za nasionko złotolista przypięto mosiężny klucz z pocztową trąbką. Otwiera boczne drzwi, dla klientów ze skargą."
+      },
+      {
+        "id": "dispatch",
+        "a": "eye",
+        "t": "28",
+        "group": "Kupiec bez towaru",
+        "chapter": 0,
+        "need": [
+          "merchant"
+        ],
+        "q": "Który z posłańców dostał zlecenie Hilarego?",
+        "note": "Na poczcie tłok. Jeden z posłańców ogląda coś pod światło, drugi zdążył już odwrócić list. Hilary zawsze stawia swój znak na odwrocie.  ·  Karta „Poczta”",
+        "text": "Kurier odwraca list. Na odwrocie widnieje listek złotolista i zastrzeżenie Hilarego. „Żadnych zastępstw”. Obok ktoś dopisał „Nawet gdyby znów urwał mu się obcas?”. Kopia musiała trafić do wykazu doręczeń.",
+        "card": 3
       },
       {
         "id": "post",
@@ -34,11 +48,12 @@ globalThis.Stories={
         "group": "Kupiec bez towaru",
         "chapter": 0,
         "need": [
-          "merchant"
+          "dispatch"
         ],
-        "q": "Czy przesyłka w ogóle wyszła z rąk poczmistrza?",
-        "note": "Drzwi są zamknięte, ale dla oka maga mur jest równie przejrzysty jak szyba. W środku powinna zostać kopia kwitu.",
-        "text": "Ściana poczty blednie. Na ladzie leży księga doręczeń. „Lew. Przesyłka ubezpieczona. Odbiór przy południowej bramie”. Na końcu wiersza ktoś narysował parę butów. Jeden ma osobliwie wyszczerbiony obcas."
+        "q": "Kto ostatni pokwitował odbiór przesyłki?",
+        "note": "Skargi przyjmują przy tym samym kontuarze, przy którym kurierzy podpisują listę doręczeń.  ·  Karta „Poczta”",
+        "text": "Pod kopertą na ladzie leży dzisiejszy wykaz. Przy złotoliście ktoś nabazgrał „Lew, odbiór przy południowej bramie”. Poniżej poczmistrz dopisał „Potrącić z pensji za naprawę obcasa”. To już trzecie takie potrącenie w tym miesiącu.",
+        "card": 2
       },
       {
         "id": "gate",
@@ -49,9 +64,9 @@ globalThis.Stories={
         "need": [
           "post"
         ],
-        "q": "Którędy Lew wszedł na rynek?",
+        "q": "Po której stronie bramy zaczyna się ślad kuriera?",
         "note": "Znad rzeki najkrótsza droga prowadzi między dwiema basztami.",
-        "text": "W pyle pod łukiem widać ślady butów. W prawym obcasie brakuje rożka. Po wewnętrznej stronie bramy odciski nagle stają się głębsze. Tutaj Lew odebrał przesyłkę."
+        "text": "Pod łukiem bramy odcisnęły się dwa rzędy podeszew. W każdym prawym śladzie brakuje tego samego rożka. Po stronie rynku kroki są dłuższe. Lew najwyraźniej się spieszył."
       },
       {
         "id": "heel",
@@ -77,7 +92,7 @@ globalThis.Stories={
         ],
         "q": "Gdzie kończy się ślad wyszczerbionego obcasa?",
         "note": "Te same buty, ta sama koperta. Tym razem bliżej wozu niż bramy.",
-        "text": "Przy wozie Lew wciąż przyciska paczkę do piersi. Na papierze widnieje napis „Dwanaście łyżeczek”. Torba na listy jest pusta. Do podeszwy przylgnęła odrobina kredy, jaką artyści znaczą miejsce występu."
+        "text": "Przy wozie Lew wciąż tuli do piersi jakąś paczkę. Na papierze wyraźnie widać napis „Dwanaście łyżeczek”. Za to z torby zniknęła wstążka. Do butów kuriera przywarła kreda z kręgu, który kuglarz zakreślił na bruku."
       },
       {
         "id": "collision",
@@ -101,21 +116,21 @@ globalThis.Stories={
         "need": [
           "collision"
         ],
-        "q": "Czy Lew w ogóle zauważył, co zgubił?",
+        "q": "Co umknęło kurierowi, kiedy się kłaniał?",
         "note": "Kredowy pył na bucie przy wozie ma ten sam kolor co kreda na podeszwach artysty.",
-        "text": "Oba ślady łączą się w połowie ukłonu. Lew patrzy na widzów. Kuglarz liczy piłki. Kiedy szkatułka uderza o bruk, tylko jeden człowiek wyciąga po nią rękę. Na jego kieszeni widać łatę zszytą na krzyż."
+        "text": "Kiedy szkatułka uderza o bruk, Lew jeszcze się kłania, a kuglarz liczy piłki. Ktoś z pierwszego rzędu schyla się po zgubę. Przy kieszeni jego płaszcza widać łatę przyszytą na krzyż."
       },
       {
         "id": "coat",
-        "a": "eye",
+        "a": "past",
         "t": "03",
         "group": "Uczciwy znalazca",
         "chapter": 3,
         "need": [
           "pair"
         ],
-        "q": "Do kogo należała ręka w łatanym rękawie?",
-        "note": "Po lewej stronie placu, niedaleko Archiwum, ktoś wyciąga rękę. Ważny jest ścieg na kieszeni.",
+        "q": "Kto w pierwszym rzędzie schylił się po zgubę?",
+        "note": "Przy Archiwum ktoś wskazuje oddalającego się kuriera. Chwilę wcześniej ta sama ręka sięgała po coś na bruku.",
         "text": "09:13 · To Jan, pomocnik introligatora. Podnosi szkatułkę i wskazuje na oddalającego się kuriera. „Panie! Coś panu wypadło!” Ostatnie słowa giną w oklaskach."
       },
       {
@@ -129,7 +144,7 @@ globalThis.Stories={
         ],
         "q": "Dokąd poszedł Jan, kiedy Lew go nie usłyszał?",
         "note": "Łatę z grubym krzyżykiem można dostrzec po raz drugi, bliżej rzeki.",
-        "text": "Ten sam płaszcz. Tym razem Jan ma mokry mankiet. Wyciąga palec w stronę kamiennej misy, a z jego ust można wyczytać „Przecież przed chwilą tu było!”."
+        "text": "Znów ta sama łata zszyta na krzyż. Mężczyzna pochyla się nad wodą, jakby czegoś w niej szukał. Z mankietu zwisa kropla, a koszyk przechyla się tak mocno, że za chwilę wypadnie z niego całe śniadanie."
       },
       {
         "id": "splash",
@@ -168,7 +183,7 @@ globalThis.Stories={
         ],
         "q": "Czy szkatułka była pusta, kiedy Jan ją otworzył?",
         "note": "Wgniecenie w aksamicie jest świeże. Najwięcej powiedzą drobiny tkwiące w jego włóknach.",
-        "text": "09:15 · W chwili otwarcia nasionko wciąż leżało w szkatułce. Na aksamicie zachował się jego złoty odcisk. Ślad urywa się gwałtownie w górze. Do Torby trafia szklany odłamek z osłonki nasiona."
+        "text": "09:15 · Na aksamicie złoci się odcisk nasionka. Jest tak wyraźny, że można policzyć żyłki na łupinie. Kiedy Jan uniósł wieczko, nasionko wciąż tam było. Zachowujesz odłamek szklanej osłonki."
       },
       {
         "id": "clock",
@@ -179,7 +194,7 @@ globalThis.Stories={
         "need": [
           "empty"
         ],
-        "q": "Kiedy po raz ostatni można było mieć pewność, że nasiono jest na miejscu?",
+        "q": "Kiedy po raz ostatni widziano nasionko w szkatułce?",
         "note": "W Kronice zachowały się cztery chwile z drogi przez rynek. Jedna z nich wyklucza kradzież podczas zderzenia.",
         "text": "Lew zgubił zamkniętą szkatułkę. Jan otworzył ją dopiero przy wodzie. Między skrzypnięciem zawiasu a okrzykiem Jana upłynęło jedno uderzenie serca. Tylko on widział, co się stało."
       },
@@ -192,9 +207,9 @@ globalThis.Stories={
         "need": [
           "clock"
         ],
-        "q": "Co Jan tak bardzo chciałby wyrzucić z pamięci?",
+        "q": "Co tak przeraziło Jana przy fontannie?",
         "note": "Najżywsze wspomnienie zostało przy wodzie, w chwili gdy Jan stał z mokrym rękawem.",
-        "text": "„Myślałem, że to cukierek. Tylko powąchać chciałem! A tu trzepot, dziobem mnie po nosie i już jej nie ma!” W myślach Jana miga długi czarny ogon. Sroka z nasionkiem w dziobie siada na ulicznej latarni."
+        "text": "„Myślałem, że to cukierek. Nachyliłem się, żeby powąchać, a tu łup! Prosto w nos!” Przez chwilę widzisz rynek oczami Jana. Nad fontanną miga czarny ogon. Na latarni przysiada sroka. W dziobie trzyma nasionko."
       },
       {
         "id": "diary",
@@ -206,7 +221,7 @@ globalThis.Stories={
           "thought"
         ],
         "q": "Co zaczepiło się o daszek latarni?",
-        "note": "Latarnia stoi między gospodą a rzeką. Na jej szczycie siedzi pierwszy z kilku obrazów tego samego ptaka.",
+        "note": "Jan zapamiętał trzepot skrzydeł i brzęk szkła. Między gospodą a rzeką latarnik zostawił po sobie coś, co przydałoby się pocztowym magom.",
         "text": "Czarno-białe piórko. Pod warstwą sadzy na oprawie latarni rozpoznajesz znak Odwróconego Słońca. Tak pocztowi magowie odnajdują ptaki, które zboczyły z trasy."
       },
       {
@@ -220,7 +235,7 @@ globalThis.Stories={
         ],
         "q": "Dlaczego słońce latarnika ma tylko jeden promień?",
         "note": "Tę runę dawniej kreślono palcem na szybie. Romb na górze, krótka kreska na dole.",
-        "text": "Wokół piórka zapala się złota obwódka. Ten sam blask znaczy drogę nasionka. Teraz da się odróżnić srokę Jana od wszystkich innych ptaków Wroniego Brodu."
+        "text": "Wzdłuż kresek biegnie złota iskra. Na moment widać ten sam blask w dziobie ptaka, który przysiadł na latarni."
       },
       {
         "id": "lamp",
@@ -246,7 +261,7 @@ globalThis.Stories={
         ],
         "q": "Co skusiło srokę nad gospodą?",
         "note": "Tuż nad dachem, pod szklarnią, widać znajomy ogon. W dziobie wciąż tkwi coś, co promieniuje magią.",
-        "text": "Ktoś wystawił łyżkę na parapet. Sroka waha się przez chwilę, lecz zatrzymuje nasionko. Po chwili leci nad budynek, w którym miasto przechowuje swoje najstarsze dokumenty."
+        "text": "Na parapecie gospody leży srebrna łyżeczka. Sroka przekrzywia łeb. Przez chwilę ważą się losy majątku Hilarego. W końcu ptak z nasionkiem w dziobie rusza ku dachom Archiwum."
       },
       {
         "id": "roof",
@@ -270,9 +285,9 @@ globalThis.Stories={
         "need": [
           "roof"
         ],
-        "q": "Co sroka ukryła tak wysoko nad placem?",
+        "q": "Co błyszczy między gałązkami wysoko nad rynkiem?",
         "note": "Tuż przy spiczastym dachu wieży zegarowej sterczą patyki. Między nimi widać dwa listki.",
-        "text": "W gnieździe leżą trzy nakrapiane jajka. Spomiędzy nich wyrasta maleńka roślina o dwóch złotych liściach. Ziarna nie ma. Hilary kupił nasiono, a my możemy mu zaoferować co najwyżej sadzonkę."
+        "text": "Trzy nakrapiane jajka, kawałek sznurka i dwa złote listki. Sadzonka jest tak drobna, że zmieściłaby się w naparstku. Jej korzenie zdążyły już opleść wszystkie trzy skorupki."
       },
       {
         "id": "warm",
@@ -284,8 +299,22 @@ globalThis.Stories={
           "nest"
         ],
         "q": "Jak siedem lat zmieściło się w kilku minutach?",
-        "note": "Z listków do skorup biegną delikatne nici. To samo zaklęcie wiąże ciepło ptasiego brzucha z każdym z jaj.",
-        "text": "Zaklęcie lęgowe! Ciepło wysiadywanych jaj obudziło złotolist. Korzonki otoczyły każdą skorupkę z osobna. W zielniku Hilarego ktoś dopisał „W razie przedwczesnego kiełkowania pytać w aptece”."
+        "note": "Cienkie jak pajęczyna nici oplatają korzenie i znikają pod nakrapianymi skorupkami.",
+        "text": "Spod każdej skorupki dobiega szybkie stukanie. W jego rytm złotolist wypuszcza korzonki. Zaklęcie, które utrzymuje ciepło w gnieździe, przyspieszyło też kiełkowanie. Gildia przysyła klucz do apteki. Mistrzyni pamięta podobny wypadek. „Wtedy poszło o dynię. Do dziś widać pęknięcie w murze”."
+      },
+      {
+        "id": "herbalist",
+        "a": "eye",
+        "t": "09",
+        "group": "Najmniejsza cieplarnia świata",
+        "chapter": 7,
+        "need": [
+          "warm"
+        ],
+        "q": "Co pomogło wtedy na dynię?",
+        "note": "Mistrzyni mówiła o kobiecie, która każdą porcję ziela odmierza osobiście.  ·  Karta „Apteka”",
+        "text": "Na fartuchu aptekarki widać zaschnięty miąższ. Z kieszeni wystaje skrawek sznurka z numerem A01. Identycznym sznurkiem przewiązano jeden z pęków pod sufitem.",
+        "card": 3
       },
       {
         "id": "recipe",
@@ -294,11 +323,12 @@ globalThis.Stories={
         "group": "Najmniejsza cieplarnia świata",
         "chapter": 7,
         "need": [
-          "warm"
+          "herbalist"
         ],
-        "q": "Czy da się cofnąć wiosnę o jeden poranek?",
-        "note": "Za ścianą apteki na rynku stoją setki flakonów. Najcenniejsza jest jednak zapisana ręką aptekarki receptura.",
-        "text": "Między słoikami znajdujesz przepis A01. Nalewka świtu przywraca roślinie postać, jaką miała o poranku. Potrzeba rosy, księżycowego ziela i echa nasiona. Szkło z jego osłonki mogło je zachować. Na marginesie widać szkic pryzmatu."
+        "q": "Jak przywrócić złotolistowi postać nasiona?",
+        "note": "Aptekarka przywiązuje przepisy do pęków suszonych roślin. Dzięki temu nawet jej roztargniony uczeń nigdy nie pomylił wywarów.  ·  Karta „Apteka”",
+        "text": "Między łodygami szeleści recepta A01. „Nalewka świtu przywraca roślinie postać, jaką miała o poranku”. Pod rysunkiem pryzmatu aptekarka wymienia rosę, księżycowe ziele i echo nasiona. Szkło z rozbitej osłonki może jeszcze pamiętać jego kształt.",
+        "card": 1
       },
       {
         "id": "crystal",
@@ -309,7 +339,7 @@ globalThis.Stories={
         "need": [
           "recipe"
         ],
-        "q": "Co aptekarka narysowała obok przepisu?",
+        "q": "Do czego aptekarce przyrząd rodem z pracowni szlifierza?",
         "note": "Między apteką a Archiwum światło rozszczepia się na ściankach małego przyrządu.",
         "text": "Na spodzie pryzmatu widać inicjały aptekarki. W jego świetle szkło, liście i woda ujawniają swoje tajemnice."
       },
@@ -350,7 +380,7 @@ globalThis.Stories={
         ],
         "q": "Czy w osłonce zostało jeszcze echo nasiona?",
         "note": "W Pracowni szklane próbki bada się w świetle rozszczepionym przez drugie szkło. Odprysk ze szkatułki to wszystko, co zostało z porannej dostawy.",
-        "text": "W świetle pryzmatu na odłamku pojawia się złoty punkcik. Wędruje do fiolki. Esencja echa pachnie miodem i odrobinę sroką."
+        "text": "W świetle pryzmatu na szkle pojawia się złota kropelka. Spływa do fiolki. Esencja echa pachnie miodem, a na dnie, nie wiedzieć skąd, pływa maleńkie piórko."
       },
       {
         "id": "pureWater",
@@ -362,9 +392,9 @@ globalThis.Stories={
           "crystal",
           "water"
         ],
-        "q": "Czy rosa pamięta jeszcze świt?",
+        "q": "Czy w tej wodzie nie ma żadnych domieszek?",
         "note": "Woda zebrana zbyt późno w świetle pryzmatu przybiera barwę bursztynu.",
-        "text": "Kropla pozostaje przejrzysta. To poranna rosa, idealna baza nalewki."
+        "text": "W świetle pryzmatu kropla jest zupełnie przejrzysta. To czysta rosa. Można na niej warzyć."
       },
       {
         "id": "herbTest",
@@ -376,7 +406,7 @@ globalThis.Stories={
           "crystal",
           "herbs"
         ],
-        "q": "Czy liście są już dojrzałe?",
+        "q": "Czy ziele zebrano w porę?",
         "note": "Dojrzałe ziele zdradza się w rozszczepionym świetle. Na spodzie liści widać wtedy srebrne żyłki.",
         "text": "Pod pryzmatem liście srebrzą się aż po ogonki. Jedna garść wystarczy."
       },
@@ -393,7 +423,7 @@ globalThis.Stories={
         ],
         "q": "Jak zamknąć poranek w butelce?",
         "note": "Na karcie A01 jest przepis na Nalewkę świtu. Obok składników na etykiecie pozostało miejsce na esencję echa z Torby.",
-        "text": "W butli wschodzi maleńkie słońce. Nalewka świtu jest gotowa. Aptekarka odsuwa się o krok i na wszelki wypadek chowa za plecami ulubioną paprotkę."
+        "text": "Przez chwilę w szkle widać różowe niebo i dachy miasta o świcie. Kiedy obraz gaśnie, na dnie butli zostaje jedna złota kropla."
       },
       {
         "id": "seed",
@@ -406,7 +436,7 @@ globalThis.Stories={
         ],
         "q": "Czy złotolist znów zmieści się w szkatułce?",
         "note": "Tylko roślinie przy zegarze przyda się odrobina dzisiejszego poranka. Kropla powinna trafić na liście.",
-        "text": "Listek po listku roślina zwija się w złoty kłębek. Zdejmujesz go z gniazda. Wszystkie trzy jajka są całe. W zamkniętej szkatułce coś grzechocze odrobinę głośniej, niż można by oczekiwać."
+        "text": "Listki zwijają się ciasno, korzenie puszczają skorupki. Z gniazda wyjmujesz złoty kłębuszek wielkości ziarnka grochu. Jajka są całe. Zamykasz szkatułkę. Dziwne, że tak mała rzecz robi w niej tyle hałasu."
       },
       {
         "id": "delivery",
@@ -419,77 +449,77 @@ globalThis.Stories={
         ],
         "q": "Kto może pokwitować odbiór?",
         "note": "Na Starym Rynku ktoś wciąż czeka przy worku z listkiem. Wróciła do niego przesyłka, choć stanowczo później, niż obiecywała poczta.",
-        "text": "Hilary otwiera szkatułkę. Na ladę spada jedno nasionko. Potem drugie. Potem trzecie. „Po jednym na każde jajko!” Kupiec śmieje się tak głośno, że sroka zagląda z dachu. „A ja, głupi, chciałem składać reklamację”. Pod kwitem czeka sakiewka z nagrodą."
+        "text": "Hilary przechyla szkatułkę. Na ladę spada jedno nasionko, za nim drugie i trzecie. Na każdej łupinie widać wzór z innej skorupki. Złotolist wykiełkował przy trzech jajkach i przy każdym zawiązał osobne nasiono. Kupiec długo przygląda się tej trójce. „A ja już zdążyłem napisać skargę”."
       }
     ],
     "chapters": [
       [
         "Kupiec bez towaru",
         "Rozpoznanie",
-        "Na Starym Rynku czeka na ciebie Hilary. Poznasz go po worku z listkiem, tuż przy pasiastym kramie. Podobno zaginęło mu coś, co mieści się pod paznokciem, a kosztuje tyle co dom.",
-        "merchant post",
+        "Gdy zegar na Starym Rynku wybił dwunastą, Hilary spuścił płótno nad kramem i zażądał obecności maga. W skardze napisał tylko, że jeśli kurier się nie znajdzie, od jutra będzie tu handlował ktoś inny.",
+        "merchant dispatch post",
         ""
       ],
       [
         "Człowiek w dwóch miejscach",
         "Ślady czasu",
-        "Czasem po człowieku zostaje w strumieniu czasu kilka obrazów. Hilary twierdzi, że jednego kuriera w zupełności by mu wystarczyło.",
+        "Poczmistrz może i nie pamięta twarzy wszystkich swoich ludzi, ale te buty poznałby wszędzie. Droga od bramy do kramu powinna zająć Lewowi najwyżej dwie minuty.",
         "gate heel late",
         ""
       ],
       [
         "Numer popisowy",
         "Wizja przeszłości",
-        "Na rynku trwa pokaz żonglerki. Publiczność klaszcze. Tylko jeden z widzów wygląda tak, jakby bardzo chciał wycofać swój udział w przedstawieniu.",
+        "Na bruku bieleje krąg z kredy. Publiczność wciąż bije brawo, chociaż kuglarz nie ma już w rękach ani jednej piłki.",
         "collision pair",
         "Gildia odsłania przed tobą Wizję przeszłości. To, co przemknęło ludziom przed oczami, można zobaczyć raz jeszcze."
       ],
       [
         "Uczciwy znalazca",
         "Wspomnienia rynku",
-        "Na posterunek nie trafiło dziś żadne znaleźne. Za to od strony rynku niesie się głos człowieka, który bardzo głośno zapewnia, że niczego nie zabrał.",
+        "Lew jest pewien, że nikt go nie wołał. Przy takim aplauzie równie dobrze mógłby nie usłyszeć miejskiego dzwonu.",
         "coat walk splash box",
         ""
       ],
       [
         "Ślad w aksamicie",
         "Magiczna analiza",
-        "Hilary zarzeka się, że złotolist pachnie miodem jeszcze przez godzinę po wyjęciu z pudełka. Jan twierdzi, że ma katar.",
+        "Jan utrzymuje, że ledwie zdążył uchylić wieczko. Złotolist pachnie miodem, a od pustego pudełka wciąż nie sposób odpędzić pszczół.",
         "empty clock",
         "Gildia powierza ci Magiczną analizę. W materii zostaje ślad wszystkiego, czego dotykała."
       ],
       [
         "Zeznanie Jana",
         "Czytanie myśli",
-        "Jan wyraźnie coś przemilcza. Po chwili pojmujesz dlaczego. Próbuje ułożyć zeznanie tak, żeby straż nie wybuchła śmiechem.",
+        "„Wysoki sądzie…” Jan w myślach zaczyna zeznanie już po raz czwarty. Za każdym razem zacina się w tym samym miejscu.",
         "thought diary sunSketch",
         "Mistrzyni Gildii dopuszcza cię do sekretu Czytania myśli."
       ],
       [
         "Podniebna poczta",
         "Wyczuwanie magii",
-        "Z góry rynek musi wyglądać jak stół zastawiony błyskotkami. Złotolist ma jedną przewagę nad guzikami i monetami. Nawet przez zamknięty dziób pachnie miodem.",
+        "Ludzie na rynku patrzą pod nogi. Tylko Jan zadziera głowę, osłaniając dłonią oczy przed słońcem.",
         "lamp inn roof nest",
         "Odwrócone Słońce budzi Wyczuwanie magii."
       ],
       [
         "Najmniejsza cieplarnia świata",
         "Badanie zaklęć",
-        "Według katalogu złotolist kiełkuje po siedmiu latach. Od wypadku na rynku minęło zaledwie kilka minut. Hilary zapewnia, że w katalogu nie ma błędu. Sam go drukował.",
-        "warm recipe",
+        "W zielniku Hilarego przy złotoliście jest dopisek. „Pierwszych liści można się spodziewać po siedmiu latach”. Od występu kuglarza nie minął nawet kwadrans.",
+        "warm herbalist recipe",
         "Gildia udostępnia Badanie zaklęć. Czasem czar kryje się w najzwyklejszym miejscu."
       ],
       [
         "Poranek w butelce",
         "Pracownia i alchemia",
-        "„Jedna kropla wystarczy” - ostrzega aptekarka. „Po dwóch nawet dorosły dąb trzeba by szukać w trawie”. Po namyśle prosi jeszcze, żeby oszczędzić jajka.",
+        "Na odwrocie recepty aptekarka zostawiła uczniowi przestrogę. „Najpierw próbki pod pryzmat. Ostatnim razem z twojej nalewki wyrósł mi w zlewie dąb”.",
         "crystal water herbs essence pureWater herbTest potion seed",
         "Gildia przysyła klucz do Pracowni. Na stole czeka miejsce na próbkę i narzędzie, obok stoi pusta butla."
       ],
       [
         "Do rąk własnych",
         "Doręczenie",
-        "Na kwicie zostało jedno puste miejsce. Hilary moczy już pióro w kałamarzu. Chyba po raz pierwszy w życiu nie zamierza się targować.",
+        "Na kwicie zostało jedno puste miejsce. Podpis odbiorcy. Hilary czeka przy kramie z piórem w ręku.",
         "delivery",
         ""
       ]
@@ -526,23 +556,39 @@ globalThis.Stories={
     "steps": [
       {
         "a": "eye",
-        "t": "97",
-        "id": "room",
-        "need": [],
-        "group": "Pokój na piętrze",
-        "q": "Dlaczego straż musiała wyważyć drzwi?",
-        "text": "Rygiel tkwi w skoblach. Okna zamknięto od środka. Na ścianie widać prostokąt jaśniejszego tynku, pod nim okruchy lustra. Przez okno widzisz Iwa. Stoi na placu, jakby nigdy nic.",
-        "note": "Mierniczy mieszkał nad swoim miejscem pracy. Z okna widział, jak ważą towary przywiezione do portu."
-      },
-      {
-        "a": "eye",
         "t": "98",
         "id": "victim",
         "need": [],
         "group": "Pokój na piętrze",
         "q": "Kogo widziano na placu już po śmierci mierniczego?",
-        "text": "Widzisz ostatnie odbicie Iwa. Do jego ust przylgnął płatek lilii obsypany srebrnym pyłkiem. W dłoni ściska kwit za przewóz zboża. Podpisała go Lea, wdowa po przewoźniku.",
-        "note": "Nawet w drodze na obiad miejski mierniczy nosił ze sobą małą wersję tego, co stoi przed jego domem."
+        "text": "Widzisz ostatnie odbicie Iwa. Do jego ust przylgnął płatek lilii obsypany srebrnym pyłkiem. W dłoni ściska kwit za przewóz zboża. Podpisała go Lea, wdowa po przewoźniku. Do kwitu przypięto zapasowy klucz do kancelarii Domu Miar.",
+        "note": "Na południu portu mężczyzna w berecie wciąż czyta zapiski, choć na placu pod Domem Miar dawno już zgasły latarnie."
+      },
+      {
+        "a": "eye",
+        "t": "97",
+        "id": "ledgerMan",
+        "need": [
+          "victim"
+        ],
+        "group": "Pokój na piętrze",
+        "q": "Co Iwo sprawdzał w kancelarii tuż przed śmiercią?",
+        "text": "Na jednej szalce została odrobina zboża. Na drugiej widać odcisk ołowianej plomby i wyryty w niej numer. Iwo zdążył go przepisać. Od podstawy wagi aż do krawędzi otwartej księgi ciągnie się smuga atramentu.",
+        "note": "Na blacie kurz układa się w dwa równe koła. Jedno z nich przecina świeża rysa.  ·  Karta „Dom Miar”",
+        "card": 1
+      },
+      {
+        "a": "eye",
+        "t": "97",
+        "id": "room",
+        "need": [
+          "ledgerMan"
+        ],
+        "group": "Pokój na piętrze",
+        "q": "Dlaczego straż musiała wyważyć drzwi na piętrze?",
+        "text": "Ten sam numer widnieje przy dwóch różnych transportach. Między stronicami tkwią okruchy lustra. W największym odbija się pokój na piętrze. Rygiel wciąż tkwi w skoblach, a na ścianie po lustrze został prostokąt jasnego tynku. Za oknem, na placu, stoi sam Iwo.",
+        "note": "W kancelarii Iwo zapisywał wyniki ważenia. Ostatni wpis urywa się w połowie wiersza.  ·  Karta „Dom Miar”",
+        "card": 2
       },
       {
         "a": "past",
@@ -586,8 +632,8 @@ globalThis.Stories={
         "id": "book1",
         "need": [],
         "group": "Portowe rachunki",
-        "q": "Co tak pilnie poprawiano w papierach celnych po zamknięciu portu?",
-        "text": "Pod rachunkiem za składowanie zboża ktoś wyskrobał podpis. Ocalała pieczęć. Na wewnętrznej stronie okładki widnieje stary stempel archiwistów ze Starego Rynku.",
+        "q": "Kto grzebał w dokumentach po zamknięciu portu?",
+        "text": "Pod rachunkiem za składowanie zboża ktoś wyskrobał podpis. Ocalała pieczęć. Na wewnętrznej stronie okładki widnieje stary stempel archiwistów ze Starego Rynku. W kieszonce pod stemplem ocalała przepustka do czytelni Archiwum.",
         "note": "Kancelarię już zamknięto. Na zewnątrz została otwarta księga z odciskiem kotwicy."
       },
       {
@@ -605,14 +651,28 @@ globalThis.Stories={
       {
         "a": "eye",
         "t": "17",
-        "id": "bonusRecipe",
+        "id": "archiveKeeper",
         "need": [
           "book1"
         ],
         "group": "Portowe rachunki",
-        "q": "Czy da się przeczytać słowa, po których został tylko ślad noża?",
-        "text": "W Archiwum zachowała się receptura A02. Atrament prawdy wnika w ślady po stalówce. Najlepszy powstaje z rosy ogrodowej Kolegium i światła rozszczepionego przez kryształ.",
-        "note": "W mieście jest całe bractwo urzędników, którzy od pokoleń ratują stare dokumenty przed wilgocią, ogniem i ludzką pamięcią."
+        "q": "Kto jeszcze pamięta dawne sposoby ratowania ksiąg?",
+        "text": "Spomiędzy niesionych przez archiwistkę ksiąg wysuwa się kartka. „Plamy, zalania i inne nieszczęścia”. Przy wyskrobanych podpisach ktoś postawił gwiazdkę. Ten sam znak widnieje na brzegu bibuły na pulpicie.",
+        "note": "Na rynku archiwistka dźwiga cały stos tomów. W czytelni zachowała się wcześniejsza chwila.  ·  Karta „Archiwum”",
+        "card": 3
+      },
+      {
+        "a": "eye",
+        "t": "17",
+        "id": "bonusRecipe",
+        "need": [
+          "archiveKeeper"
+        ],
+        "group": "Portowe rachunki",
+        "q": "Jak odczytać podpis wyskrobany nożem?",
+        "text": "Pod bibułą na pulpicie znajdujesz przepis A02. Atrament prawdy zbiera się w zagłębieniach po stalówce. Do jego sporządzenia wystarczą rosa z ogrodu Kolegium i światło rozszczepione przez pryzmat.",
+        "note": "Na starych aktach bywają plamy po atramencie. Archiwiści trzymają przepisy na ich usuwanie i przywracanie pod ręką, tam gdzie pracują nad dokumentami.  ·  Karta „Archiwum”",
+        "card": 2
       },
       {
         "a": "eye",
@@ -622,7 +682,7 @@ globalThis.Stories={
           "bonusRecipe"
         ],
         "group": "Portowe rachunki",
-        "q": "Czym zwilżali pióra dawni archiwiści?",
+        "q": "Skąd archiwiści brali rosę do atramentu?",
         "text": "Między kamieniami cembrowiny zebrało się dość rosy na jedną porcję atramentu. Na dnie fiolki widać odwrócone grządki.",
         "note": "W dzielnicy Kolegium są dwie studnie. W zapiskach mowa o tej, z której podlewano grządki."
       },
@@ -634,9 +694,9 @@ globalThis.Stories={
           "bonusRecipe"
         ],
         "group": "Portowe rachunki",
-        "q": "Skąd archiwiści brali rosę do atramentu?",
+        "q": "Jak rozszczepić światło, żeby na papierze znów ukazały się litery?",
         "text": "Przez pryzmat nawet czysty papier wygląda jak gęsto zapisana strona. Na podstawce wyryto godło archiwistów.",
-        "note": "W dzielnicy Kolegium są dwie studnie. W zapiskach mowa o tej, z której podlewano grządki."
+        "note": "Na marginesie recepty ktoś naszkicował trójkąt. Pod laboratorium Kolegium, tuż obok alchemiczki, słońce rozlewa się po bruku we wszystkich kolorach tęczy."
       },
       {
         "a": "brew",
@@ -647,7 +707,7 @@ globalThis.Stories={
           "crystal"
         ],
         "group": "Portowe rachunki",
-        "q": "Co sprawia, że papier przypomina sobie dawne pismo?",
+        "q": "Czy stara receptura wystarczy, żeby ocalić podpis?",
         "text": "Atrament prawdy jest niemal przezroczysty. Dopiero w zagłębieniach po stalówce przybiera barwę świeżego pisma.",
         "note": "Na karcie A02 są plamy po rosie i trójkątny ślad. Przy dolnym brzegu papier jest mocno osmalony."
       },
@@ -659,7 +719,7 @@ globalThis.Stories={
           "ink"
         ],
         "group": "Portowe rachunki",
-        "q": "Czyje nazwisko miało zniknąć na zawsze?",
+        "q": "Czyj podpis zniknął z rejestru?",
         "text": "Z zadrapań wyłania się podpis Bora, nadzorcy magazynu. Pobierał opłaty za składowanie zboża nawet po opróżnieniu spichlerza. Przy każdym takim wpisie widnieje kotwica i numer plomby.",
         "note": "Ktoś zadał sobie sporo trudu, żeby usunąć jeden podpis. Włókna papieru wciąż pamiętają nacisk ręki."
       },
@@ -708,7 +768,7 @@ globalThis.Stories={
           "sunSketch"
         ],
         "group": "Srebrny pył",
-        "q": "Ktoś bardzo starannie wytarł jedną z tafli. Co po nim zostało?",
+        "q": "Kto tak starannie wytarł taflę w ogrodzie?",
         "text": "20:54 · Ktoś w rękawicach stawia lustro na brzegu sadzawki. W tafli odbija się pokój. Iwo siedzi przy biurku, plecami do szkła.",
         "note": "Małe lusterko rzemieślniczki jest czyste. W ogrodach jest jeszcze drugie, ze znakiem portowego kupca. Gołym okiem niewiele na nim widać."
       },
@@ -775,8 +835,8 @@ globalThis.Stories={
         ],
         "group": "Drugi egzemplarz",
         "q": "Kto w porcie obawiał się zeznań Iwa?",
-        "text": "„Iwo miał zeznawać rano. Wystarczyło przytrzymać ramę. Tylko ten sygnet…”. W myślach Bora widzisz jeszcze kopię rachunków, którą księgowa ukryła pod podszewką płaszcza.",
-        "note": "Do rachunków i odważników miał dostęp ten sam człowiek. Może wciąż pamięta, gdzie zgubił sygnet."
+        "text": "Na chwilę widzisz jego twarz w tafli. To Bor. „Iwo miał zeznawać rano. Wystarczyło przytrzymać ramę. Tylko ten sygnet…”. W myślach Bora widzisz jeszcze kopię rachunków, którą księgowa ukryła pod podszewką płaszcza.",
+        "note": "W porcie ktoś odwraca się plecami i chowa dłoń pod płaszcz. Czy wciąż czuje na palcu ciężar sygnetu?"
       },
       {
         "a": "timeline",
@@ -885,7 +945,7 @@ globalThis.Stories={
         "id": "scene",
         "need": [],
         "group": "Przed świtem",
-        "q": "Jak otwarły się drzwi gabinetu o tak wczesnej porze?",
+        "q": "Kogo zamek wpuścił do gabinetu przed świtem?",
         "text": "04:10 · Ktoś w płaszczu mistrza przykłada laskę do zamka. Za długi rękaw zsuwa się aż po końce palców. Drzwi ustępują. Pod oknem rozbłyska kryształ.",
         "note": "Zamek pamięta ostatni dotyk lepiej niż odźwierny twarze gości."
       },
@@ -897,21 +957,35 @@ globalThis.Stories={
           "mage"
         ],
         "group": "Przed świtem",
-        "q": "Czy Neri rozstałby się ze swoją laską choćby na jedną noc?",
-        "text": "„Jeszcze jeden rozdział i pozwolę skrybie odpocząć. Oby do rana zdążyli mi też podszyć płaszcz i poprawić okucie laski”. Za zamkniętymi powiekami Neriego widać rzędy bibliotecznych półek.",
-        "note": "Mistrz w gwiaździstej szacie lubi w myślach powtarzać każde zdanie, które podyktował skrybie."
+        "q": "Komu Neri mógł powierzyć swoją laskę?",
+        "text": "„Jeszcze jeden rozdział i pozwolę skrybie odpocząć. Oby do rana zdążyli mi też podszyć płaszcz i poprawić okucie laski”. Za zamkniętymi powiekami Neriego widać rzędy bibliotecznych półek. Wspomnienie zachowało też hasło do czytelni. „Jeszcze jeden rozdział”.",
+        "note": "Na dziedzińcu Kolegium starzec w spiczastym kapeluszu podpiera się laską. Wciąż porusza ustami, jakby komuś dyktował."
+      },
+      {
+        "a": "eye",
+        "t": "55",
+        "id": "reader",
+        "need": [
+          "master"
+        ],
+        "group": "Przed świtem",
+        "q": "Z kim Neri spędził noc w zamkniętej czytelni?",
+        "text": "Neri dyktuje z pamięci. Gdy przerywa, żeby ziewnąć, po sali jeszcze przez chwilę niesie się ciche skrobanie. Przy pulpicie nie ma nikogo, ale na papierze przybywa słów.",
+        "note": "W czytelni widać tylko jednego człowieka. A jednak co kilka słów milknie, jakby dawał komuś czas na zapisanie zdania.  ·  Karta „Biblioteka”",
+        "card": 3
       },
       {
         "a": "eye",
         "t": "55",
         "id": "proof",
         "need": [
-          "master"
+          "reader"
         ],
         "group": "Przed świtem",
         "q": "Kto może poświadczyć, gdzie Neri spędził noc?",
         "text": "Zaczarowane pióro zanotowało każde słowo Neriego od północy do szóstej. O czwartej wciąż dyktował rozdział o snach. Między stronicami tkwi kwit z warsztatu. Płaszcz i laskę odebrała w imieniu mistrza adeptka Ina.",
-        "note": "W czytelni pracuje wyjątkowo skrupulatny skryba. Nigdy nie opuszcza swojego pulpitu i nie trzeba mu płacić."
+        "note": "Neri dyktuje całymi nocami. Jego skryba nigdy nie odchodzi od pulpitu. Wystarczy mu raz w tygodniu dolać atramentu.  ·  Karta „Biblioteka”",
+        "card": 2
       },
       {
         "a": "matter",
@@ -944,7 +1018,7 @@ globalThis.Stories={
           "diary"
         ],
         "group": "Za rzeką",
-        "q": "Jak usłyszeć coś, co przebrzmiało przed godzinami?",
+        "q": "Jak odzyskać dźwięk, po którym nie zostało nawet echo?",
         "text": "Gdy promień dotyka dolnej krawędzi znaku, słyszysz wodę bijącą o pale pomostu. Potem przeciągły ton, dobrze znany każdemu, kto wracał do portu we mgle.",
         "note": "Autor księgi zostawił wzór. Dopiero kreska położona własną ręką przywraca runie brzmienie."
       },
@@ -969,7 +1043,7 @@ globalThis.Stories={
           "storage"
         ],
         "group": "Za rzeką",
-        "q": "Dlaczego w głosie dzwonu słychać brzęk szkła?",
+        "q": "Skąd w głosie dzwonu wziął się brzęk szkła?",
         "text": "W każdym uderzeniu słychać tę samą chropawą nutę co w krysztale spod gabinetu. Między jednym a drugim odgłosem mijają trzy minuty.",
         "note": "Sznur nie ma z tym nic wspólnego. Pod uskrzydlonym rombem ktoś zostawił splot wyjątkowo drobnych zaklęć."
       },
@@ -994,18 +1068,34 @@ globalThis.Stories={
         ],
         "group": "Za rzeką",
         "q": "Co czekało na drugim brzegu, kiedy ucichł dzwon?",
-        "text": "04:16 · Znak nad Bramą Snów rozbłyska. Ze szczeliny po lewej stronie dobiega nierówne bicie serca. Gdy dociera tu moc Erazma, uderzenia stają się miarowe.",
+        "text": "04:16 · Znak nad Bramą Snów rozbłyska. Ze szczeliny po lewej stronie dobiega nierówne bicie serca. Gdy dociera tu moc Erazma, uderzenia stają się miarowe. Na progu leży przepustka do lecznicy z imieniem Teo.",
         "note": "W Ogrodach Popiołu jest przejście, przez które podobno wędrują sny. Ciekawe, co przedostało się tamtędy o świcie."
       },
       {
         "a": "eye",
         "t": "174",
-        "id": "clinic",
-        "need": [],
+        "id": "nurse",
+        "need": [
+          "gate"
+        ],
         "group": "Obietnica",
-        "q": "Dlaczego o świcie z lecznicy wysłano posłańca do Kolegium?",
-        "text": "W księdze przyjęć przy imieniu Teo widnieje dopisek „Powiadomić siostrę”. Przy stopach chłopca na stołku leży amulet z uskrzydlonym rombem. Pod palcami wyczuwasz słaby puls.",
-        "note": "W ogrodach ktoś czekał na pomoc przez całą noc. Przy wejściu do budynku wystawiono dla niego stołek."
+        "q": "Przy kim czuwała dyżurna?",
+        "text": "Na kubku wydrapano siedem nierównych kresek. „Dalej nie umie doliczyć”, szepcze dyżurna we wspomnieniu. „Leży między tymi dwoma z portu. Obaj udają, że śpią, a jeden nawet nauczył się dla niego kołysanki”.",
+        "note": "Jedna z kobiet niesie koc, druga osłania płomień. Dyżurną Teo poznałby po stukaniu glinianego kubka.  ·  Karta „Lecznica”",
+        "card": 3
+      },
+      {
+        "a": "eye",
+        "t": "174",
+        "id": "clinic",
+        "need": [
+          "nurse"
+        ],
+        "group": "Obietnica",
+        "q": "Kogo wezwano do Teo przed świtem?",
+        "text": "Na karcie u wezgłowia łóżka Teo widnieje dopisek „Powiadomić siostrę w Kolegium”. Pod poduszką leży amulet z uskrzydlonym rombem. Pod palcami wyczuwasz słaby puls.",
+        "note": "Na każdej karcie u wezgłowia jest miejsce na nazwisko najbliższej osoby.  ·  Karta „Lecznica”",
+        "card": 1
       },
       {
         "a": "spirit",
@@ -1041,9 +1131,9 @@ globalThis.Stories={
           "crack"
         ],
         "group": "Obietnica",
-        "q": "O czym siostra Teo nie powiedziała bratu?",
-        "text": "„Z laską Neriego mogłam wejść do środka. Chciałam pożyczyć odrobinę mocy, tylko do rana. Skąd miałam wiedzieć, że dzwon zabierze wszystko?” W pamięci Iny aptekarka ze Starego Rynku składa na pół zapisaną kartkę.",
-        "note": "Na kwicie z warsztatu i w ostatnim śnie Teo pojawia się to samo imię. Wspomnienia tej osoby mogą wyjaśnić resztę."
+        "q": "Co Ina obiecała bratu, a co przed nim zataiła?",
+        "text": "Spod kaptura dobiega głos, który Teo słyszał we śnie. To Ina. „Z laską Neriego mogłam wejść do środka. Chciałam pożyczyć odrobinę mocy, tylko do rana. Skąd miałam wiedzieć, że dzwon zabierze wszystko?” W pamięci Iny aptekarka ze Starego Rynku składa na pół zapisaną kartkę. W zagięciu kartki tkwi cienki klucz do apteki.",
+        "note": "Na terenie Kolegium mignął długi warkocz. Ktoś niesie laskę, która o wiele lepiej pasowałaby do starego mistrza."
       },
       {
         "a": "timeline",
@@ -1067,7 +1157,8 @@ globalThis.Stories={
         "group": "Rytm serca",
         "q": "Czy ktoś przed Iną próbował już pomóc chłopcu?",
         "text": "W aptece zachowała się kopia recepty A01. „Szkło pamięta dźwięki. Gdybym miała kawałek, który słyszał jeszcze zdrowe serce chłopca…” Poniżej aptekarka wymienia rosę, księżycowe ziele i pryzmat. Wszystko to można znaleźć w ogrodach.",
-        "note": "W pamięci adeptki została woń suszonych ziół i szelest papieru. Tylko jedna osoba na rynku sporządza takie recepty."
+        "note": "Aptekarka zachowuje kopie recept. Te, po które nikt się nie zgłosił, leżą przy moździerzu na blacie.  ·  Karta „Apteka”",
+        "card": 2
       },
       {
         "a": "eye",
@@ -1101,7 +1192,7 @@ globalThis.Stories={
           "recipe"
         ],
         "group": "Rytm serca",
-        "q": "Co zdoła utrzymać ulotny dźwięk w lekarstwie?",
+        "q": "Które ziele zatrzyma echo w butelce?",
         "text": "Księżycowe ziele szumi, choć nie ma wiatru. Wystarczy szepnąć nad donicą, a liście powtarzają każde słowo.",
         "note": "O świcie z jednej z donic w ogrodach słychać podobno śpiew ptaków, które odleciały jeszcze jesienią."
       },
@@ -1113,7 +1204,7 @@ globalThis.Stories={
           "recipe"
         ],
         "group": "Rytm serca",
-        "q": "Gdzie zebrać rosę z dala od chorych i ich snów?",
+        "q": "Gdzie w Ogrodach można jeszcze znaleźć czystą rosę?",
         "text": "Na kamieniach perli się rosa. W jednej z kropel odbija się brama. Odruchowo nasłuchujesz, czy i tutaj słychać bicie serca.",
         "note": "Powyżej bramy bije małe źródło. Wilgoć osiada na kamieniach wokół niego."
       },
@@ -1191,7 +1282,7 @@ globalThis.Stories={
           "clock"
         ],
         "group": "Prawo gościnności",
-        "q": "Jak oddać coś, czego nie można wziąć do ręki?",
+        "q": "Jak zwrócić Erazmowi moc, nie narażając życia Teo?",
         "text": "„Zamknij ostatnie przejście, a czar odnajdzie drogę do swego pana”. Pod tekstem widnieje rysunek i odsyłacz do karty R01, Pieczęci zmierzchu.",
         "note": "W ogrodach pod klasztorem leży otwarta księga. Jeden z mnichów całe życie spisywał w niej zasady gościnności, także tej magicznej."
       },
@@ -1227,7 +1318,7 @@ globalThis.Stories={
           "learned"
         ],
         "group": "Prawo gościnności",
-        "q": "Gdzie kończy się podróż skradzionego czaru?",
+        "q": "W którym miejscu trzeba przerwać zaklęcie?",
         "text": "Brzegi szczeliny zrastają się. W porcie dzwon wydaje krótki ton. Pod oknem gabinetu gaśnie kryształ, a między dłońmi Erazma pojawia się iskra.",
         "note": "Brama służy snom od stuleci. To, co niedawno otworzyło się tuż obok, nigdy nie powinno było powstać."
       }
