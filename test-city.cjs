@@ -57,3 +57,11 @@ for(const m of Object.values(Stories)){
  assert.equal(new Set(times).size,times.length);
  for(const x of m.steps)assert(x.text.trim()&&x.q.endsWith('?'));
 }
+for(const m of Object.values(Stories)){
+ assert.deepEqual(Object.keys(m.events).sort(),[...m.order].sort());
+ for(const e of Object.values(m.events))assert(!/\d\d:\d\d/.test(e));
+ for(const x of m.steps){
+  assert(x.note?.length>20&&x.note===C.hint(x));
+  assert(!/\b(wybierz|kliknij|wskaż|naciśnij|zeskanuj|użyj|narysuj|przesuń|zaznacz)\s/i.test([x.q,x.note,x.text].join(' ')));
+ }
+}

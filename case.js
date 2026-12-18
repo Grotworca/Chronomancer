@@ -48,22 +48,12 @@ const ready=(s,x)=>!s.evidence.includes(x.id)&&x.need.every(k=>s.evidence.includ
 const available=(s,a)=>story(s).steps.some(x=>x.a===a&&ready(s,x));
 const sealReady=s=>s.evidence.includes('learned')&&!s.evidence.includes('sealed');
 const title=(s,a)=>powers[a]?.[0]||({connect:'Połącz tropy',learnRune:'Księga run',draw:'Rysuj znak',use:'Użyj mikstury',brew:'Warzenie',workshop:'Stół badawczy'})[a]||skills[a]||a;
-const look={"95":"przy grządkach w lewym dolnym rogu dzielnicy B","99":"waga z kotwicą na prawo od Domu Miar","60":"na prawo od Erazma, nad uskrzydlonym rombem","142":"dzwonnica z uskrzydlonym rombem przy rzece","188":"uskrzydlony romb nad przejściem","01": "tarcza wieży na lewo od ratusza", "02": "pod zegarem, obok połowy słońca", "03": "na lewo od Oda, wskazuje w prawo", "06": "druga część słońca, torba i paczka", "04": "dzwonnica ze słońcem na prawo od ratusza", "47": "wysoki obelisk po lewej stronie bramy", "20": "mniejszy kamień po prawej stronie bramy", "16": "pod dzwonnicą, na prawo od radnej", "11": "na podstawce między apteką a archiwum", "10": "roślina przy szklarni", "08": "studnia obok kramu", "50": "broda i uniesione dłonie, przed gabinetem", "57": "kaptur i kryształ w dłoni", "59": "szata w gwiazdy i długa laska", "98": "futrzany kołnierz i mała waga przed Domem Miar", "111": "chusta na głowie, wiosło przy targu rybnym", "102": "szeroki pas, rękawice i uniesiona ręka", "148": "lusterko w dłoni, na lewo od sadzawki", "149": "owalne lustro na stojaku pod sadzawką", "175": "siedzi na stołku przed lecznicą", "191": "mały zbiornik nad Bramą Snów", "192": "pęknięcie po lewej stronie Bramy Snów", "76": "na południe od laboratorium", "115": "księga pod komorą celną", "69": "studnia w prawym górnym rogu dzielnicy", "64": "otwarta księga poniżej biblioteki"};
-const hint=x=>{
- const v=root.ARData.places[x.t];
- if(v)return v[2]+' · '+v[0]+(look[x.t]?' · '+look[x.t]:'');
- if(x.a==='connect')return x.t.split('+').map(k=>root.ARData.places[k][0]).join(' + ');
- if(x.a==='workshop')return x.t.split(',').map(k=>G.itemNames[k]).join(' + ');
- if(x.a==='brew')return x.t==='antidote'?'A01 · rosa + ziele + esencja · niska, w prawo, 2':'A02 · rosa + pryzmat · wysoka, w lewo, 1';
- if(x.a==='timeline')return 'Porównaj godziny w Kronice.';
- if(x.a==='draw')return G.drawingPatterns[x.t].description;
- return x.a==='learnRune'?'R01 · ᚾ ᛟ ᛞ':x.t;
-};
+const hint=x=>x.note;
 function tracks(s){
  const all=story(s).steps;
  return [...new Set(all.map(x=>x.group))].map(name=>{
   const list=all.filter(x=>x.group===name);
-  return {name,total:list.length,left:list.filter(x=>!s.evidence.includes(x.id)).length,todo:list.filter(x=>ready(s,x)).map(x=>[false,power(s,x.a),x.q,title(s,x.a)+' · '+hint(x)])};
+  return {name,total:list.length,left:list.filter(x=>!s.evidence.includes(x.id)).length,todo:list.filter(x=>ready(s,x)).map(x=>[false,power(s,x.a),x.q,hint(x)])};
  });
 }
 const norm=v=>String(v).trim().padStart(2,'0');
@@ -121,18 +111,18 @@ function apply(state,p,a,t='',e={}){
    if(s.seen[v])return {state,result:{ok:true,cached:true,title:place[0],text:echoes[v],clues:[]}};
    s.seen[v]=true;return finish(place[0]+' · Echo miasta',echoes[v],v,'memory');
   }
-  return fail(candidates.length?'Brakuje jeszcze części dowodów. W Aktach znajdziesz tropy do zbadania.':place?'Nie ma tu nowych śladów. Spróbuj innego sposobu.': 'Sprawdź w Aktach, co trzeba połączyć i w jakiej kolejności.',place?place[0]:'Spróbuj ponownie');
+  return fail(place?'Na razie nic więcej nie udaje się ustalić.':'Ta wersja nie zgadza się z zebranymi dowodami.',place?place[0]:'Trop się urywa');
  }
  if(a==='draw'&&!G.validDrawing(v,e.edges))return fail('Porównaj swój znak ze wzorem. Sprawdź, czy zgadzają się wszystkie kreski.');
- if(a==='learnRune'&&e.sequence?.join()!==G.runeSpells.seal.sequence.join())return fail('Sprawdź kolejność na karcie R01.');
+ if(a==='learnRune'&&e.sequence?.join()!==G.runeSpells.seal.sequence.join())return fail('Runy gasną, zanim znak zdąży się domknąć.');
  if(a==='workshop'&&!e.items.every(i=>s.items.includes(i)))return fail('Brakuje składnika.');
  if(a==='brew'){
   const r=G.recipes[v];
-  if(e.items?.join()!==r.physical.join()||(e.virtual||[]).join()!==r.virtual.join()||r.temp!==e.temp||r.stir!==e.stir||r.power!==e.power||![...r.physical,...r.virtual].every(i=>s.items.includes(i)))return fail('Porównaj z kartą składniki i ich kolejność, temperaturę, kierunek mieszania oraz moc.');
+  if(e.items?.join()!==r.physical.join()||(e.virtual||[]).join()!==r.virtual.join()||r.temp!==e.temp||r.stir!==e.stir||r.power!==e.power||![...r.physical,...r.virtual].every(i=>s.items.includes(i)))return fail('Z butli unosi się kwaśny zapach. Ten wywar nie będzie miał właściwości opisanych w recepturze.');
   s.items=s.items.filter(i=>!r.consume.includes(i));s.items.push(v);
  }
  if(a==='use'){
-  if(!s.items.includes(e.item)||e.item!==(s.mission==='02'?'elixir':'antidote'))return fail('Sprawdź w Torbie, której mikstury możesz użyć.');
+  if(!s.items.includes(e.item)||e.item!==(s.mission==='02'?'elixir':'antidote'))return fail('Mikstura nie reaguje.');
   s.items=s.items.filter(i=>i!==e.item);
  }
  if(a==='learnRune')s.runes=['seal'];
@@ -142,7 +132,7 @@ function apply(state,p,a,t='',e={}){
  if(s.pools[p]<cost)return fail('Odpraw rytuał odnowy, żeby odzyskać manę.','Brak many');
  s.pools[p]-=cost;s.evidence.push(x.id);
  const c=chapter(s),next=st.chapters?.[c];
- const message=next&&c!==x.chapter?'\n\n'+(c===5?'Zlecenie od Gildii':['','Gildia uczy cię Czytania myśli','Gildia pozwala ci przywołać Wizję przeszłości','Gildia uczy cię rysowania run i Wyczuwania magii','Gildia udostępnia Badanie zaklęć i Oś czasu','','Gildia otwiera Pracownię i uczy cię Magicznej analizy','Gildia powierza ci Księgę run'][c])+'. '+next[2]:'';
+ const message=next&&c!==x.chapter?'\n\n'+['','Mistrzyni Gildii otwiera przed tobą rozdział o czytaniu w myślach.','Po raz pierwszy Gildia pozwala ci zajrzeć w przeszłość.','W twoim grymuarze pojawia się miejsce na runy.','W grymuarze ukazują się zapiski o dawnych zaklęciach straży.','Na odwrocie recepty widnieje podpis mistrzyni Gildii.','Gildia przysyła klucz do Pracowni.','Gildia powierza ci Księgę run.'][c]:'';
  const done=finish(x.q,x.text+message,root.ARData.places[v]?v:'',x.id==='sealed'?'seal':x.a==='use'&&s.mission==='02'?'reveal':({past:'memory',thread:'bond',use:'reveal'})[x.a]||'reveal');
  done.result.nextChapter=!!message;return done;
 }

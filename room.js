@@ -2,7 +2,7 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const key='chrono-city-hybrid-191',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
+ const key='chrono-city-hybrid-192',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
  const button=(cmd,label,primary=false)=>`<button data-room="${cmd}" class="wide ${primary?'primary':''}">${label}</button>`;
  let pairing=false,seat=0,onlineMode=false,deadline,attempt=0;
  function cancelPending(){
@@ -35,7 +35,7 @@ const Room=(()=>{
   (guest&&guest.mission===R.mission&&!guest.ending?button('guest','Wznów grę z zapisu gościa · ruch '+guest.turn):'')+
   '<div class="numbers">'+[1,2,3,4].map(n=>`<button class="${count===n?'primary':''}" data-room="count:${n}">${n} os.</button>`).join('')+'</div>'+
   Case.roles[count].map(([n,arr],i)=>`<article><b>${i+1}. ${n}</b><small>${Case.summary(count,i,R.mission)}</small></article>`).join('')+
-  (R.mission==='01'?'<p>Każdy mag zaczyna od Rozpoznania. Gildia nauczy cię kolejnych zaklęć w miarę postępów w śledztwie.</p>':count>1?'<p>Każdy zna Rozpoznanie. Wyczuwanie magii stanie się dostępne po narysowaniu runy.</p>':'')+
+  (R.mission==='01'?'<p>Na pierwszą sprawę Gildia wysyła uczniów. Na zaufanie mistrzów trzeba sobie zasłużyć.</p>':count>1?'<p>Rozpoznanie jest wspólne dla wszystkich magów. Każdy ma też własną specjalność.</p>':'')+
   (count>1?button('host:'+count,'Pokaż kod QR',true)+'<small>Jeden skan · internet · PeerJS Cloud i Google STUN</small>'+button('manual:'+count,'Tryb lokalny · dwa skany'):'')+
   button('local:'+count,count===1?'Rozpocznij solo':'Graj na jednym urządzeniu',count===1)+button('hide','Wróć'));
  }

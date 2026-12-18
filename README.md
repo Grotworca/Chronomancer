@@ -1,14 +1,14 @@
-# Chrono Detective 0.19.1 | Wroni Bród
+# Chrono Detective 0.19.2 | Wroni Bród
 
 ## Uruchomienie
 
-Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie wyboru sprawy sprawdź numer 0.19.1. Na wszystkich urządzeniach użyj tej samej wersji.
+Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie wyboru sprawy sprawdź numer 0.19.2. Na wszystkich urządzeniach użyj tej samej wersji.
 
-Wersja 0.19.1 ma osobny zapis gry, żeby do nowej Kroniki nie trafiły wpisy z wcześniejszego wydania. Aby dokończyć rozpoczętą sprawę, zachowaj poprzednią wersję pod jej dotychczasowym adresem.
+Wersja 0.19.2 ma osobny zapis gry, żeby do nowej Kroniki nie trafiły wpisy z wcześniejszego wydania. Aby dokończyć rozpoczętą sprawę, zachowaj poprzednią wersję pod jej dotychczasowym adresem.
 
 ## Przygotowanie stołu
 
-Mapa z wydania 0.19.0 pozostaje aktualna. Jeśli masz już cały zestaw 0.19.0, możesz go używać. Na dawnym arkuszu Pracowni pole BADANY odpowiada polu PRÓBKA.
+Wydruki 0.19.0 i 0.19.1 pozostają zgodne. Na dawnym arkuszu Pracowni pole BADANY odpowiada polu PRÓBKA.
 
 1. Wydrukuj assets/0191/mapa-a4.pdf na czterech arkuszach A4 w poziomie, w skali 100%. Do samouczka wystarczy arkusz A.
 2. Przytnij arkusze wzdłuż znaczników. U góry ułóż A i B, pod nimi C i D. Sklej arkusze od spodu. Cała mapa ma 570 × 396 mm.
@@ -16,10 +16,11 @@ Mapa z wydania 0.19.0 pozostaje aktualna. Jeśli masz już cały zestaw 0.19.0, 
 
 ## Pierwsze śledztwo
 
-Wybierz „Rozbita pieczęć”, liczbę graczy i sposób gry. W Magii wybierz Rozpoznanie. Odszukaj strażnika z halabardą pod zegarem. Skieruj na niego środek kręgu. Gdy pojawi się imię Oda, dotknij złotego kręgu. Przeczytaj wynik i wybierz „DALEJ”.
+„Głos nad rynkiem” to sprawa dla uczniów Gildii. W krótkim meldunku znajdziesz punkt wyjścia. To, co wydarzyło się później, trzeba wywnioskować z rysunku, zeznań świadków i śladów magii.
 
-- W Aktach dotknij pytania, gdy potrzebujesz podpowiedzi. Przy zadaniu znajdziesz potrzebne zaklęcie i rolę osoby, która może go użyć.
-- W Kronice możesz wrócić do wcześniejszych odkryć. Godziny zapisane przy tropach pomogą ci ułożyć wydarzenia na Osi czasu.
+- W Aktach znajdziesz pytania bez odpowiedzi. Każde można rozwinąć, żeby przeczytać dodatkową poszlakę. Samodzielnie wybierasz cel i sposób badania.
+- W Kronice zostają odkryte dowody. Przy porządkowaniu zdarzeń na Osi czasu warto porównać je z wpisami w Kronice.
+- Karty A01, A02 i R01 pozostają zakryte do chwili, gdy ich symbole pojawią się w Torbie. Odkrycie kart nie wymaga osobnej akcji.
 - Gdy zabraknie many, dotknij „+5” i ułóż osiem trójek run. Mag może mieć najwyżej 8 punktów many.
 - W Pracowni pokaż w kadrze oba żetony i znacznik stanowiska. W trybie ręcznym wpisz numery z listy, najpierw górne pole, potem dolne, np. 1+2. Esencję echa dodajesz w aplikacji.
 - Kiedy mikstura będzie gotowa, połóż jej żeton obok celu. Wybierz „Użyj mikstury” i skieruj krąg na cel.
