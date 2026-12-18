@@ -181,3 +181,26 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 #lobby article small{color:#c6d9e8}
 .cases30 .icon-button{background:#172337;border-color:#50617b}
 .codex .charm b{overflow-wrap:anywhere}
+.decision button{margin-top:9px;padding:12px;line-height:1.35;text-align:left;white-space:normal}
+.stage20>.fx31{pointer-events:none;z-index:5;filter:drop-shadow(0 0 1px #fff9ec)}
+@keyframes revolve31{to{transform:rotate(360deg)}}
+.flow31{animation:flow31 2s linear infinite}
+@keyframes flow31{to{stroke-dashoffset:-78}}
+.rain31{animation:rain31 2.4s ease-in infinite}
+@keyframes rain31{0%{opacity:0}25%,75%{opacity:.9}100%{opacity:0;transform:translateY(112px)}}
+.sound31,.thought31{transform-origin:center;transform-box:fill-box}
+.sound31{animation:sound31 1s ease-in-out infinite alternate}
+@keyframes sound31{0%,55%{transform:scaleY(.13)}100%{transform:scaleY(1.55)}}
+.thought31{animation:thought31 2.82s ease-out infinite}
+@keyframes thought31{from{transform:scale(.52);opacity:0}35%{opacity:.85}to{transform:scale(1.42);opacity:0}}
+.ray31{animation:ray31 2.5s ease-in-out infinite alternate}
+@keyframes ray31{from{transform:translateY(19px)}to{transform:translateY(127px)}}
+@media(prefers-reduced-motion:reduce){.stage20>.fx31{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .ar-v4 #ar-result.cast31:not([hidden]){animation:cast31 .86s ease-out both}
+ @keyframes cast31{0%,68%{opacity:0;visibility:hidden}69%{visibility:visible;opacity:0}100%{opacity:1}}
+}
+.inside .room32 span.found27.item32{width:15%;height:8.75%;border:1.5px solid #a95009}
+.inside .room32 span.found27.actor32{width:21%;height:16%;border:1.5px solid #a95009}
+@media(prefers-reduced-motion:no-preference){.inside .room32 .found27{animation:glow32 2s ease-in-out infinite alternate}}
+@keyframes glow32{from{box-shadow:0 0 0 1px #fff,0 0 0 2px #ad6811}to{box-shadow:0 0 0 1px #fff,0 0 0 5px #fbc84c9e}}

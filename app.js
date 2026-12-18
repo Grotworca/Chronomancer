@@ -48,13 +48,14 @@ function grimoire(){
  if(Case.available(s,'connect'))add('Połącz tropy','nav:connect');
  if(Case.tracks(s).every(t=>!t.left))add('Raport dla Rady','nav:report');
  const leads=Case.tracks(s).flatMap(t=>t.todo);
- const open=Case.unlocked(s).filter(k=>Cards[k].order<=6);
+ const decisions=Case.story(s).steps.filter(x=>x.a==='deduce'&&!has(x.id)&&x.need.every(has)).map(x=>'<article class="guild decision"><small>Wniosek</small><b>'+esc(x.q)+'</b>'+x.options.map(([o],i)=>btn(esc(o),'reason:'+x.id+'-'+i,'wide')).join('')+'</article>').join('');
+ const open=Case.unlocked(s).filter(k=>Case.story(s).steps.some(x=>x.card!=null&&x.t===k));
  const text=s.mission==='01'?guild():`<div class="guild"><b>${esc(Case.story(s).title)}</b>${!s.evidence.length?'<p>'+esc(Case.story(s).desc)+'</p>':''}</div>`;
  return `<section class="magic codex"><h2 class="rubric">Księga czarów</h2>
  <div class="charms">${tiles}</div>
  ${tools.length?'<div class="tools">'+tools.join('')+'</div>':''}
  <section class="notes"><h2 class="rubric">Notatnik</h2>${text}
- ${leads.map(([,a,q,n])=>'<details class="clue30"><summary>'+esc(q)+'</summary><p>'+esc(n)+'</p></details>').join('')}
+ ${decisions}${leads.filter(t=>t[1]!=="deduce").map(([,a,q,n])=>'<details class="clue30"><summary>'+esc(q)+'</summary><p>'+esc(n)+'<br><small>'+esc(Case.title(s,a))+'</small></p></details>').join('')}
  ${open.length?'<small class="held30">Karty · '+open.map(k=>Cards[k].name).join(' · ')+'</small>':''}
  </section></section>`
 }
@@ -82,7 +83,7 @@ let selecting=false;
 function missionPage(){
  const save=Room.latest();
  if(!selecting)return `<section class="mission-home title30">${sealFace()}<div class="overline">Gildia Czasu</div><h1>Chrono Detective</h1>
- <div class="choices30">${btn('Kontynuuj','continue',save?'primary':'',save?'':'disabled')}${btn('Nowa gra','new',save?'':'primary')}${btn('Dołącz do drużyny','join')}</div><small>0.30.0</small></section>`;
+ <div class="choices30">${btn('Kontynuuj','continue',save?'primary':'',save?'':'disabled')}${btn('Nowa gra','new',save?'':'primary')}${btn('Dołącz do drużyny','join')}</div><small>0.32.0</small></section>`;
  return `<section class="mission-home cases30">${btn('‹','home','icon-button','aria-label="Wróć"')}<h1>Wybierz sprawę</h1>${Object.entries(Stories).sort().filter(([id])=>id==='01'||Room.unlocked()).map(([id,m])=>`<article class="mission-card"><div class="overline">Sprawa ${id}${id==='01'?' · Samouczek':''}</div><h2>${m.title}</h2><p>${m.desc}</p>${btn('Wybierz','story:'+id,'primary wide')}</article>`).join('')}</section>`
 }
 function spellPage(){return grimoire()}
@@ -116,6 +117,7 @@ app.addEventListener('change',e=>{const x=e.target;if(x.id==='recipe'){recipeCho
  if(cmd==='new'||cmd==='home'){selecting=cmd==='new';render();window.scrollTo(0,0);return}
  if(cmd==='story'&&Stories[v]&&(v==='01'||Room.unlocked())){Room.mission=v;return Room.choose()}
 if(crew()){
+ if(cmd==='reason'){const [id,i]=v.split('-');await execute('deduce',id,{choice:+i});modal='result';render();return}
  if(cmd==='power'&&Case.deck(s,Room.me).includes(v)){
  
  ARMode.open({getState:()=>s,perform:(a,t,e)=>execute(v,t,e)},{mode:'spell',action:v,label:Case.powers[v][0]});

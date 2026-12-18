@@ -2,7 +2,7 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const key='chrono-city-hybrid-210',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
+ const key='chrono-city-hybrid-310',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
  const button=(cmd,label,primary=false)=>`<button data-room="${cmd}" class="wide ${primary?'primary':''}">${label}</button>`;
  let pairing=false,seat=0,onlineMode=false,deadline,attempt=0;
  function cancelPending(){
@@ -25,7 +25,7 @@ const Room=(()=>{
  function mark(state){
    if(state?.ending&&state.mission==='01')try{localStorage.setItem(cleared,'true')}catch{}
  }
- function unlocked(){return !!read(cleared)||[read(),read(key+'-guest')].some(s=>s?.mission==='01'&&s.ending)}
+ function unlocked(){return !!read('chrono-city-hybrid-210-completed')||!!read(cleared)||[read(),read(key+'-guest')].some(s=>s?.mission==='01'&&s.ending)}
  function latest(){
    const guest=read(lastSlot)==='guest';
    for(const g of [guest,!guest]){

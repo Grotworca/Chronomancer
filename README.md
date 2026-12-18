@@ -1,14 +1,14 @@
-# Chrono Detective 0.30.0 | Wroni Bród
+# Chrono Detective 0.32.0 | Wroni Bród
 
 ## Uruchomienie
 
-Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie tytułowym sprawdź numer 0.30.0. Na wszystkich urządzeniach użyj tej samej wersji.
+Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie tytułowym sprawdź numer 0.32.0. Na wszystkich urządzeniach użyj tej samej wersji.
 
 Kontynuuj wznawia zapis w tej samej przeglądarce pod tym samym adresem. Nowa gra otwiera wybór spraw. Ukończenie „Zaginionej przesyłki” odblokowuje obie dalsze sprawy. Odblokowanie jest przechowywane oddzielnie od bieżącego zapisu. Wyczyszczenie danych strony usuwa oba zapisy.
 
 ## Przygotowanie stołu
 
-Jeśli masz wydanie 0.28.0 lub 0.29.0, wymień tylko karty wnętrz. Drukuj w skali 100%. Na starszym arkuszu Pracowni pole BADANY odpowiada polu PRÓBKA.
+Wydanie 0.32.0 wymaga nowych kart wnętrz i pełnej aktualizacji aplikacji. Jeśli masz mapę 0.31.0, zachowaj ją razem z żetonami i pracownią. Zapis 0.31.0 nadal działa.
 
 1. Wydrukuj assets/0200/mapa-a4.pdf na czterech arkuszach A4 w poziomie, w skali 100%. Do samouczka wystarczy arkusz A.
 2. Przytnij arkusze wzdłuż znaczników. U góry ułóż A i B, pod nimi C i D. Sklej arkusze od spodu. Cała mapa ma 570 × 396 mm.
@@ -16,7 +16,7 @@ Jeśli masz wydanie 0.28.0 lub 0.29.0, wymień tylko karty wnętrz. Drukuj w ska
 
 ## Karty wnętrz
 
-Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie są cztery karty pionowe i dwie obrócone. Tnij po cienkich zewnętrznych liniach. Gotowa karta ma 70 × 120 mm. Pierwszy arkusz zawiera wszystkie sześć wnętrz potrzebnych w trzech sprawach. Pozostałe pięć arkuszy to miejsca dodatkowe. W każdym wnętrzu są trzy przedmioty lub elementy wystroju oraz od zera do sześciu osób. W pustym pomieszczeniu przyjrzyj się śladom, które ktoś zostawił. W tłumie zwróć uwagę na gesty i przedmioty w dłoniach. Rozpoznanie odczytuje także czynności postaci. Na ulicy Wizja przeszłości i Czytanie myśli mogą ujawnić tożsamość. Każda z 36 kart ma własną ilustrację. Nazwę znajdziesz u góry w czarnej ramce.
+Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie są cztery karty pionowe i dwie obrócone. Tnij według znaczników umieszczonych poza ilustracją. Najpierw oddziel oba rzędy. Pomiędzy rzędami pozostają 2 mm odpadu. Gotowa karta ma 70 × 120 mm. Do samouczka wystarczy pierwszy arkusz kart. Do pełnej rozgrywki przygotuj wszystkie arkusze. Druga sprawa wymaga kart Dom Miar, Komora celna i Archiwum. Trzecia wykorzystuje Bibliotekę, Dom Echa, Dzwon Mgły, Lecznicę i Aptekę. W każdym wnętrzu są cztery przedmioty lub elementy wystroju oraz od zera do sześciu osób. W pustym pomieszczeniu przyjrzyj się śladom, które ktoś zostawił. W tłumie zwróć uwagę na gesty i przedmioty w dłoniach. Rozpoznanie odczytuje także czynności postaci. Na ulicy Wizja przeszłości i Czytanie myśli mogą ujawnić tożsamość. Każda z 36 kart ma własną ilustrację. Nazwę znajdziesz u góry w czarnej ramce.
 
 - Kiedy w wyniku odkrycia pojawi się nazwa karty, odłóż tę kartę obok mapy. Dostęp jest wspólny dla całej drużyny. Kronika zachowuje nazwę karty.
 - Rozpoznanie na mapie bada tylko to, co widać z ulicy. We wnętrzu skieruj aparat na wyciętą kartę. Trzymaj telefon równolegle do karty. W kadrze powinien być widoczny rysunek wokół celu. Nazwa może pozostać poza kadrem. Naprowadź krąg na interesujący Cię szczegół. Kiedy pojawi się jego nazwa, dotknij ekranu.
@@ -28,6 +28,7 @@ Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie s�
 „Zaginiona przesyłka” to sprawa dla uczniów Gildii. W krótkim meldunku znajdziesz punkt wyjścia. To, co wydarzyło się później, trzeba wywnioskować z rysunku, zeznań świadków i śladów magii.
 
 - W Aktach znajdziesz pytania bez odpowiedzi. Każde można rozwinąć, żeby przeczytać dodatkową poszlakę. Samodzielnie wybierasz cel i sposób badania.
+- Gdy zbierzesz wystarczająco dużo dowodów, w Notatniku pojawią się trzy możliwe wnioski. Błędna odpowiedź nie kosztuje many.
 - W Kronice zostają odkryte dowody. Przy porządkowaniu zdarzeń na Osi czasu warto porównać je z wpisami w Kronice.
 - Karty A01, A02 i R01 pozostają zakryte do chwili, gdy ich symbole pojawią się w Torbie. Odkrycie kart nie wymaga osobnej akcji.
 - Gdy zabraknie many, dotknij „+5” i ułóż osiem trójek run. Mag może mieć najwyżej 8 punktów many.

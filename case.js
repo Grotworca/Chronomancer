@@ -12,11 +12,11 @@ const interiors=root.Cards;
 function access(s,v){
  const req=story(s).steps.find(x=>x.t===v&&x.card!=null);
  if(req)return req.need.every(k=>s.evidence.includes(k));
- const card=interiors[v];if(!card||card.order<=6)return false;
+ const card=interiors[v];if(!card)return false;
  return s.evidence.includes({'01':'pair','02':'scale','03':'relay'}[s.mission]);
 }
 const unlocked=s=>Object.keys(interiors).filter(k=>access(s,k)).sort((a,b)=>interiors[a].order-interiors[b].order);
-const common=['connect','rest','report'];
+const common=['deduce','connect','rest','report'];
 const powers={
  eye:['Rozpoznanie','Ślady i przedmioty','vision'],
  past:['Wizja przeszłości','Minione zdarzenia','time'],
@@ -55,7 +55,7 @@ const power=(s,a)=>s.mission!=='01'&&skill[a]&&s.count>1?byCount[s.count][owner(
 const ready=(s,x)=>!s.evidence.includes(x.id)&&x.need.every(k=>s.evidence.includes(k));
 const available=(s,a)=>story(s).steps.some(x=>x.a===a&&ready(s,x));
 const sealReady=s=>s.evidence.includes('learned')&&!s.evidence.includes('sealed');
-const title=(s,a)=>powers[a]?.[0]||({connect:'Połącz tropy',learnRune:'Księga run',draw:'Rysuj znak',use:'Użyj mikstury',brew:'Warzenie',workshop:'Stół badawczy'})[a]||skills[a]||a;
+const title=(s,a)=>powers[a]?.[0]||({deduce:'Wniosek',connect:'Połącz tropy',learnRune:'Księga run',draw:'Rysuj znak',use:'Użyj mikstury',brew:'Warzenie',workshop:'Stół badawczy'})[a]||skills[a]||a;
 const hint=x=>x.note;
 function tracks(s){
  const all=story(s).steps;
@@ -66,6 +66,46 @@ function tracks(s){
 }
 const norm=v=>String(v).trim().padStart(2,'0');
 const fields=['origin','bell','culprit','maker'];
+function observation(s,v,a,spot){
+ const person=root.ARData.places[v][1],m=+s.mission-1,card=interiors[v],who=spot!=null?spot>=3:person;
+ if(spot!=null){
+  if(spot===card.spots.length-1)return card.detail[m];
+  if(spot<3)return card.traces[spot];
+  return card.people[spot-3];
+ }
+ const special={
+ '13':['W szczelinie odpływu coś utkwiło. Woda napina zieloną nitkę, ale nie może jej wyrwać.','Strumień płynie równo. Na osobnej rurze prowadzącej do portu wisi tabliczka o przerwie w przekazie.','Woda faluje w rytm muzyki. Po kilku nutach rozlega się ciche kichnięcie.'],
+ '22':['Jedna piłka jest biała od kredy. Pozostałe wypolerowano na wysoki połysk.','Na piłkach zostały ślady kredy. Brak srebra z warsztatu luster.','Kuglarz liczy rzuty. Za każdym razem melodia z wodociągu przerywa mu w tym samym miejscu.'],
+ '115':['W wykazie przewozów są wyłącznie towary, które przypłynęły rzeką.','Na papierze widać grubą plamę. Suche włókna są wciąż wgniecione w miejscu podpisu.','Kolegium opłaciło przewóz skrzyni z pustymi płytkami. Przesyłka trafiła do Biblioteki.'],
+ '149':['W odbiciu gałęzi widać puste rozwidlenie. Nie ma tu gniazda.','Srebrna powłoka odchodzi płatami. Pod ramą znalazły się mokre liście.','Tafla drży, gdy po drugiej stronie rzeki odzywa się dzwon.'],
+ '193':['Między gałązkami lśni szkło. Z dołu nie sposób ocenić, co je tam przyniosło.','Ptaki znoszą tu sreberka po cukierkach. Metal na papierkach to cyna.','Trzy jajka drżą w rytm melodii.'],
+ '60':['W krysztale odbija się zegar rynku. Szkło jest bezbarwne, bez złotego pyłu.','Kryształ załamuje światło. Jego powierzchnia nie ma srebrnej powłoki.','Smuga światła biegnie od podstawki ku rzece.'],
+ '31':['Na wieczku została zielona nić.','W zawiasie jest woda z fontanny. Nie ma w niej roślin z sadzawki.','Otwarte wieczko stuka w rytm drgań fontanny.'],
+ '84':['W torbie lekarza pobrzękują fiolki. Każda ma nienaruszoną plombę.','Na karcie oględzin lekarz podkreślił słowo „utonięcie”.','Na dziobie maski widać odprysk zielonego wosku.']
+ };
+ if(a==='spirit'&&!who)return 'Czytanie myśli wymaga żywego świadka.';
+ if(spot==null&&special[v])return special[v][m];
+ if(card&&spot==null&&a==='eye'&&!story(s).steps.some(x=>x.t===v&&x.card==null&&ready(s,x)))return access(s,v)?'Przepustka jest ważna. Wnętrze można zbadać na karcie „'+card.name+'”.':'Drzwi są zamknięte. Gildia nie ma jeszcze przepustki.';
+ if(spot==null&&story(s).steps.some(x=>x.t===v&&x.card==null)){
+  const clue=story(s).steps.find(x=>x.t===v&&x.card==null&&ready(s,x));
+  if(clue)return 'Ten ślad wymaga innego podejścia. '+clue.q;
+  return ['Sam widok tego miejsca nie rozstrzyga, co stało się z L7.','Sam ten ślad nie wyjaśnia śmierci inspektora.','Ten szczegół nie wyjaśnia jeszcze, dokąd trafia moc maga.'][m];
+ }
+ const i=(Number(v)+(spot??0))%3;
+ const detail=[["Na kopertach widać fioletowy stempel zwrotów.", "W środku są wezwania dla właścicieli barek.", "Ktoś zaadresował list do pacjenta, podając numer łóżka zamiast nazwiska."], ["Na zawiasie widać puch kanarka.", "Dno wyłożono wczorajszą gazetą z cenami żyta.", "Ptak powtarza pierwsze dwa takty porannego hejnału."], ["Membrana jest cała, bez śladów po metalowych okuciach.", "Na obręczy wyryto stawkę za godzinę grania przy rozładunku.", "Na napiętej skórze drży odległe echo dzwonów."], ["Pod tabliczką tkwi wykaz tras kurierów.", "Wykaz opłat dotyczy listów przewożonych drogą lądową.", "Na wykazie tras wciąż figuruje zamknięta już poczta przy Kolegium."], ["Na pokrywie leży kurz. Zamek dawno zardzewiał.", "Na wieku widać odcisk stempla z poprzedniego miesiąca.", "Zamek otwiera się wyłącznie na klucz z trzema zębami."], ["Wśród pestek śliwek próżno szukać złotolista.", "Sprzedawca płaci cło od skrzynki. Przynajmniej w teorii.", "Pod płótnem brzęczą pszczoły zwabione sokiem."], ["Pod godłem cechu widnieje cennik przesyłek.", "Cech gwarantuje każdemu prawo wglądu do rachunków.", "Pod godłem wisi ogłoszenie o lekcjach śpiewu."], ["Nić jest lniana, za gruba na wstążkę.", "Wrzeciono nosi znak miejscowej przędzalni.", "Nić plącze się przy każdym uderzeniu dzwonu."], ["W garnku stygnie klej introligatorski.", "Osad na dnie pachnie wywarem rybnym.", "Na pokrywie skrapla się para. Palenisko dawno wygasło."], ["W rozłożonej księdze zapisano opłaty za wynajem stoisk.", "Na desce nie ma dokumentów Komory Celnej.", "Na marginesie ktoś rozpisał melodię na dwa głosy."], ["Klosz jest osmalony od środka. Na zewnątrz nie ma piór.", "Paliwo wyciekło na bruk, zostawiając tłustą plamę.", "Płomień pochodzi ze zwykłego knota."], ["W dolnej bańce utkwiło kilka ziarenek piasku.", "Czasomierz odmierza kwadrans pracy tragarza.", "Szkło milczy. Nie zachowało dźwięku pieśni."], ["Na dnie leży trochę ziemi z rozsady.", "Na obręczy koła zaschła glina.", "W skrzyni widać wióry po naprawie dachu."], ["Każdy koniec opasano grubą nicią konopną.", "Na splocie zaschła sól z portu.", "W środku splotu są tylko konopie."], ["Wszystkie haczyki mają numery domów.", "Brak tu kluczy do urządzeń pomiarowych.", "Pod tabliczką ktoś wyrył „Zapasowy też zgubiono”."], ["Z beczki pachnie octem jabłkowym.", "Na drewnie czytelne jest oznaczenie pojemności.", "Pod klepkami bulgocze młode wino."], ["Z wierzchu leży fartuch z mącznym odciskiem dłoni.", "Na tkaninie nie ma numerów kasy portowej.", "W koszu pachnie świeżo wygotowanym lnem."], ["Na brzegu widać odciski kocich łap.", "Woda pochodzi z wodociągu, na dnie zebrał się piasek.", "Z powierzchni unosi się zapach mięty."], ["Strużka deszczówki wymyła z rynny resztki liści.", "Pod blachą została zeszłoroczna rdza.", "Krople uderzają o blachę w nierównym rytmie."], ["Dym pachnie jałowcem.", "Popiół nie zawiera opiłków srebra.", "W popiele leży niedopalony kawałek kadzidła."], ["W mydle odcisnęła się mała moneta.", "Na dnie leży spinka z matowej miedzi.", "Na brzegu zastygła bańka mydlana."], ["Sznurek przetarł się od częstego dzwonienia.", "Na obudowie wyryto znak odlewni portowej.", "Wewnątrz jest zwykłe metalowe serce. Brak uchwytu na płytkę."]] ;
+ const byObject=detail[Math.floor((+v-301)/5)];
+ if(byObject)return byObject[m];
+ const lines=who?[
+ ['Nie widać drugiej torby z godłem poczty.','Żaden z widocznych tu śladów nie pasuje do narożnika L7.','W tej chwili nikt tutaj nie przekazuje paczki.'],
+ ['W pobliżu nie widać dokumentów z numerem 48.','Na ubraniu brak drobin srebra z ramy.','Nie widać śladów kontaktu z wodą z sadzawki.'],
+ ['Nie widać tu nikogo z płytką w dłoni.','W tej chwili nikt tutaj nie obsługuje przekaźnika.','W pobliżu nie widać śladów przewodu z Lecznicy.']
+ ]:[
+ ['Nie zachował się tu odcisk narożnika szkatułki.','W tym miejscu nie ma śladu zielonej wstążki.','Brak pozostałości złotego pyłu.'],
+ ['Nie widać tu odłamków posrebrzanej tafli.','Nie ma tu oznaczenia pary numer osiem.','W tym miejscu nie zachował się ślad podwójnej wypłaty.'],
+ ['Nie przebiega tędy czynna linia zasilania.','Nie ma tu śladów zielonego wosku.','To miejsce nie przechowało głosu Erazma.']
+ ];
+ return lines[m][i]
+}
 function apply(state,p,a,t='',e={}){
  const fail=(text,title='Brak nowego tropu')=>({state,result:{ok:false,title,text,clues:[]}});
  if(state.ending||!Number.isInteger(p)||!can(state,p,a))return fail('Sprawdź w Aktach, który mag może wykonać tę czynność.');
@@ -101,61 +141,22 @@ function apply(state,p,a,t='',e={}){
   if(!card||a!=='eye'||!Number.isInteger(e.spot)||!card.spots[e.spot])return fail('Tego miejsca nie ma na karcie.');
   if(!access(s,v))return fail('Drzwi są zamknięte.','Brak dostępu');
  }
- const candidates=st.steps.filter(x=>x.t===v&&power(s,x.a)===a&&(inside?x.card===e.spot:x.card==null));
- if(inside&&!candidates.length){
-  const [x,y,n]=card.spots[e.spot],key='W'+v+'-'+e.spot;
-  const notes=[
- ['W worku zostały same zwroty. Na żadnej z kopert nie ma znaku złotolista.','Przegródka Hilarego jest pusta. Z sąsiedniej wystaje wezwanie do zapłaty.','Do drewna przywarła kropla czerwonego laku.'],
- ['Na etykietach widać same nazwy trucizn. Aptekarka trzyma je daleko od leków.','Suszone liście kruszą się w palcach. Na sznurkach wiszą przepisy na kaszel.','Na desce została odrobina startej kory. Pachnie cynamonem.'],
- ['W butelkach są próbki oleju do konserwacji odważników.','Z bliska widać, że szalki pokrywa kurz. Iwo zwykle ważył towar na placu.','Z oprawy wysunęła się lniana nić.'],
- ['Na drabinie wiszą kapcie archiwisty. Zdejmuje je przed wspinaczką.','Każda półka ma swój rok. Najstarsze tomy przewiązano tasiemką.','Ktoś rozlał tu atrament.'],
- ['W drabinę wciśnięto kartkę z nazwiskiem czytelnika, który wciąż zalega ze zwrotem atlasu.','Na grzbietach ksiąg osiadł pył. Z tej części zbiorów od dawna nikt nie korzystał.','W szczelinie między deskami tkwi stalówka.'],
- ['Na parapecie dziecko wyrysowało palcem siedem kresek.','Pościel wciąż jest ciepła.','Za parawanem stoi miska chłodnej wody. Na dnie widać mleczny osad.']
-  ];
-  const text=card.traces?.[e.spot]||card.people?.[e.spot-3]||notes[Number(card.code.slice(1))-1]?.[e.spot]||[card.hint,'Pył podnosi się na chwilę. Pod nim nie ma śladu zaklęcia.','W tym miejscu nie zachowało się żadne wspomnienie.'][(e.spot+card.order)%3];
-  const title=card.name+' · '+n;
-  if(s.seen[key])return {state,result:{ok:true,cached:true,title,text,target:v,spot:e.spot,action:a}};
-  s.seen[key]=true;const out=finish(title,text,v);out.result.spot=e.spot;return out;
- }
- if(card&&a==='eye'&&!inside&&!candidates.length&&!['01','62'].includes(v)){
-  return {state,result:{ok:true,target:v,action:a,title:card.name,text:access(s,v)?'Masz dostęp do tego miejsca. Karta '+card.name+'.':'Drzwi są zamknięte. Na zewnątrz nie widać niczego niezwykłego.'}};
- }
+ const candidates=st.steps.filter(x=>x.t===v&&power(s,x.a)===a&&(inside?(x.card===e.spot||x.also?.includes(e.spot)):x.card==null));
  const x=candidates.find(x=>ready(s,x));
  if(!x){
   const old=candidates.findLast(x=>s.evidence.includes(x.id));
-  if(old)return {state,result:{ok:true,cached:true,title:old.q,text:old.text,clues:[],step:old.id,action:a,target:v,animation:old.a,spot:e.spot}};
+  if(old)return {state,result:{ok:true,cached:true,title:old.q,text:old.text,clues:[],step:old.id,action:a,target:v,animation:old.a,mission:s.mission,fx:old.a,spot:e.spot}};
   const place=root.ARData.places[v];
-  const veiled={
-   '01':{'03':['coat','Rozpostarty płaszcz zasłania to, co człowiek trzyma w dłoni. Jeszcze przed chwilą musiał stać bokiem do rynku.']},
-   '02':{'102':['guilt','Zaciśnięta pięść znika pod płaszczem. Ktoś próbuje zapomnieć o tym, czego już nie ma na palcu.']},
-   '03':{'57':['confession','Spod kaptura wystaje warkocz. Palce bezwiednie wystukują krótki rytm na drzewcu laski.'],'59':['master','Rondo kapelusza zasłania twarz. Starzec bezgłośnie powtarza to samo zdanie.']}
-  }[s.mission]?.[v];
-  if(a==='eye'&&!inside&&veiled){
-   const [id,observation]=veiled,known=s.evidence.includes(id);
-   const text=known?st.steps.find(t=>t.id===id).text:observation;
-   return {state,result:{ok:true,cached:true,title:place[0],text,target:v,action:a,clues:[]}};
-  }
-  const echoes={
-   '01':'Wskazówki stoją. Kiedy przykładasz ucho do tarczy, słyszysz, jak zegar odmierza twój puls.',
-   '22':'W każdej z piłek błazna widzisz własną twarz. W jednej z nich właśnie mrugasz.',
-   '42':'Pod mostem zastygła fala. Odbija się w niej zegar z rynku. Spóźnia się o minutę.',
-   '62':'Za półksiężycem na Wieży Snu ktoś przewraca kartki. Im uważniej słuchasz, tym ciszej szeleści papier.',
-   '89':'Zbierasz na palec kroplę z fontanny. Kiedy cofasz dłoń, kropla zostaje w powietrzu.',
-   '94':'W łuku widać trzy mosty Wroniego Brodu. W wodzie odbija się jeszcze czwarty.',
-   '103':'W latarni śpi błędny ognik. Na widok odznaki Gildii przymyka drugie oko.',
-   '131':'Na belkach śluzy wyryto wszystkie fazy księżyca. Pod znakiem pełni drewno jest mokre.',
-   '143':'Kotwica leży na brzegu, a pachnie otwartym morzem. Na trzonie ktoś wyrył imię statku i starannie je przekreślił.',
-   '172':'W wylocie ula utknęła pszczoła oblepiona pyłkiem. Jej skrzydła stoją w miejscu, ale w środku wciąż huczy cały rój.',
-   '176':'Na krawędzi tarczy widnieje dopisek zegarmistrza. „W dni pochmurne proszę pytać na rynku”.',
-   '190':'Na kamieniu widać setki drobnych liter. Z bliska rozpoznajesz pierwsze słowa snów, które mieszkańcy zdążyli już zapomnieć.'
-  };
-  if(a==='eye'&&echoes[v]&&!candidates.length){
-   if(s.seen[v])return {state,result:{ok:true,cached:true,title:place[0],text:echoes[v],clues:[],action:a,target:v}};
-   s.seen[v]=true;const z=finish(place[0]+' · Echo miasta',echoes[v],v,'memory');return z;
-  }
-  return fail(place?'Na razie nic więcej nie udaje się ustalić.':'Ta wersja nie zgadza się z zebranymi dowodami.',place?place[0]:'Trop się urywa');
+  if(!place)return fail('Ten układ nie zgadza się z dowodami. Porównaj szczegóły w Kronice.','Trop się urywa');
+  if(a==='use')return fail('Mikstura została w Torbie. Ten cel nie odpowiada recepturze.');
+  const key=[inside?'W32':'M',s.mission,v,a,e.spot,card&&access(s,v)].join('/');
+  const title=inside?card.name+' · '+card.spots[e.spot][2]:place[0];
+  const text=candidates.length&&v!=='13'?'Brakuje jeszcze dowodu, który pozwoli odczytać ten ślad. Otwarte pytania znajdziesz w Notatniku.':observation(s,v,a,e.spot);
+  if(s.seen[key]||candidates.length)return {state,result:{ok:true,cached:!!s.seen[key],title,text,target:v,spot:e.spot,action:a,animation:a,mission:s.mission}};
+  s.seen[key]=true;const out=finish(title,text,v);out.result.spot=e.spot;out.result.mission=s.mission;return out;
  }
- if(a==='draw'&&!G.validDrawing(v,e.edges))return fail('Porównaj swój znak ze wzorem. Sprawdź, czy zgadzają się wszystkie kreski.');
+ if(a==='deduce'&&(!Number.isInteger(e.choice)||e.choice!==x.correct))return fail(x.options[e.choice]?.[1]||'Który wniosek wynika z materiału dowodowego?','Dowody temu przeczą');
+  if(a==='draw'&&!G.validDrawing(v,e.edges))return fail('Porównaj swój znak ze wzorem. Sprawdź, czy zgadzają się wszystkie kreski.');
  if(a==='learnRune'&&e.sequence?.join()!==G.runeSpells.seal.sequence.join())return fail('Runy gasną, zanim znak zdąży się domknąć.');
  if(a==='workshop'&&!e.items.every(i=>s.items.includes(i)))return fail('Brakuje składnika.');
  if(a==='brew'){
@@ -174,7 +175,7 @@ function apply(state,p,a,t='',e={}){
  if(s.pools[p]<cost)return fail('Odpraw rytuał odnowy, żeby odzyskać manę.','Brak many');
  s.pools[p]-=cost;s.evidence.push(x.id);
  const c=chapter(s),next=st.chapters?.[c];
- const granted=st.steps.find(t=>t.card!=null&&t.t!==x.t&&t.need.includes(x.id));
+ const granted=st.steps.find(t=>t.card!=null&&!access(state,t.t)&&access(s,t.t)&&t.need.includes(x.id));
  const extra=granted?'\n\nKarta '+interiors[granted.t].name:
  (x.id==={'01':'pair','02':'scale','03':'relay'}[s.mission]?'\n\nStraż wystawiła Gildii przepustkę do miejskich budynków. Możesz teraz badać także pozostałe wnętrza miejskie.':'');
  const message=next&&c!==x.chapter&&next[4]?'\n\n'+next[4]:'';
@@ -182,7 +183,7 @@ function apply(state,p,a,t='',e={}){
  if(s.mission==='01'&&x.id==='delivery')s.items=s.items.filter(i=>i!=='goldseed');
  const done=finish(x.q,x.text+extra+message,root.ARData.places[v]?v:'',x.id==='sealed'?'seal':x.a==='use'&&s.mission==='02'?'reveal':({past:'memory',thread:'bond',use:'reveal'})[x.a]||'reveal');
  done.result.nextChapter=!!next&&c!==x.chapter;
- done.result.step=x.id;done.result.mission=s.mission;
+ done.result.fx=x.a;done.result.step=x.id;done.result.mission=s.mission;
  done.result.spot=e.spot;
  if(x.a==='connect')done.result.pair=x.t.split('+');
  if(x.a==='workshop')done.result.samples=e.items;

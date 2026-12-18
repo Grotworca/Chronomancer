@@ -1,6 +1,6 @@
 /* All vision CPU work runs here, never on the UI thread. One frame in flight. */
 'use strict';
-importScripts('card-features.js?v=30.0','cards.js?v=30.0','ar-data.js?v=30.0','ar-tracker.js?v=30.0','natural-tracker.js?v=30.0','features.js?v=30.0');
+importScripts('card-features.js?v=32.0','cards.js?v=32.0','ar-data.js?v=32.0','ar-tracker.js?v=32.0','natural-tracker.js?v=32.0','features.js?v=32.0');
 const D=self.ARData,T=self.ARTracker;
 function estimate(points,w,h){if(points.length<9)return null;const a=p=>[p[0]/2828,p[1]/2000],b=p=>[p[0]/w,p[1]/h];let best=[],H=null,seed=5719;function rand(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n;}function inliers(hh){return points.filter(p=>{const q=T.project(hh,a(p.a));return q&&Math.hypot(q[0]*w-p.b[0],q[1]*h-p.b[1])<3.5;});}for(let i=0;i<100;i++){const ids=new Set();while(ids.size<4)ids.add(rand(points.length));const p=[...ids].map(i=>points[i]);const hh=T.homography(p.map(p=>a(p.a)),p.map(p=>b(p.b)));if(!hh)continue;const inl=inliers(hh);if(inl.length>best.length){best=inl;H=hh;if(best.length>=points.length*.85)break;}}if(best.length<9||best.length<points.length*.55)return null;H=T.homography(best.map(p=>a(p.a)),best.map(p=>b(p.b)));if(!H)return null;best=inliers(H);if(best.length<9)return null;const span=(i)=>Math.max(...best.map(p=>p.b[i]))-Math.min(...best.map(p=>p.b[i]));if(span(0)<w*.19||span(1)<h*.19)return null;const inv=T.homography(best.map(p=>b(p.b)),best.map(p=>a(p.a)));if(!inv)return null;const mid=T.project(inv,[.5,.5]),px=T.project(inv,[.6,.5]),py=T.project(inv,[.5,.6]);if(!mid||!px||!py||!mid.every(Number.isFinite)||mid[0]<-.25||mid[0]>1.25||mid[1]<-.35||mid[1]>1.35)return null;const dx=[(px[0]-mid[0])*2828,(px[1]-mid[1])*2000],dy=[(py[0]-mid[0])*2828,(py[1]-mid[1])*2000],sx=Math.hypot(...dx)/(w*.1),sy=Math.hypot(...dy)/(h*.1);if(sx<.07||sy<.07||sx>8||sy>8||sx/sy>3||sy/sx>3||dx[0]*dy[1]-dx[1]*dy[0]<=0)return null;return{H,inv,points:best,inliers:best.length};}
 function pick(points,w,h){const cells=new Set(),out=[];for(const p of points){const x=p.b[0],y=p.b[1];if(x<12||y<12||x>w-12||y>h-12)continue;const k=(x/Math.max(14,w/9)|0)+','+(y/Math.max(14,h/7)|0);if(cells.has(k))continue;cells.add(k);out.push(p);if(out.length>=48)break;}return out;}
@@ -28,7 +28,7 @@ function reduced(im,scale){
  return {width,height,data}
 }
 function locate(im,aim,epoch){
- const gray=N.gray(im);
+ if(currentEpoch!==epoch||miss%2===0)im=balance(im);const gray=N.gray(im);
  if(currentEpoch!==epoch){currentEpoch=epoch;miss=0;previous=last=null;}let r=previous&&previous.epoch===epoch&&age<6?track(gray,previous):null;
  if(!r){
    const pass=miss%8, frame=pass<4?im:reduced(im,pass < 6 ? .75 : .875);
@@ -49,7 +49,7 @@ function locate(im,aim,epoch){
 const artIndex=N.indexReference(RoomFeatures);
 let prev='',passCard=0;
 function readCard(im,aim,epoch){
- const pass=passCard++%6;
+ const pass=passCard++%6;if(pass%2)im=balance(im);
  const r=N.register(pass<2?im:reduced(im,pass<4?.9:.8),artIndex,false,pass%2===1);
  if(!r){prev='';return null}
  const spots=r.points.map(({a:[x,y]})=>(x/400|0)+6*(y/330|0)),i=spots[0];
@@ -58,7 +58,7 @@ function readCard(im,aim,epoch){
  if(!ids.length)return null;
  const col=(i%6)*400+200,row=(i/6|0)*330+165;
  const src=r.points.map(({a:[x,y]})=>[(x-col)/2.61+35,(y-row)/2.61+60]),dst=r.points.map(({a:[x,y]})=>T.project(r.H,[x/2828,y/2000]));
- const H=T.homography(src,dst),inv=T.homography(dst,src),q=T.project(inv,aim);
+ const H=T.homography(src,dst),inv=T.homography(dst,src),q=inv&&T.project(inv,aim);
  if(!q||!H)return null;
  let id=ids[0];
  const targets=Cards[id].spots;
@@ -66,7 +66,7 @@ function readCard(im,aim,epoch){
  // Coordinates in millimetres on a 70 x 120 mm card.
  targets.forEach(([x,y],j)=>{
    const spacing=Math.min(...targets.map(([a,b],k)=>k===j?Infinity:Math.hypot(a-x,b-y)));
-   const radius=Math.min(9.5,spacing*.46);
+   const radius=Math.min(10.5,spacing*.49);
    const dist=Math.hypot(q[0]-x,q[1]-y);
    if(dist<=radius&&dist<min){spot=j;min=dist}
  });
@@ -78,3 +78,12 @@ function handle(m){const begin=performance.now(),{width:w,height:h}=m;const im={
 const aim=m.aim||[.5,.5];let pose=m.cards&&readCard(im,aim,m.epoch)||locate(im,aim,m.epoch),markers=[];if(m.mode==='token'){const relevant=Object.fromEntries(Object.entries(D.patterns).filter(([id])=>Number(id)>=30&&Number(id)<100));markers=T.detect(im,relevant);if(!markers.length)markers=T.detect(im,relevant,true);}
 postMessage({type:'frame',id:m.id,epoch:m.epoch,mode:m.mode,pose,markers:markers.map(m=>({...m,center:[m.center[0]/w,m.center[1]/h],corners:m.corners.map(p=>[p[0]/w,p[1]/h])})),ms:Math.round(performance.now()-begin),ready:true});}
 self.onmessage=e=>{if(e.data.type==='frame'){try{handle(e.data)}catch(err){postMessage({type:'frame',id:e.data.id,epoch:e.data.epoch,mode:e.data.mode,pose:null,markers:[],ms:0,ready:true,error:err.message});}}};
+function balance(im){
+ const hist=new Int32Array(256),d=im.data;let n=0;
+ for(let i=0;i<d.length;i+=28){hist[d[i+1]]++;n++}
+ let lo=0,hi=255,j=0;while(lo<254&&(j+=hist[lo])<n*.035)lo++;j=0;while(hi>1&&(j+=hist[hi])<n*.02)hi--;
+ const range=hi-lo;if(range<20||range>175)return im;
+ const data=new Uint8ClampedArray(d.length),gain=Math.min(3,230/range);
+ for(let i=0;i<d.length;i+=4){for(let c=0;c<3;c++)data[i+c]=12+(d[i+c]-lo)*gain;data[i+3]=255}
+ return {...im,data}
+}
