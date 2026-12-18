@@ -1,5 +1,5 @@
 globalThis.Vision=(()=>{
-const file=k=>'assets/0200/obj-'+k+'.webp';
+const file=k=>globalThis.Pictures?.[k]||'assets/0200/obj-'+k+'.webp';
 const pic=k=>'<img alt="" src="'+file(k)+'">';
 const seed='<path fill="#f3bd51" stroke="#57320f" stroke-width="2" d="M0 -16Q-24 8 0 15Q24 8 0 -16Z"/><path d="M-5 7Q-7 1 0 -8" fill="none" stroke="#fff4b1" stroke-width="3"/>';
 const leaf='<path d="M0 13Q-4 -5 5 -19 M2 0Q-16 0 -17 -16Q-2 -15 2 0 M2 -5Q4 -24 22 -22Q18 -6 2 -5" fill="#87c484" stroke="#224331" stroke-width="2"/>';
@@ -13,10 +13,10 @@ const labels={merchant:'Kram Hilarego',gate:'Ślady w pyle',heel:'Przed wypadkie
 function scene(r={},key){
  const k=r.target||key,t=ARData.places[k],id=r.step||r.action||'';
  let body='',label=labels[id]||t?.[0]||'Echo magii',kind='ink';
- const room=r.room??(r.action==='eye'?Case.interiors[k]:undefined);
- if(room!=null){
-  kind='inside';label='Wnętrze · '+t[0];
-  body='<div class="room-view" role="img" aria-label="'+label+'" style="background-position:'+((room%4)*100/3)+'% '+(Math.floor(room/4)*100/3)+'%"></div>';
+ const d=Cards[k];
+ if(r.ok&&r.spot!=null&&d){
+  kind='inside';label=d.name+' · '+d.spots[r.spot][2];
+  body=art(k,r.spot);
  }else if(!r.ok){body=svg(at(140,72,'<path d="M-21 -21L21 21M21 -21L-21 21" stroke="#efbc92" stroke-width="5"/><circle r="37" fill="none" stroke="#d3a680" stroke-width="2"/>','glint'));label='Brak potwierdzenia'}
  else if(id==='delivery'||id==='reward'){
   body=svg(at(70,80,seed,'rise')+at(140,58,seed,'rise wait')+at(210,80,seed,'rise later')+(id==='reward'?Array.from({length:10},(_,i)=>at(32+i*24,126,'<circle r="10" stroke="#faf9ef" fill="#99adbd"/><circle r="6" stroke="#546577" fill="none"/>','rise later')).join(''):''))
@@ -33,12 +33,16 @@ function scene(r={},key){
   body=svg(at(140,75,'<circle r="56" stroke="#bf9558" fill="none" stroke-dasharray="2 6" stroke-width="4" class="hand"/><path stroke="#ffe0a4" stroke-width="4" fill="none" class="trace" d="'+(id==='sunSketch'?'M0 -43L33 -10L0 24L-33 -10Z M0 24V44':'M-26 -34V34L26 -34V34Z')+'"/>'))
  }else if(t){
   body=pic(k);
-  if(['thought','lamp','inn','roof'].includes(id))body+='<img class="fly" src="assets/magpie.svg" alt="Sroka z nasionem">';
+  if(['thought','lamp','inn','roof'].includes(id))body+='<img class="fly" src="'+(globalThis.Pictures?.bird||'assets/magpie.svg')+'" alt="Sroka z nasionem">';
   else if(id==='warm')body+=svg(at(140,80,leaf,'rise')+[-1,0,1].map(n=>at(140+n*22,111,'<ellipse rx="9" ry="12" fill="#fff3cd" stroke="#7d5027" stroke-width="2"/>','glint')).join(''));
   else if(r.animation==='memory'||r.action==='past')body+=svg(at(212,76,clock));
   else body+='<i class="focus-fx"></i>';
  }else body=svg(at(140,75,clock));
  return '<figure class="evidence20 '+kind+'"><div class="stage20">'+body+'</div><figcaption>'+label+'</figcaption></figure>'
 }
-return {scene}
+function art(k,spot){
+ const d=Cards[k];
+ return '<div class="detail21"><img alt="'+d.name+'" src="'+(globalThis.Pictures?.['room'+k]||'assets/rooms/'+k+'.jpg')+'">'+d.spots.map(([x,y,n],i)=>spot!=null&&i!==spot?'':'<span data-spot="'+i+'" style="left:'+(x/.7)+'%;top:'+(y/1.2)+'%">'+'ABC'[i]+'</span>').join('')+'</div>'
+}
+return {scene,art}
 })();

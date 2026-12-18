@@ -8,10 +8,17 @@ const roles={
 3:[['Kronikarz','time timeline echo truth'],['Alchemik','identify workshop brew use'],['Runista','bond decode draw learnRune rune']],
 4:[['Chronomanta','time timeline'],['Alchemik','identify workshop brew'],['Medium','truth echo use'],['Runista','bond decode draw learnRune rune']]};
 for(const list of Object.values(roles))for(const r of list)if(typeof r[1]==='string')r[1]=r[1].split(' ');
-const interiors={'01':2,'04':3,'05':5,'09':1,'17':4,'24':9,'28':0,'32':8,'36':6,'40':7,'49':5,'51':11,'55':4,'62':11,'65':5,'71':3,'74':11,'81':12,'97':14,'101':10,'113':14,'117':10,'124':12,'129':15,'140':10,'142':3,'145':7,'158':9,'160':3,'170':12,'174':13,'177':9,'185':9};
+const interiors=root.Cards;
+function access(s,v){
+ const req=story(s).steps.find(x=>x.t===v&&x.card!=null);
+ if(req)return req.need.every(k=>s.evidence.includes(k));
+ const card=interiors[v];if(!card||card.order<=6)return false;
+ return s.evidence.includes({'01':'pair','02':'scale','03':'relay'}[s.mission]);
+}
+const unlocked=s=>Object.keys(interiors).filter(k=>access(s,k)).sort((a,b)=>interiors[a].order-interiors[b].order);
 const common=['connect','rest','report'];
 const powers={
- eye:['Rozpoznanie','Ślady i wnętrza','vision'],
+ eye:['Rozpoznanie','Ślady i przedmioty','vision'],
  past:['Wizja przeszłości','Minione zdarzenia','time'],
  matter:['Magiczna analiza','Właściwości materii','identify'],
  spirit:['Czytanie myśli','Myśli i wspomnienia','echo'],
@@ -89,11 +96,34 @@ function apply(state,p,a,t='',e={}){
  if(a==='connect')v=e.numbers?.map(norm).sort((a,b)=>a-b).join('+');
  if(a==='timeline')v=e.order?.join(',');
  if((powers[a]||a==='use')&&!root.ARData.places[v])return fail('Wskaż obiekt na mapie.','Brak takiego celu');
- const candidates=st.steps.filter(x=>x.t===v&&power(s,x.a)===a);
+ const card=interiors[v],inside=e.spot!=null;
+ if(inside){
+  if(!card||a!=='eye'||!Number.isInteger(e.spot)||!card.spots[e.spot])return fail('Tego miejsca nie ma na karcie.');
+  if(!access(s,v))return fail('Drzwi są zamknięte.','Brak dostępu');
+ }
+ const candidates=st.steps.filter(x=>x.t===v&&power(s,x.a)===a&&(inside?x.card===e.spot:x.card==null));
+ if(inside&&!candidates.length){
+  const [x,y,n]=card.spots[e.spot],key='W'+v+'-'+e.spot;
+  const notes=[
+ ['W worku zostały same zwroty. Na żadnej z kopert nie ma znaku złotolista.','Przegródka Hilarego jest pusta. Z sąsiedniej wystaje wezwanie do zapłaty.','Do drewna przywarła kropla czerwonego laku.'],
+ ['Na etykietach widać same nazwy trucizn. Aptekarka trzyma je daleko od leków.','Suszone liście kruszą się w palcach. Na sznurkach wiszą przepisy na kaszel.','Na desce została odrobina startej kory. Pachnie cynamonem.'],
+ ['W butelkach są próbki oleju do konserwacji odważników.','Z bliska widać, że szalki pokrywa kurz. Iwo zwykle ważył towar na placu.','Z oprawy wysunęła się lniana nić.'],
+ ['Na drabinie wiszą kapcie archiwisty. Zdejmuje je przed wspinaczką.','Każda półka ma swój rok. Najstarsze tomy przewiązano tasiemką.','Ktoś rozlał tu atrament.'],
+ ['W drabinę wciśnięto kartkę z nazwiskiem czytelnika, który wciąż zalega ze zwrotem atlasu.','Na grzbietach ksiąg osiadł pył. Z tej części zbiorów od dawna nikt nie korzystał.','W szczelinie między deskami tkwi stalówka.'],
+ ['Na parapecie dziecko wyrysowało palcem siedem kresek.','Pościel wciąż jest ciepła.','Za parawanem stoi miska chłodnej wody. Na dnie widać mleczny osad.']
+  ];
+  const text=notes[Number(card.code.slice(1))-1]?.[e.spot]||[card.hint,'Pył podnosi się na chwilę. Pod nim nie ma śladu zaklęcia.','W tym miejscu nie zachowało się żadne wspomnienie.'][(e.spot+card.order)%3];
+  const title=card.name+' · '+n;
+  if(s.seen[key])return {state,result:{ok:true,cached:true,title,text,target:v,spot:e.spot,action:a}};
+  s.seen[key]=true;const out=finish(title,text,v);out.result.spot=e.spot;return out;
+ }
+ if(card&&a==='eye'&&!inside&&!candidates.length&&!['01','62'].includes(v)){
+  return {state,result:{ok:true,target:v,action:a,title:card.name,text:access(s,v)?'Masz dostęp do tego miejsca. Karta '+card.name+'.':'Drzwi są zamknięte. Na zewnątrz nie widać niczego niezwykłego.'}};
+ }
  const x=candidates.find(x=>ready(s,x));
  if(!x){
   const old=candidates.findLast(x=>s.evidence.includes(x.id));
-  if(old)return {state,result:{ok:true,cached:true,title:old.q,text:old.text,clues:[],step:old.id,action:a,target:v,animation:old.a,room:a==='eye'?interiors[v]:undefined}};
+  if(old)return {state,result:{ok:true,cached:true,title:old.q,text:old.text,clues:[],step:old.id,action:a,target:v,animation:old.a,spot:e.spot}};
   const place=root.ARData.places[v];
   const echoes={
    '01':'Wskazówki stoją. Kiedy przykładasz ucho do tarczy, słyszysz, jak zegar odmierza twój puls.',
@@ -109,13 +139,9 @@ function apply(state,p,a,t='',e={}){
    '176':'Na krawędzi tarczy widnieje dopisek zegarmistrza. „W dni pochmurne proszę pytać na rynku”.',
    '190':'Na kamieniu widać setki drobnych liter. Z bliska rozpoznajesz pierwsze słowa snów, które mieszkańcy zdążyli już zapomnieć.'
   };
-  if(a==='eye'&&interiors[v]!==undefined&&(!echoes[v]||candidates.length)){
-    const text=['W przegródkach piętrzą się listy. Na ladzie czeka przewiązana sznurkiem paczka.','Z półek patrzą na ciebie dziesiątki szklanych oczu. Pachnie szałwią i spirytusem.','Zęby przekładni zastygły o włos od siebie.','Z bliska widać drobne rysy na krawędzi dzwonu.','Wzdłuż półek stoi drabina. Ktoś zostawił na pulpicie otwartą księgę.','Krzesła wokół stołu stoją puste.','W prasie tkwi jeszcze świeży arkusz.','Pod szkłem nawet zimą pachnie wiosną.','Piana na piwie zastygła tuż nad brzegiem kufla.','Światło wpada przez wysokie okna.','Skrzynie stoją w równych rzędach.','Na biurku połyskuje kryształ.','W alembiku zawisła kropla destylatu.','Za parawanem czeka świeżo posłane łóżko.','Na stole obok wagi leży księga rachunkowa.','Mąka wisi w powietrzu nad żarnami.'][interiors[v]];
-    return {state,result:{ok:true,title:place[0],text,clues:[],target:v,action:a,animation:'inside',room:interiors[v]}};
-  }
   if(a==='eye'&&echoes[v]&&!candidates.length){
-   if(s.seen[v])return {state,result:{ok:true,cached:true,title:place[0],text:echoes[v],clues:[],action:a,target:v,room:interiors[v]}};
-   s.seen[v]=true;const z=finish(place[0]+' · Echo miasta',echoes[v],v,'memory');z.result.room=interiors[v];return z;
+   if(s.seen[v])return {state,result:{ok:true,cached:true,title:place[0],text:echoes[v],clues:[],action:a,target:v}};
+   s.seen[v]=true;const z=finish(place[0]+' · Echo miasta',echoes[v],v,'memory');return z;
   }
   return fail(place?'Na razie nic więcej nie udaje się ustalić.':'Ta wersja nie zgadza się z zebranymi dowodami.',place?place[0]:'Trop się urywa');
  }
@@ -138,19 +164,22 @@ function apply(state,p,a,t='',e={}){
  if(s.pools[p]<cost)return fail('Odpraw rytuał odnowy, żeby odzyskać manę.','Brak many');
  s.pools[p]-=cost;s.evidence.push(x.id);
  const c=chapter(s),next=st.chapters?.[c];
+ const granted=st.steps.find(t=>t.card!=null&&t.need.includes(x.id));
+ const extra=granted?'\n\nKarta '+interiors[granted.t].name:
+ (x.id==={'01':'pair','02':'scale','03':'relay'}[s.mission]?'\n\nStraż wystawiła Gildii przepustkę do miejskich budynków. Możesz teraz badać także pozostałe wnętrza miejskie.':'');
  const message=next&&c!==x.chapter&&next[4]?'\n\n'+next[4]:'';
  if(s.mission==='01'&&x.id==='seed')s.items.push('goldseed');
  if(s.mission==='01'&&x.id==='delivery')s.items=s.items.filter(i=>i!=='goldseed');
- const done=finish(x.q,x.text+message,root.ARData.places[v]?v:'',x.id==='sealed'?'seal':x.a==='use'&&s.mission==='02'?'reveal':({past:'memory',thread:'bond',use:'reveal'})[x.a]||'reveal');
+ const done=finish(x.q,x.text+extra+message,root.ARData.places[v]?v:'',x.id==='sealed'?'seal':x.a==='use'&&s.mission==='02'?'reveal':({past:'memory',thread:'bond',use:'reveal'})[x.a]||'reveal');
  done.result.nextChapter=!!next&&c!==x.chapter;
  done.result.step=x.id;done.result.mission=s.mission;
- if(x.a==='eye')done.result.room=interiors[v];
+ done.result.spot=e.spot;
  if(x.a==='connect')done.result.pair=x.t.split('+');
  if(x.a==='workshop')done.result.samples=e.items;
  if(x.a==='brew')done.result.brew=v;
  if(x.a==='timeline')done.result.sequence=st.order;
  if(x.id==='delivery')done.result.nextChapter=true;return done;
 }
-root.Case={interiors,chapter,deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
+root.Case={interiors,access,unlocked,chapter,deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
 if(typeof module!=='undefined')module.exports=root.Case;
 })(globalThis);

@@ -1,24 +1,32 @@
-# Chrono Detective 0.20.0 | Wroni Bród
+# Chrono Detective 0.25.0 | Wroni Bród
 
 ## Uruchomienie
 
-Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie wyboru sprawy sprawdź numer 0.20.0. Na wszystkich urządzeniach użyj tej samej wersji.
+Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie wyboru sprawy sprawdź numer 0.25.0. Na wszystkich urządzeniach użyj tej samej wersji.
 
-Wersja 0.20.0 ma osobny zapis gry, żeby do nowej Kroniki nie trafiły wpisy z wcześniejszego wydania. Aby dokończyć rozpoczętą sprawę, zachowaj poprzednią wersję pod jej dotychczasowym adresem.
+Wersja 0.25.0 zachowuje zapis z wydania 0.24.0 pod tym samym adresem i w tej samej przeglądarce. Wszystkie urządzenia drużyny powinny korzystać z nowej wersji. Na mapie i kartach wnętrz aparat rozpoznaje ilustracje. Żetony i stanowiska Pracowni działają jak wcześniej.
 
 ## Przygotowanie stołu
 
-Jeśli masz komplet z 0.19.1 lub 0.19.2, wymień tylko arkusz A (Stary Rynek). Na dawnym arkuszu Pracowni pole BADANY odpowiada polu PRÓBKA.
+W zestawach 0.21.0, 0.22.0 i 0.24.0 wymień tylko karty wnętrz. Do wydruku 0.20.0 wystarczy dołożyć talię wnętrz. Do 0.19.1 i 0.19.2 dołóż też nowy arkusz A. Na dawnym arkuszu Pracowni pole BADANY odpowiada polu PRÓBKA.
 
 1. Wydrukuj assets/0200/mapa-a4.pdf na czterech arkuszach A4 w poziomie, w skali 100%. Do samouczka wystarczy arkusz A.
 2. Przytnij arkusze wzdłuż znaczników. U góry ułóż A i B, pod nimi C i D. Sklej arkusze od spodu. Cała mapa ma 570 × 396 mm.
 3. Wydrukuj assets/pracownia-a4.pdf i assets/0200/zetony-przedmioty-a4.pdf. Wytnij sześć żetonów i trzy karty. Karty połóż zakryte. Odkrywaj je zgodnie z poleceniami w grze.
 
+## Karty wnętrz
+
+Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie są cztery karty pionowe i dwie obrócone. Tnij po cienkich zewnętrznych liniach. Gotowa karta ma 70 × 120 mm. Pierwszy arkusz zawiera wszystkie sześć wnętrz potrzebnych w trzech sprawach. Pozostałe pięć arkuszy to miejsca dodatkowe. Każda z 36 kart ma własną ilustrację. Nazwę znajdziesz u góry w czarnej ramce.
+
+- Kiedy w wyniku odkrycia pojawi się nazwa karty, odłóż tę kartę obok mapy. Dostęp jest wspólny dla całej drużyny. Kronika zachowuje nazwę karty.
+- Rozpoznanie na mapie bada tylko to, co widać z ulicy. We wnętrzu skieruj aparat na wyciętą kartę. Trzymaj telefon równolegle do karty. W kadrze powinien być widoczny rysunek wokół celu. Nazwa może pozostać poza kadrem. Naprowadź krąg na interesujący Cię szczegół. Kiedy pojawi się jego nazwa, dotknij ekranu.
+- Bez aparatu w zakładce Magia otwórz Karty wnętrz. Z listy odblokowanych kart wybierz budynek i dotknij szczegółu. Nie trzeba wpisywać numerów. Niewłaściwe miejsce nie zużywa many.
+- Na wszystkich urządzeniach muszą być pliki cards.js, card-features.js i pictures.js z tej wersji. Wgraj całą zawartość ZIP, zachowując katalog assets. Najłatwiej sprawdzić wydanie w nowym katalogu na GitHub Pages.
+
 ## Pierwsze śledztwo
 
 „Zaginiona przesyłka” to sprawa dla uczniów Gildii. W krótkim meldunku znajdziesz punkt wyjścia. To, co wydarzyło się później, trzeba wywnioskować z rysunku, zeznań świadków i śladów magii.
 
-- Rozpoznanie pozwala zajrzeć do budynków. W aparacie przycisk „Pokaż na żywo w AR” odsłania widok wnętrza na tle planszy. W trybie ręcznym ilustracja pojawia się w wyniku.
 - W Aktach znajdziesz pytania bez odpowiedzi. Każde można rozwinąć, żeby przeczytać dodatkową poszlakę. Samodzielnie wybierasz cel i sposób badania.
 - W Kronice zostają odkryte dowody. Przy porządkowaniu zdarzeń na Osi czasu warto porównać je z wpisami w Kronice.
 - Karty A01, A02 i R01 pozostają zakryte do chwili, gdy ich symbole pojawią się w Torbie. Odkrycie kart nie wymaga osobnej akcji.
