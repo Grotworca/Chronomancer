@@ -2,7 +2,7 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const key='chrono-city-hybrid-210',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
+ const key='chrono-city-hybrid-200',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
  const button=(cmd,label,primary=false)=>`<button data-room="${cmd}" class="wide ${primary?'primary':''}">${label}</button>`;
  let pairing=false,seat=0,onlineMode=false,deadline,attempt=0;
  function cancelPending(){

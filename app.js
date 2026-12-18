@@ -33,20 +33,6 @@ function guild(){
  const [name,skill,brief,ids]=ch,steps=ids.split(' ');
  return `<div class="guild"><small>GILDIA GODZIN · ${c+1}/${Case.story(s).chapters.length}</small><b>${name}</b><p>${brief}</p></div>`;
 }
-function cardMenu(){
- const dlg=document.createElement('dialog');dlg.id='cards21';document.body.appendChild(dlg);
- const end=()=>{dlg.close();dlg.remove()};
- dlg.oncancel=end;
- const list=()=>{dlg.innerHTML='<button data-x>Wróć</button><p>Rozpoznanie · Skieruj krąg na szczegół karty. Możesz też zbadać kartę tutaj.</p>'+Case.unlocked(s).map(k=>'<button data-k="'+k+'">'+Cards[k].name+'</button>').join('');dlg.scrollTop=0};
- list();dlg.showModal();let k;
- dlg.onclick=async ev=>{
- const b=ev.target.closest('button,[data-spot]');if(!b)return;
- if(b.hasAttribute('data-x'))return end();
- if(b.hasAttribute('data-list'))return list();
- if(b.dataset.k){k=b.dataset.k;const d=Cards[k];dlg.innerHTML='<button data-list>‹ '+d.name+'</button>'+Vision.art(k)+'<div class="choices21">'+d.spots.map((p,i)=>'<button data-spot="'+i+'">'+'ABC'[i]+' · '+p[2]+'</button>').join('')+'</div><button data-x>Zamknij</button>';dlg.scrollTop=0;return}
- if(b.dataset.spot!=null){end();await execute('eye',k,{spot:+b.dataset.spot});modal='result';render()}
- }
-}
 function grimoire(){
  const deck=Case.deck(s,Room.me),has=k=>s.evidence.includes(k),ready=Case.sealReady(s),tools=[];
  const tiles=deck.map(k=>{
@@ -63,7 +49,7 @@ function grimoire(){
  if(Case.tracks(s).every(t=>!t.left))add('Raport dla Rady','nav:report');
  const leads=Case.tracks(s).flatMap(t=>t.todo);
  const prompt=leads.length===1 ? leads[0][2] : leads.length ? 'Otwarte pytania w Aktach ('+leads.length+')' : '';
- return `<section class="magic">${guild()}<div class="chronoline" ${s.mission==="01"?"hidden":""}>${sealFace(false)}<div><div class="overline">GILDIA GODZIN</div><b>${Case.story(s).title}</b></div></div>${btn(manual?'Włącz aparat':'Wskaż na mapie','manual','wide')}${Case.unlocked(s).length?btn('Karty wnętrz · '+Case.unlocked(s).length,'cards','wide'):''}<div class="charms">${tiles}</div>
+ return `<section class="magic">${guild()}<div class="chronoline" ${s.mission==="01"?"hidden":""}>${sealFace(false)}<div><div class="overline">GILDIA GODZIN</div><b>${Case.story(s).title}</b></div></div>${btn(manual?'Włącz aparat':'Wskaż na mapie','manual','wide')}<div class="charms">${tiles}</div>
  ${tools.length?'<div class="tools">'+tools.join('')+'</div>':''}
  ${prompt?btn('<small>'+(leads.length===1?'Z notatnika':'Gildia Godzin')+'</small>'+esc(prompt),'nav:case','prompt'):''}
  </section>`;
@@ -104,7 +90,7 @@ async function inputAction(a,e={}){
 }
 function camera(opt){if(!can(opt.action||opt.spell||({hunt:'arEcho',token:'use'})[opt.mode]))return;if(manual)return inputAction(opt.action||"use",opt.extra||{});if(opt.mode==='token')opt.fallback=()=>inputAction('use',opt.extra||{});ARMode.open({getState:()=>s,perform:(a,t,e)=>execute(a,t,e)},opt);}
 function ritual(){if(can('rest'))ManaGame.open(async()=>{let r=await execute('rest','',{ritualWon:true});if(!r.ok)Room.notify(r.text)});}
-function missionPage(){return `<section class="mission-home">${sealFace()}<div class="overline">GILDIA GODZIN</div><h1>Chrono Detective</h1><p class="muted">1-4 graczy · 0.25.0</p><p>Nad rzeką zawisła kropla wody. Na rynku piłki błazna zastygły w powietrzu. We Wronim Brodzie czas stanął. Gildia Godzin czeka na twój raport.</p>${btn('Dołącz do drużyny','join','wide')}${btn('Mapa miasta','atlas','wide')}${Object.entries(Stories).map(([id,m])=>`<article class="mission-card"><div class="mission-card-inner"><div class="overline">SPRAWA ${id}</div><h2>${m.title}</h2><p>${m.desc}</p>${btn('Graj','story:'+id,'primary wide')}</div></article>`).join('')}<div class="small-links"><a href="assets/0200/mapa-a4.pdf" target="_blank">Mapa 4 × A4</a><a href="assets/pracownia-a4.pdf" target="_blank">Pracownia</a><a href="assets/0200/zetony-przedmioty-a4.pdf" target="_blank">Żetony i karty</a><a href="assets/wnetrza.pdf" target="_blank">Wnętrza · Tarot</a></div></section>`;}
+function missionPage(){return `<section class="mission-home">${sealFace()}<div class="overline">GILDIA GODZIN</div><h1>Chrono Detective</h1><p class="muted">1-4 graczy · 0.20.0</p><p>Nad rzeką zawisła kropla wody. Na rynku piłki błazna zastygły w powietrzu. We Wronim Brodzie czas stanął. Gildia Godzin czeka na twój raport.</p>${btn('Dołącz do drużyny','join','wide')}${btn('Mapa miasta','atlas','wide')}${Object.entries(Stories).map(([id,m])=>`<article class="mission-card"><div class="mission-card-inner"><div class="overline">SPRAWA ${id}</div><h2>${m.title}</h2><p>${m.desc}</p>${btn('Graj','story:'+id,'primary wide')}</div></article>`).join('')}<div class="small-links"><a href="assets/0200/mapa-a4.pdf" target="_blank">Mapa 4 × A4</a><a href="assets/pracownia-a4.pdf" target="_blank">Pracownia</a><a href="assets/0200/zetony-przedmioty-a4.pdf" target="_blank">Żetony i karty</a></div></section>`;}
 function spellPage(){return grimoire()}
 let slots={};
 function placeName(k){const p=ARData.places[k];return p?p[0]+' · '+p[2]:'Wskaż cel'}
@@ -133,7 +119,7 @@ app.addEventListener('change',e=>{const x=e.target;if(x.id==='recipe'){recipeCho
    const pick=id=>{slots[v]=id;render()};
    if(manual)return Atlas.open(pick);
    return ARMode.open({getState:()=>s},{mode:'spell',action:'select',label:'Wybierz',pick});
-  }if(cmd==='cards')return cardMenu();if(cmd==='atlas')return Atlas.open();if(cmd==='story'){Room.mission=v;return Room.choose()}if(cmd==='manual'){manual=!manual;render();return}
+  }if(cmd==='atlas')return Atlas.open();if(cmd==='story'){Room.mission=v;return Room.choose()}if(cmd==='manual'){manual=!manual;render();return}
 if(crew()){
  if(cmd==='power'&&Case.deck(s,Room.me).includes(v)){
  if(manual)return inputAction(v);

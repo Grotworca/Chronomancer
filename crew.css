@@ -93,8 +93,9 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 .stage20>img:not(.fly){background:white;animation:open20 .45s ease both}
 .duo-art{display:flex;background:white}.duo-art img{flex:1;min-width:0;object-fit:contain}
 .stage20>img.fly{width:34%;height:auto;top:15%;animation:fly20 3s ease-in-out infinite;filter:drop-shadow(0 1px 3px #ffd06d)}
-.evidence20.inside{max-width:min(100%,26dvh,256px)}
-.inside .stage20{aspect-ratio:7/12;background:white}
+.evidence20.inside{max-width:min(100%,32dvh,310px)}
+.inside .stage20{aspect-ratio:1;background:white}
+.room-view{width:100%;height:100%;background:url(assets/rooms.png) no-repeat;background-size:400% 400%;animation:open20 .72s ease-out both}
 .story-result,#ar-result .ar-result-content>p{white-space:pre-line}
 .focus-fx{position:absolute;left:50%;top:50%;width:35%;aspect-ratio:1;border:2px solid #c29957;border-radius:50%;animation:pulse20 2s both}
 .stage20 .hand{animation:spin20 5s linear infinite}
@@ -103,6 +104,7 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 .stage20 .bubble{animation:bubble20 1.9s infinite}.stage20 .swirl{animation:swirl20 1.7s ease-in-out infinite}
 .stage20 .bounce{animation:bounce20 1.8s ease infinite}.stage20 .tumble{animation:tumble20 2.8s ease-in-out infinite}
 .stage20 .wait,.stage20 .b1{animation-delay:.3s}.stage20 .later,.stage20 .b2{animation-delay:.65s}
+@keyframes open20{from{clip-path:circle(0%);opacity:.25}to{clip-path:circle(75%);opacity:1}}
 @keyframes fly20{0%{transform:translate(-120%,40%)}45%{transform:translate(96%,10%)}100%{transform:translate(320%,-20%)}}
 @keyframes spin20{to{transform:rotate(360deg)}}
 @keyframes pulse20{0%{transform:translate(-50%,-50%) scale(1.7);opacity:0}50%{opacity:1}100%{transform:translate(-50%,-50%) scale(.8);opacity:0}}
@@ -113,18 +115,7 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 @keyframes swirl20{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
 @keyframes bounce20{50%{transform:translateY(-81px)}}
 @keyframes tumble20{0%{transform:translate(-75px,9px) rotate(0)}45%{transform:translate(-8px,-54px) rotate(180deg)}90%,100%{transform:translate(36px,39px) rotate(380deg)}}
+#ar-result.room-open .ar-result-content{display:none!important}
+#ar-result.room-open{max-width:290px}
+#ar-result .ar-room-toggle{flex:none;padding:7px;min-height:36px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.stage20 *{animation:none!important}.focus-fx{display:none}}
-.evidence20{display:block!important;width:100%;flex:none;min-width:0;box-sizing:border-box}
-.stage20{display:block;height:auto;min-height:110px}
-.stage20>img:not(.fly){animation:none;opacity:1;clip-path:none}
-.stage20>svg{display:block;max-width:none;max-height:none;z-index:2}
-.detail21{position:relative;width:100%;padding-bottom:171.428571%;overflow:hidden;background:white}
-.detail21 img{position:absolute;width:100%!important;height:100%!important;left:0;top:0;max-width:none!important;max-height:none!important}
-.detail21 span{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:100%;height:7.58%;width:13%;background:#172337;color:white;border:2px solid #fac871;font:bold 16px Georgia;box-shadow:0 0 0 4px #dca64277}
-#cards21{color:#fef5da;background:#171e31;border:1px solid #b9965d;border-radius:14px;width:min(92vw,410px);max-height:90vh;padding:14px;overflow:auto}
-#cards21::backdrop{background:#040919db}
-#cards21 button{width:100%;margin:4px 0}
-#cards21 .detail21{cursor:pointer;width:min(100%,36dvh);margin:auto;padding-bottom:0;aspect-ratio:7/12}
-#cards21 p{margin:8px 0;font-size:15px}
-#cards21 .choices21{display:flex;gap:4px}
-#cards21 .choices21 button{font-size:13px;padding:5px;flex:1}

@@ -155,7 +155,7 @@ const runeSpells={
 const edge=(a,b)=>[a,b].sort((x,y)=>x-y).join('-');
 function patternEdges(pattern){return pattern.paths.flatMap(path=>path.slice(1).map((b,i)=>edge(path[i],b))).sort();}
 function validDrawing(id,edges){const p=drawingPatterns[id];return !!p&&Array.isArray(edges)&&edges.length===patternEdges(p).length&&[...edges].sort().join(',')===patternEdges(p).join(',');}
-const initial=()=>({version:21,mission:'01',tutorial:{stage:0},mana:8,testMana:false,turn:0,rests:0,seen:{},evidence:[],items:[],history:[],runes:[],timeline:[],flags:{},report:null,ending:null});
+const initial=()=>({version:20,mission:'01',tutorial:{stage:0},mana:8,testMana:false,turn:0,rests:0,seen:{},evidence:[],items:[],history:[],runes:[],timeline:[],flags:{},report:null,ending:null});
 root.Game={drawingPatterns,patternEdges,validDrawing,itemNames,physicalItems,recipes,runeSpells,initial};
 if(typeof module!=='undefined')module.exports=root.Game;
 })(globalThis);
