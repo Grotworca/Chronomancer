@@ -31,6 +31,6 @@ for(const st of Object.values(Stories)){
 }
 for(const [n,skill] of [[2,'pulse'],[3,'memory'],[4,'spirit']]){
  let s=session.initial(n,'02'),p=session.owner(s,skill);
- assert.equal(session.apply(s,p,skill,'213').result.text,'„Jak on to robi, że lalka zna słowa?”');
+ assert.equal(session.apply(s,p,skill,'213').result.text,'„Z tego miejsca widzę i lalki, i wszystkie sztuczki kuglarza.”');
 }
 console.log('AR centers and results OK',Object.keys(ARData.targets).length,all)

@@ -3,7 +3,7 @@
 const drawingPatterns={
   "sun": {
     "name": "Odwrócone Słońce",
-    "description": "Narysuj romb. Od dolnego wierzchołka poprowadź krótką kreskę w dół.",
+    "description": "Romb z krótką kreską biegnącą w dół od dolnego wierzchołka.",
     "paths": [
       [
         2,
@@ -42,7 +42,7 @@ const drawingPatterns={
   },
   "seal": {
     "name": "Znak zamknięcia",
-    "description": "Narysuj dwie pionowe kreski. Połącz ich końce na krzyż.",
+    "description": "Dwie pionowe kreski. Ich końce łączą się na krzyż.",
     "paths": [
       [
         0,

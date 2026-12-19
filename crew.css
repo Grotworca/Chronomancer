@@ -266,3 +266,29 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 .stage20>.person36{pointer-events:none;z-index:6}
 @media (prefers-reduced-motion:no-preference){.person36{animation:appear36 .45s ease-out both}}
 @keyframes appear36{from{opacity:0}to{opacity:1}}
+
+/* Reading on a narrow phone */
+.codex .charms .charm:only-child{display:grid;grid-template-columns:44px max-content;gap:2px 6px;min-height:74px;padding:12px;justify-content:center;text-align:left}
+.codex .charm:only-child .sigil{grid-row:1/3;align-self:center;justify-self:center;font-size:30px}
+.codex .charm:only-child b{font-size:20px;align-self:end}
+.codex .charm:only-child small{align-self:start}
+.notes .guild>small{font-size:12px;letter-spacing:.065em}
+.notes .guild>b,.dossier .guild>b{display:block;color:#f5dbad;line-height:1.23;font-size:22px;margin:6px 0 11px;text-wrap:balance}
+.page40,.notes .guild p.page40,.panel .page40,.mission-card p.page40,.ar-result-content .echo40 p.page40,.story-result p.page40{font-size:16px;line-height:1.52;letter-spacing:normal;text-align:left;overflow-wrap:anywhere;white-space:pre-line;text-wrap:pretty;margin:0}
+.page40+.page40,.panel .page40+.page40,.notes .guild .page40+.page40,.mission-card .page40+.page40,.story-result .page40+.page40,.ar-result-content .echo40 .page40+.page40{margin-top:.7em}
+.notes .guild p.voice40,.panel p.voice40,.mission-card p.voice40,.ar-result-content .echo40 p.voice40,.story-result p.voice40{font:17px/1.48 Georgia,serif;border-left:2px solid #c7a466;color:#ffe9bc;padding-left:13px}
+.ending p.page40{max-width:38em;margin-inline:auto}
+.entry>b+.page40,.mission-card .page40+button,.story-result,.ar-result-content .echo40,.mission-card h2+.page40{margin-top:11px}
+.page40.slip40,.entry p.slip40{font-weight:600;color:#f9da99}
+.notes>.guild:not(.decision){padding-bottom:18px}
+.notes .decision button{line-height:1.4;padding-block:12px;text-align:left}
+.clue30 p,.lead p{line-height:1.55;white-space:pre-line}
+.ar-result-content .echo40{padding-bottom:.5rem}
+@media (max-width:440px){.codex .rubric{font-size:22px;margin:10px 0 14px}.notes{margin-top:20px}.notes .guild>b{font-size:21px}}
+.log40>summary{color:#e7ca95;cursor:pointer;margin:12px 0}
+.parallel40 summary{color:#f5dbad}
+.notes .parallel40[open] .page40{color:#e1e8f4;font-size:16px;margin:.7em 0;line-height:1.52}
+.notes .parallel40[open] p.voice40{font:17px/1.48 Georgia,serif;color:#ffe9bc;padding-left:13px;border-left:2px solid #c7a466}
+
+body :is(.notes .guild,.notes .parallel40,.panel,.entry,.ar-result-content .echo40,.story-result) p.page40.source41{color:#a7d6de;font:600 13px/1.35 system-ui,sans-serif;letter-spacing:.025em;margin-bottom:0}
+body :is(.notes .guild,.notes .parallel40,.panel,.entry,.ar-result-content .echo40,.story-result) p.source41+p.voice40{margin-top:.35em}

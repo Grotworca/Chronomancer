@@ -1,12 +1,14 @@
-# Chrono Detective 0.39.0 | Gildia Czasu
+# Chrono Detective 0.41.0 | Gildia Czasu
 
 ## Uruchomienie
 
-Rozpakuj ZIP. Wgraj całą zawartość do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na wszystkich telefonach sprawdź numer 0.39.0. Jeśli wyświetla się starsza wersja, połącz się z internetem, odśwież stronę i otwórz ją ponownie po aktualizacji.
+Rozpakuj ZIP. Wgraj całą zawartość do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na wszystkich telefonach sprawdź numer 0.41.0. Jeśli wyświetla się starsza wersja, połącz się z internetem, odśwież stronę i otwórz ją ponownie po aktualizacji.
+
+Jeśli grasz na wydrukach z wydania 0.39.0 lub 0.40.0, zachowaj cały zestaw. W wydaniu 0.41.0 poprawiono treść spraw, podpowiedzi i obserwacji w soczewce. Nie musisz drukować niczego ponownie.
 
 Jeśli masz już wydanie 0.37.0 lub 0.38.0, wymień cztery arkusze mapy. Zachowaj 36 kart wnętrz, Pracownię i żetony. W pełnym PDF mapa zajmuje strony 1-4, Pracownia i żetony strony 5-6, a wnętrza strony 7-12.
 
-Wybierz „Nowa gra”. Ukończenie „Przesyłki za pokwitowaniem” odblokowuje „Cenę świeżości” i „Pogrzeb pana Erazma”. W tym samym profilu przeglądarki pod tym samym adresem dostęp do odblokowanych spraw pozostaje zachowany. „Kontynuuj” wznawia także śledztwa z 0.37.0 i 0.38.0. Zapis z wcześniejszych wydań wymaga rozpoczęcia sprawy od nowa. Wyczyszczenie danych strony usuwa zapis i odblokowania.
+Wybierz „Nowa gra”. Ukończenie „Przesyłki za pokwitowaniem” odblokowuje „Cenę świeżości” i „Pogrzeb pana Erazma”. W tym samym profilu przeglądarki pod tym samym adresem dostęp do odblokowanych spraw pozostaje zachowany. „Kontynuuj” wznawia także śledztwa z 0.37.0, 0.38.0, 0.39.0 i 0.40.0. Zapis z wcześniejszych wydań wymaga rozpoczęcia sprawy od nowa. Wyczyszczenie danych strony usuwa zapis i odblokowania.
 
 ## Przygotowanie stołu
 
@@ -21,15 +23,15 @@ Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie s�
 - Kiedy w wyniku odkrycia pojawi się nazwa karty, odłóż tę kartę obok mapy. Dostęp jest wspólny dla całej drużyny. Kronika zachowuje nazwę karty.
 - Rozpoznanie na mapie bada tylko to, co widać z ulicy. We wnętrzu skieruj aparat na wyciętą kartę. Trzymaj telefon równolegle do karty. W kadrze powinien być widoczny rysunek wokół celu. Nazwa może pozostać poza kadrem. Naprowadź krąg na interesujący Cię szczegół. Gdy pojawi się właściwa nazwa, dotknij ekranu. W grupie celuj w środek sylwetki. Jeśli cel zmieni się między dotknięciem a oderwaniem palca, czar nie zostanie rzucony.
 - Cele na mapie i kartach, składniki na stole oraz odpowiedzi w raporcie rozpoznaje aparat. Na ekranie pod Księgą czarów znajdziesz Notatnik. Dotknięcie pytania rozwija zapisaną poszlakę.
-- Wgraj całą zawartość ZIP razem z katalogiem assets. Pliki ar-data.js, features.js i pictures.js zawierają współrzędne, wzory rozpoznawania i ilustracje 160 postaci oraz 220 pozostałych celów na mapie. Wszystkie osoby w drużynie muszą korzystać z wersji 0.39.0.
+- Wgraj całą zawartość ZIP razem z katalogiem assets. Pliki ar-data.js, features.js i pictures.js zawierają współrzędne, wzory rozpoznawania i ilustracje 160 postaci oraz 220 pozostałych celów na mapie. Wszystkie osoby w drużynie muszą korzystać z wersji 0.41.0.
 
 ## Pierwsze śledztwo
 
-„Przesyłka za pokwitowaniem” to sprawa dla uczniów Gildii. W meldunku znajdziesz punkt wyjścia. To, co wydarzyło się później, trzeba wywnioskować z rysunku, zeznań świadków i śladów magii.
+„Przesyłka za pokwitowaniem” to sprawa dla uczniów Gildii. Na początku poznasz relację jednego ze świadków. To, co umknęło jego uwadze, odkryjesz na mapie i kartach wnętrz.
 
 - W Aktach znajdziesz pytania bez odpowiedzi. Każde można rozwinąć, żeby przeczytać dodatkową poszlakę. Samodzielnie wybierasz cel i sposób badania.
 - Gdy zbierzesz wystarczająco dużo dowodów, w Notatniku pojawią się trzy możliwe wnioski. Błędna odpowiedź nie kosztuje many.
-- W Kronice zostają odkryte dowody. Przy porządkowaniu zdarzeń na Osi czasu warto porównać je z wpisami w Kronice.
+- Kronika przechowuje dowody i wcześniejsze wpisy z Notatnika. Godziny przy dowodach pomogą ustalić kolejność wydarzeń na Osi czasu.
 - Karty A01, A02 i R01 pozostają zakryte do chwili, gdy ich symbole pojawią się w Torbie. Odkrycie kart nie wymaga osobnej akcji.
 - Gdy zabraknie many, dotknij „+5” i ułóż osiem trójek run. Mag może mieć najwyżej 8 punktów many.
 - W Pracowni pokaż oba żetony i znacznik stanowiska. Esencję echa dodajesz w aplikacji.
@@ -56,7 +58,7 @@ W katalogu z plikiem index.html polecenie node test-city.cjs sprawdza każdą sp
 
 ## Szybki test z wydrukiem
 
-1. Na każdym telefonie sprawdź numer 0.39.0 i pozwól stronie używać aparatu.
+1. Na każdym telefonie sprawdź numer 0.41.0 i pozwól stronie używać aparatu.
 2. Przygotuj arkusz A i wyciętą kartę Poczty. Rozpocznij „Przesyłkę za pokwitowaniem”. W grze drużynowej połącz pozostałe telefony przed rozpoczęciem.
 3. Na rynku znajdź szachownicę. Skieruj Rozpoznanie na stojącego przy niej kupca. Następnie przesuń celownik na siedzącego szachistę. Upewnij się, że obie nazwy i wyniki są różne. Po każdej czynności sprawdź wpis w Kronice drugiej osoby.
 4. Zbadaj skrzynkę pocztową przy Poczcie. Gdy pojawi się nazwa karty, przenieś telefon nad jej ilustrację. Zbadaj pisarza na prawym końcu lady, wózek przy worku i kopertę na ladzie.

@@ -78,7 +78,7 @@ function motion(r,k){
  }else b=orbit('reverse',11,repeat(10,i=>'<g transform="rotate('+36*i+')">'+path('M0 -63L3 -59L0 -55L-3 -59Z','#dfb572')+'</g>'));
  return '<svg class="fx31" viewBox="0 0 280 150" aria-hidden="true">'+b+'</svg>'
 }
-const labels={paper:'Pokwitowania',clock:'Rekonstrukcja',pair:'Pół słońca',delivery:'Trzy nasiona',sealSketch:'Pieczęć zmierzchu',sunSketch:'Znak słońca',learned:'Pieczęć zmierzchu',essence:'Esencja echa',herbTest:'Księżycowe ziele',pureWater:'Czysta rosa',ink:'Atrament prawdy',potion:'Nalewka świtu',collision:'Na placu',report:'Rada Gildii',rest:'Odnowa',signature:'Pierwotny zapis'};
+const labels={paper:'Kwit z Poczty',clock:'Przebieg zdarzeń',pair:'Ślad okucia',delivery:'Dostawa dla szkoły',sealSketch:'Pieczęć zmierzchu',sunSketch:'Znak słońca',learned:'Pieczęć zmierzchu',essence:'Esencja echa',herbTest:'Księżycowe ziele',pureWater:'Czysta rosa',ink:'Atrament prawdy',potion:'Nalewka świtu',collision:'Występ na rynku',report:'Rada Gildii',rest:'Odnowa',signature:'Rejestr wypłat'};
 function scene(r={},key){
  const k=r.target||key,t=ARData.places[k],id=r.step||r.action||'';
  let body='',label=labels[id]||t?.[0]||'Echo magii',kind='ink';

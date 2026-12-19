@@ -2,9 +2,9 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const edition='0390',key='chrono-city-hybrid-390',legacyKey='chrono-city-hybrid-310';
- const earlier=['0380','0370'];
- // 0.37, 0.38 and 0.39 use the same evidence and role IDs. Old storage is
+ const edition='0410',key='chrono-city-hybrid-410',legacyKey='chrono-city-hybrid-310';
+ const earlier=['0400','0390','0380','0370'];
+ // 0.37 through 0.41 use the same evidence and role IDs. Old storage is
  // left intact. New online sessions always require matching map editions.
  function migrate(state){
    state.edition=edition;
@@ -23,24 +23,26 @@ const Room=(()=>{
      results.forEach((entry,i)=>{
        const x=steps.get(state.evidence[i]);
        if(!x||typeof entry.text!=='string')return;
-       const extra=entry.text.match(/\n\n(?:Karta |Straż wystawiła |Gildia |W Pracowni można )[\s\S]*$/);
        entry.title=x.q;
-       entry.text=x.text+(extra?.[0]||'');
+       entry.text=Case.evidenceText({...state,evidence:state.evidence.slice(0,i)},{...state,evidence:state.evidence.slice(0,i+1)},x);
      });
    }
    const seen=Object.keys(state.seen||{});
    if(seen.length===inspections.length)seen.forEach((stamp,i)=>{
-     const [kind,mission,id,action]=stamp.split('/'),entry=inspections[i];
-     if(!kind.startsWith('M')||mission!==state.mission||entry.target!==id)return;
-     const place=ARData.places[id];
-     if(!place)return;
-     entry.title=place[0];
-     // Only update independent, fixed map descriptions. Keep the original
-     // response when it reflected a particular stage of the investigation.
-     if(Case.observation&&!Case.interiors[id]&&!story.steps.some(x=>x.t===id)){
-       entry.text=Case.observation(state,id,action);
-     }
+     const [kind,mission,id,action,idx,open]=stamp.split('/'),entry=inspections[i];
+     if(mission!==state.mission||entry.target!==id)return;
+     const place=ARData.places[id],card=Case.interiors[id],inside=kind.startsWith('W'),spot=inside?Number(idx):undefined;
+     if(!place||(inside&&!card?.spots[spot]))return;
+     entry.title=inside?card.name+' · '+card.spots[spot][2]:place[0];
+     const then=card&&open==='false'?{...state,evidence:[]}:state;
+     entry.text=Case.observation(then,id,action,spot);
    });
+   for(const entry of state.history){
+     if(entry.title==='Raport przyjęty')entry.text='Rada czeka jeszcze na ustalenia pozostałych magów.';
+     if(entry.title==='Raporty się różnią'){entry.title='Rozbieżne zeznania';entry.text='W raportach pojawiły się różne odpowiedzi. Porównajcie je z wpisami w Kronice.';}
+     if(entry.title==='Rada prosi o wyjaśnienia')entry.text='W raporcie coś się nie zgadza. Po porównaniu odpowiedzi z Kroniką możesz złożyć go ponownie.';
+   }
+   if(state.ending){state.ending=story.ending;for(const e of state.history)if(e.title==='Sprawa rozwiązana')e.text=state.ending;}
    return state;
  }
  function read(slot=key){
