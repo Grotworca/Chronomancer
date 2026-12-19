@@ -1,7 +1,58 @@
-const PREFIX='chrono-city:'+self.registration.scope+':';const CACHE=PREFIX+'0350';const ASSETS=['./assets/0200/obj-201.webp','./assets/0200/obj-202.webp','./assets/0200/obj-203.webp','./assets/0200/obj-204.webp','./assets/0200/obj-205.webp','./assets/0200/obj-206.webp','./assets/0200/obj-207.webp','./assets/0200/obj-208.webp','./assets/0200/obj-209.webp','./assets/0200/obj-210.webp','./assets/0200/obj-211.webp','./assets/0200/obj-212.webp','./assets/0200/obj-213.webp','./assets/0200/obj-214.webp','./assets/0200/obj-215.webp','./assets/0200/obj-216.webp','./assets/0200/obj-217.webp','./assets/0200/obj-218.webp','./assets/0200/obj-219.webp','./assets/0200/obj-220.webp','./assets/0200/obj-221.webp','./assets/0200/obj-222.webp','./assets/0200/obj-223.webp','./assets/0200/obj-224.webp','./assets/0200/obj-225.webp','./assets/0200/obj-226.webp','./assets/0200/obj-227.webp','./assets/0200/obj-228.webp','./assets/0200/obj-229.webp','./assets/0200/obj-230.webp','./assets/0200/obj-231.webp','./assets/0200/obj-232.webp','./assets/0200/obj-233.webp','./assets/0200/obj-234.webp','./assets/0200/obj-235.webp','./assets/0200/obj-236.webp','./assets/0200/obj-237.webp','./assets/0200/obj-238.webp','./assets/0200/obj-239.webp','./assets/0200/obj-240.webp','./assets/0200/obj-241.webp','./assets/0200/obj-242.webp','./assets/0200/obj-243.webp','./assets/0200/obj-244.webp','./assets/0200/obj-245.webp','./assets/0200/obj-246.webp','./assets/0200/obj-247.webp','./assets/0200/obj-248.webp','./assets/0200/obj-249.webp','./assets/0200/obj-250.webp','./assets/0200/obj-251.webp','./assets/0200/obj-252.webp','./assets/0200/obj-253.webp','./assets/0200/obj-254.webp','./assets/0200/obj-255.webp','./assets/0200/obj-256.webp','./assets/0200/obj-257.webp','./assets/0200/obj-258.webp','./assets/0200/obj-259.webp','./assets/0200/obj-260.webp','./assets/0200/obj-261.webp','./assets/0200/obj-301.webp','./assets/0200/obj-302.webp','./assets/0200/obj-303.webp','./assets/0200/obj-304.webp','./assets/0200/obj-305.webp','./assets/0200/obj-306.webp','./assets/0200/obj-307.webp','./assets/0200/obj-308.webp','./assets/0200/obj-309.webp','./assets/0200/obj-310.webp','./assets/0200/obj-311.webp','./assets/0200/obj-312.webp','./assets/0200/obj-313.webp','./assets/0200/obj-314.webp','./assets/0200/obj-315.webp','./assets/0200/obj-316.webp','./assets/0200/obj-317.webp','./assets/0200/obj-318.webp','./assets/0200/obj-319.webp','./assets/0200/obj-320.webp','./assets/0200/obj-321.webp','./assets/0200/obj-322.webp','./assets/0200/obj-323.webp','./assets/0200/obj-324.webp','./assets/0200/obj-325.webp','./assets/0200/obj-326.webp','./assets/0200/obj-327.webp','./assets/0200/obj-328.webp','./assets/0200/obj-329.webp','./assets/0200/obj-330.webp','./assets/0200/obj-331.webp','./assets/0200/obj-332.webp','./assets/0200/obj-333.webp','./assets/0200/obj-334.webp','./assets/0200/obj-335.webp','./assets/0200/obj-336.webp','./assets/0200/obj-337.webp','./assets/0200/obj-338.webp','./assets/0200/obj-339.webp','./assets/0200/obj-340.webp','./assets/0200/obj-341.webp','./assets/0200/obj-342.webp','./assets/0200/obj-343.webp','./assets/0200/obj-344.webp','./assets/0200/obj-345.webp','./assets/0200/obj-346.webp','./assets/0200/obj-347.webp','./assets/0200/obj-348.webp','./assets/0200/obj-349.webp','./assets/0200/obj-350.webp','./assets/0200/obj-351.webp','./assets/0200/obj-352.webp','./assets/0200/obj-353.webp','./assets/0200/obj-354.webp','./assets/0200/obj-355.webp','./assets/0200/obj-356.webp','./assets/0200/obj-357.webp','./assets/0200/obj-358.webp','./assets/0200/obj-359.webp','./assets/0200/obj-360.webp','./assets/0200/obj-361.webp','./assets/0200/obj-362.webp','./assets/0200/obj-363.webp','./assets/0200/obj-364.webp','./assets/0200/obj-365.webp','./assets/0200/obj-366.webp','./assets/0200/obj-367.webp','./assets/0200/obj-368.webp','./assets/0200/obj-369.webp','./assets/0200/obj-370.webp','./assets/0200/obj-371.webp','./assets/0200/obj-372.webp','./assets/0200/obj-373.webp','./assets/0200/obj-374.webp','./assets/0200/obj-375.webp','./assets/0200/obj-376.webp','./assets/0200/obj-377.webp','./assets/0200/obj-378.webp','./assets/0200/obj-379.webp','./assets/0200/obj-380.webp','./assets/0200/obj-381.webp','./assets/0200/obj-382.webp','./assets/0200/obj-383.webp','./assets/0200/obj-384.webp','./assets/0200/obj-385.webp','./assets/0200/obj-386.webp','./assets/0200/obj-387.webp','./assets/0200/obj-388.webp','./assets/0200/obj-389.webp','./assets/0200/obj-390.webp','./assets/0200/obj-391.webp','./assets/0200/obj-392.webp','./assets/0200/obj-393.webp','./assets/0200/obj-394.webp','./assets/0200/obj-395.webp','./assets/0200/obj-396.webp','./assets/0200/obj-397.webp','./assets/0200/obj-398.webp','./assets/0200/obj-399.webp','./assets/0200/obj-400.webp','./assets/0200/obj-401.webp','./assets/0200/obj-402.webp','./assets/0200/obj-403.webp','./assets/0200/obj-404.webp','./assets/0200/obj-405.webp','./assets/0200/obj-406.webp','./assets/0200/obj-407.webp','./assets/0200/obj-408.webp','./assets/0200/obj-409.webp','./assets/0200/obj-410.webp','./card-features.js?v=35.0','./cards.js?v=35.0','./pictures.js?v=35.0','./vision.js?v=35.0','./assets/magpie.svg','./peerjs.min.js','./stories.js?v=35.0','./case.js?v=35.0','./jsQR.js','./qrcode.js','./link.js?v=35.0','./room.js?v=35.0','./crew.css?v=35.0','./','./index.html','./style.css?v=35.0','./engine.js?v=35.0','./app.js?v=35.0','./mana-game.js?v=35.0','./ar-data.js?v=35.0','./ar-tracker.js?v=35.0','./ar.js?v=35.0','./ar-worker.js','./ar-worker.js?v=35.0','./natural-tracker.js?v=35.0','./features.js?v=35.0','./assets/pracownia.svg','./assets/pracownia.png','./assets/0200/zetony.png','./assets/0200/zetony-przedmioty.svg','./assets/0200/mapa.svg','./assets/pracownia-a4.pdf','./assets/0200/zetony-przedmioty-a4.pdf','./assets/ar-crystal.png','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/chronos.svg','./assets/0200/mapa.png','./assets/0200/mapa-a4.pdf',...["09", "17", "01", "05", "04", "28", "36", "32", "24", "55", "62", "49", "51", "74", "81", "65", "71", "113", "101", "97", "129", "124", "140", "117", "142", "145", "158", "160", "174", "170", "177", "185", "42", "41", "47", "20", "08", "26", "40", "43", "16", "10", "11", "30", "34", "18", "38", "45", "48", "94", "89", "92", "95", "69", "53", "58", "60", "64", "67", "76", "78", "80", "83", "85", "87", "91", "96", "106", "133", "143", "131", "110", "122", "103", "108", "112", "115", "119", "126", "128", "135", "137", "139", "144", "99", "147", "149", "151", "154", "156", "161", "163", "165", "167", "172", "176", "179", "181", "183", "187", "188", "190", "191", "192", "02", "03", "06", "12", "14", "15", "21", "22", "27", "29", "33", "35", "37", "39", "46", "50", "52", "57", "59", "66", "68", "70", "72", "73", "75", "84", "88", "90", "93", "98", "100", "102", "104", "105", "111", "114", "116", "120", "123", "125", "127", "130", "132", "138", "146", "148", "150", "153", "157", "162", "164", "168", "171", "173", "175", "178", "180", "184", "189", "07", "44", "19", "23", "25", "13", "31", "193"].map(id=>'./assets/0200/obj-'+id+'.webp')];
+const PREFIX='chrono-city:'+self.registration.scope+':';
+const CACHE=PREFIX+'0390';
+importScripts('./ar-data.js?v=39.0');
+const ASSETS=[
+  './card-features.js?v=39.0',
+  './cards.js?v=39.0',
+  './pictures.js?v=39.0',
+  './pictures-rooms.js?v=39.0',
+  './vision.js?v=39.0',
+  './assets/magpie.svg',
+  './peerjs.min.js',
+  './stories.js?v=39.0',
+  './case.js?v=39.0',
+  './jsQR.js',
+  './qrcode.js',
+  './link.js?v=39.0',
+  './room.js?v=39.0',
+  './crew.css?v=39.0',
+  './',
+  './index.html',
+  './style.css?v=39.0',
+  './engine.js?v=39.0',
+  './app.js?v=39.0',
+  './mana-game.js?v=39.0',
+  './ar-data.js?v=39.0',
+  './ar-tracker.js?v=39.0',
+  './ar.js?v=39.0',
+  './ar-worker.js',
+  './ar-worker.js?v=39.0',
+  './natural-tracker.js?v=39.0',
+  './features.js?v=39.0',
+  './assets/pracownia.svg',
+  './assets/pracownia.png',
+  './assets/0200/zetony.png',
+  './assets/0200/zetony-przedmioty.svg',
+  './assets/0200/mapa.svg',
+  './assets/pracownia-a4.pdf',
+  './assets/0200/zetony-przedmioty-a4.pdf',
+  './assets/ar-crystal.png',
+  './manifest.webmanifest',
+  './assets/icon.svg',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/chronos.svg',
+  './assets/0200/mapa.png',
+  './assets/0200/mapa-a4.pdf',
+  ...Object.keys(ARData.targets).map(id=>'./assets/0200/obj-'+id+'.webp')
+];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- await c.addAll(ASSETS.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})));
+ // Keep the number of simultaneous requests low when populating a phone's cache.
+ for(let start=0;start<ASSETS.length;start+=32){
+  const batch=ASSETS.slice(start,start+32);
+  await c.addAll(batch.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})))
+ }
  await self.skipWaiting()
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

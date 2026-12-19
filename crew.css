@@ -78,6 +78,11 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 #atlas>button:disabled{opacity:.45}
 #connectionform button,#reportform button{margin-bottom:10px}
 #ar-status{font-size:14px!important;color:#ffe1a0}
+/* Keep the camera and its centre still when a long card label wraps. */
+@media (max-width:480px) {
+ .ar-screen.ar-v4 .ar-meta{min-height:34px}
+ #ar-status{min-width:0;text-wrap:balance}
+}
 .guild{background:#302921;color:#f5e8d1;border-left:3px solid #d3ac69;padding:10px 14px;margin-bottom:10px;border-radius:4px 12px 12px 4px}
 .guild small{color:#dcb77c;font-size:11px;letter-spacing:1px}
 .guild b{display:block;font: bold 20px Georgia,serif;margin:4px 0}
@@ -154,6 +159,15 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 .choices30 button:disabled{opacity:.45}
 .cases30{padding:18px 12px;text-align:left}.cases30 .mission-card{padding:20px;margin-top:18px}.cases30 h1{font-size:30px}
 .cases30 p,.notes p{line-height:1.55}.cases30 h2,.codex h2{color:#f4dfbb;font:600 22px Georgia,serif}
+.cases30 .edition37{margin:14px 0;padding:13px 15px;border-left:3px solid #e7bd7d;border-radius:4px 11px 11px 4px;background:#282c3a;overflow-wrap:anywhere}
+.edition37 b{font:600 19px/1.3 Georgia,serif;color:#f1d6a5}
+.cases30 .edition37 p,.cases30 .unlock37{font-size:15px;line-height:1.48;color:#dae4ee;text-wrap:pretty}
+.edition37 p{margin:6px 0 0}
+.cases30 .unlock37{margin:15px 4px}
+.cases30 .mission-card h2{line-height:1.24;text-wrap:balance;overflow-wrap:anywhere}
+.cases30 .mission-card p{white-space:pre-line;text-wrap:pretty}
+.game-shell :is(.guild,.entry,.dossier,.ending,.clue30) p{white-space:pre-line;overflow-wrap:anywhere}
+.game-shell :is(.dossier,.ending) h2,.game-shell .guild b{text-wrap:balance;overflow-wrap:anywhere}
 .codex .rubric{display:flex;align-items:center;justify-content:center;gap:12px;margin:17px 0 14px}
 .codex .rubric:before,.codex .rubric:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#b8965b)}
 .codex .rubric:after{transform:rotate(180deg)}
@@ -182,6 +196,47 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 .cases30 .icon-button{background:#172337;border-color:#50617b}
 .codex .charm b{overflow-wrap:anywhere}
 .decision button{margin-top:9px;padding:12px;line-height:1.35;text-align:left;white-space:normal}
+/* When the first spell spans two columns, pair up all remaining spells. */
+.codex .charms .charm:last-child:not(:only-child){grid-column:auto}
+.notes .decision{border-top:1px solid #485b72;padding-top:13px}
+.notes summary,.panel summary{cursor:pointer;line-height:1.45}
+.entry p,.clue30 p,.notes .guild p,.decision button{overflow-wrap:anywhere;text-wrap:pretty}
+.game-shell :is(select,input,textarea){max-width:100%;font-size:16px}
+.game-shell .samples37{list-style:none;padding:0;margin:12px 0;color:#d9e8e2;font-size:15px;line-height:1.55}
+.game-shell .alchemy-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.game-shell .alchemy-fields label{min-width:0;overflow-wrap:anywhere}
+.game-shell .alchemy-fields select{padding-inline:7px}
+@media(max-width:340px){.game-shell .alchemy-fields{grid-template-columns:1fr}}
+.game-shell .wide{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:420px){
+ .game-shell{padding-inline:12px;padding-bottom:calc(102px + env(safe-area-inset-bottom))}
+ .game-shell .game-top{gap:8px;padding:2px 0 12px}
+ .game-top .top-title{min-width:0}
+ .game-top .top-title b{font-size:clamp(17px,5.25vw,21px);line-height:1.18}
+ .game-shell .compact-status{padding:7px 9px;gap:8px}
+ .compact-status .mana-count{gap:5px}
+ .compact-status .ritual-button{min-height:44px;padding-inline:9px;white-space:nowrap}
+ .compact-status .chapter-count{white-space:nowrap}
+ .codex .rubric{margin:12px 0;gap:8px}
+ .codex .charms{gap:8px}
+ .codex .charms .charm{min-width:0;padding:10px 6px}
+ .codex .charm:not(:only-child) b{font-size:clamp(15px,4.35vw,17px)}
+ .codex .charm small{line-height:1.35;overflow-wrap:anywhere}
+ .notes .guild p,.ar-result-content p{line-height:1.48}
+ .notes .clue30{padding-block:0}
+ .notes .clue30>summary{padding:12px 0;min-height:44px}
+ .notes .clue30 p{margin:0 0 13px}
+ .panel .time-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+ .ar-v4 .ar-top h2{font-size:17px}
+ .ar-v4 .ar-top button{min-width:44px;min-height:44px}
+ .ar-v4 .ar-foot{line-height:1.35}
+}
+@media(max-width:340px){
+ .compact-status .mana-dots{display:none}
+ .game-shell .compact-status{gap:6px}
+ .codex .charms .charm .duo{font-size:13px}
+ #lobby{padding-inline:12px}
+}
 .stage20>.fx31{pointer-events:none;z-index:5;filter:drop-shadow(0 0 1px #fff9ec)}
 @keyframes revolve31{to{transform:rotate(360deg)}}
 .flow31{animation:flow31 2s linear infinite}
@@ -204,3 +259,10 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 .inside .room32 span.found27.actor32{width:21%;height:16%;border:1.5px solid #a95009}
 @media(prefers-reduced-motion:no-preference){.inside .room32 .found27{animation:glow32 2s ease-in-out infinite alternate}}
 @keyframes glow32{from{box-shadow:0 0 0 1px #fff,0 0 0 2px #ad6811}to{box-shadow:0 0 0 1px #fff,0 0 0 5px #fbc84c9e}}
+/* 036 */
+.inside .room32 span.found27.actor32{width:11.5%;height:12%;border-width:1px}
+.inside .room32 span.found27.item32{width:12.5%;height:7.3%;border-width:1px}
+.inside .room32 span.found27{box-shadow:0 0 0 1px #ffcf52aa}
+.stage20>.person36{pointer-events:none;z-index:6}
+@media (prefers-reduced-motion:no-preference){.person36{animation:appear36 .45s ease-out both}}
+@keyframes appear36{from{opacity:0}to{opacity:1}}

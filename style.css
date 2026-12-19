@@ -46,3 +46,26 @@
 .ar-v4 #ar-result .result-scene{max-width:min(100%,32dvh);margin:6px auto 10px}
 .ar-v4 #ar-result .scene-scan,.ar-v4 #ar-result .scene-pulse{animation-iteration-count:1;animation-fill-mode:forwards;opacity:0}
 .ar-v4 #ar-result #ar-next{flex:0 0 auto;min-height:44px}
+
+/* The glow follows the same centered, contained map crop as the ink. */
+.evidence20.ink .stage20>img:not(.fly),
+.evidence20.ink .stage20>svg:is(.detail-light39,.person36){
+  object-fit:contain;
+  object-position:50% 50%;
+}
+.evidence20.ink .stage20>svg.detail-light39{
+  pointer-events:none;
+  z-index:1;
+  mix-blend-mode:multiply;
+}
+@media (prefers-reduced-motion:no-preference){
+  .stage20>.detail-light39 ellipse{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:inspect39 1.65s ease-in-out infinite alternate;
+  }
+}
+@keyframes inspect39{
+  from{opacity:.76;transform:scale(.94)}
+  to{opacity:1;transform:scale(1.055)}
+}

@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-require('./cards');require('./ar-data');require('./stories');require('./pictures');global.Game=require('./engine');const c=require('./case')
+require('./cards');require('./ar-data');require('./stories');require('./pictures');require('./pictures-rooms');global.Game=require('./engine');const c=require('./case')
 let n=0
 for(const [k,[x,y]] of Object.entries(ARData.targets)){
  assert(Pictures[k].startsWith('data:image/'))
@@ -22,3 +22,22 @@ for(let [m,a,b] of [['01','27','211'],['02','98','116'],['03','50','222']]){
  assert(c.apply(r.state,0,step.a,b,{}).state.evidence.includes(step.id))
 }
 console.log(n,'points OK')
+// Neighbouring details must be selectable without losing the surroundings.
+require('./vision')
+const ids=Object.keys(ARData.detail39)
+assert.equal(ids.length,185)
+for(const k of ids){
+ const [x,y]=ARData.targets[k]
+ for(const dx of [-8,0,8])for(const dy of [-8,0,8])assert.equal(ARData.pick(x+dx,y+dy),k,k+' '+dx+' '+dy)
+ let results=new Set()
+ for(const m of ['01','02','03']){
+  const s=c.initial(1,m),r=c.apply(s,0,'eye',k).result
+  assert(r.ok&&r.text&&!r.text.includes('undefined'))
+  results.add(r.text)
+  assert.equal(r.text,c.observation(s,k,'eye'),k)
+  const scene=Vision.scene(r,k)
+  assert(scene.includes(Pictures[k])&&scene.includes('detail-light39'),k)
+ }
+ assert.equal(results.size,3,k)
+}
+console.log(ids.length*9,'positions,',ids.length*3,'responses and illustrations OK')

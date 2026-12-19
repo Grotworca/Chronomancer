@@ -8,13 +8,24 @@ function send(dc,msg){
  for(let i=0;i<str.length;i+=12000)dc.send((i+12000>=str.length?'!':'+')+str.slice(i,i+12000));
 }
 const connected=i=>peers.get(i)?.dc?.readyState==='open';
-function drop(i){const old=peers.get(i);peers.delete(i);old?.pc.close()}
+const unconfirmed=()=>({ok:false,title:'Brak potwierdzenia',text:'Sprawdź połączenie z gospodarzem. Zanim spróbujesz ponownie, zajrzyj do Kroniki. Być może trop jest już zapisany.'});
+function drop(i){
+ const old=peers.get(i);peers.delete(i);old?.pc.close();
+ if(i===0){for(const respond of waiting.values())respond(unconfirmed());waiting.clear()}
+}
+// A channel can close between readyState and send. A single departing player
+// must not block delivery to the rest of the team or undo a committed action.
+function dispatch(i,dc,msg){
+ if(peers.get(i)?.dc!==dc)return;
+ try{send(dc,msg)}
+ catch{drop(i);Promise.resolve().then(()=>Room.disconnected(i))}
+}
 function attach(i,pc,dc){
  let buf='';
  if(peers.get(i)?.pc!==pc){dc.close();return}
  peers.get(i).dc=dc;
- dc.onopen=()=>{if(peers.get(i)?.dc!==dc)return;if(Room.host)send(dc,{state:Room.state,seat:i});Room.status()};
- dc.onclose=()=>{if(peers.get(i)?.dc===dc)Room.status()};
+ dc.onopen=()=>{if(peers.get(i)?.dc!==dc)return;if(Room.host)dispatch(i,dc,{state:Room.state,seat:i});Room.status()};
+ dc.onclose=()=>{if(peers.get(i)?.dc===dc){drop(i);Room.disconnected(i)}};
  dc.onmessage=ev=>{
   if(peers.get(i)?.dc!==dc||typeof ev.data!=='string')return;
   buf+=ev.data.slice(1);if(buf.length>2000000){dc.close();return}
@@ -25,20 +36,20 @@ function attach(i,pc,dc){
    if(Room.host){
     if(!Number.isInteger(m.id)||!Room.state.started||!Case.can(Room.state,i,m.a))throw Error();
     const result=Room.commit(i,m.a,m.t,m.e);
-    send(dc,{id:m.id,result});
+    dispatch(i,dc,{id:m.id,result});
    }else if(m.state&&m.seat===Room.me){
     Room.receive(m.state,m.note);
    }else if(waiting.has(m.id)){waiting.get(m.id)(m.result);waiting.delete(m.id)}
-  }catch{if(Room.host)send(dc,{id:m?.id,result:{ok:false,title:'Błąd',text:'Nieprawidłowa akcja'}})}
+  }catch{if(Room.host)dispatch(i,dc,{id:m?.id,result:{ok:false,title:'Błąd',text:'Nieprawidłowa akcja'}})}
  };
 }
-function broadcast(note){for(const [i,v] of peers)if(connected(i))send(v.dc,{state:Room.state,seat:i,note})}
+function broadcast(note){for(const [i,v] of peers)if(connected(i))dispatch(i,v.dc,{state:Room.state,seat:i,note})}
 function ask(a,t,e){
  return new Promise(resolve=>{
-  const id=++seq,fail=()=>{waiting.delete(id);resolve({ok:false,title:'Brak potwierdzenia',text:'Sprawdź połączenie z gospodarzem. Zanim spróbujesz ponownie, zajrzyj do Kroniki. Być może trop jest już zapisany.'})};
+  const id=++seq,fail=()=>{waiting.delete(id);resolve(unconfirmed())};
   if(!connected(0))return fail();
   const timer=setTimeout(fail,9000);waiting.set(id,r=>{clearTimeout(timer);resolve(r)});
-  try{send(peers.get(0).dc,{id,a,t,e})}catch{clearTimeout(timer);fail()}
+  dispatch(0,peers.get(0).dc,{id,a,t,e});
  });
 }
 async function encode(obj){
@@ -51,6 +62,7 @@ async function decode(str){
 }
 async function pair(i,code,online=false){
  const incoming=code?await decode(code.trim()):null;
+ if(incoming&&incoming.edition!=='0390')throw Error('Różne wersje gry. Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.');
  if(incoming?.type==='answer'){
   const v=peers.get(i);
   if(!Room.host||!v||incoming.key!==v.key||!!incoming.online!==v.online)throw Error('To odpowiedź na inne zaproszenie.');
@@ -76,7 +88,7 @@ async function pair(i,code,online=false){
  if(peers.get(i)?.pc!==pc)throw Error('Próba anulowana.');
  const {type,sdp}=pc.localDescription;
  if(!sdp.includes('a=candidate:'))throw Error('Brak lokalnego adresu. Zezwól na kamerę i dostęp do sieci lokalnej, potem ponów próbę.');
- return encode({type,sdp,key,online,seat:incoming?.seat||i});
+ return encode({type,sdp,key,online,seat:incoming?.seat||i,edition:'0390'});
 }
 function stop(){scanID++;stream?.getTracks().forEach(t=>t.stop());stream=null}
 async function scan(video,cb){
@@ -122,7 +134,7 @@ function quick(i,recipient,ready,fail){
   const closed=()=>{
    if(!live())return;
    if(dc.readyState==='connecting')return failed();
-   dc.readyState='closed';drop(i);Room.status();
+   dc.readyState='closed';drop(i);Room.disconnected(i);
   };
   c.on('close',closed);c.on('error',closed);
  }

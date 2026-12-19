@@ -1,6 +1,28 @@
 globalThis.Vision=(()=>{
 const file=k=>globalThis.Pictures?.[k]||'assets/0200/obj-'+k+'.webp';
 const pic=k=>'<img alt="" src="'+file(k)+'">';
+// Map shots are 384 × 324 pixels at twice the map resolution. At the edges
+// the crop stops moving before the subject reaches the middle of the image.
+function cropPoint(k){
+ const [x,y]=ARData.targets[k];
+ const start=(value,size,bound)=>Math.round(2*Math.max(0,Math.min(bound-size,value-size/2)))/2;
+ return [x-start(x,192,ARData.width),y-start(y,162,ARData.height)];
+}
+let lightId=0;
+function detailLight(k){
+ const radii=ARData.detail39?.[k];
+ if(!radii||ARData.places[k]?.[1])return '';
+ const [cx,cy]=cropPoint(k),[rx,ry]=radii,paint='amber39-'+(++lightId);
+ return `<svg class="detail-light39" aria-hidden="true" focusable="false" viewBox="0 0 192 162" preserveAspectRatio="xMidYMid meet">
+  <defs><radialGradient id="${paint}">
+   <stop stop-color="#ffd353" stop-opacity=".66"/>
+   <stop offset=".48" stop-color="#ffb02c" stop-opacity=".56"/>
+   <stop offset=".74" stop-color="#ff9e14" stop-opacity=".32"/>
+   <stop offset="1" stop-color="#ffac27" stop-opacity="0"/>
+  </radialGradient></defs>
+  <ellipse cx="${cx}" cy="${cy}" rx="${rx*1.25}" ry="${ry*1.25}" fill="url(#${paint})"/>
+ </svg>`;
+}
 const seed='<path fill="#f3bd51" stroke="#57320f" stroke-width="2" d="M0 -16Q-24 8 0 15Q24 8 0 -16Z"/><path d="M-5 7Q-7 1 0 -8" fill="none" stroke="#fff4b1" stroke-width="3"/>';
 const leaf='<path d="M0 13Q-4 -5 5 -19 M2 0Q-16 0 -17 -16Q-2 -15 2 0 M2 -5Q4 -24 22 -22Q18 -6 2 -5" fill="#87c484" stroke="#224331" stroke-width="2"/>';
 const vial='<path d="M-8 -31H8V-8Q38 21 7 28H-7Q-38 21 -8 -8Z" fill="#d2f3ff" stroke="#fef3cf" stroke-width="3"/><path d="M-14 3Q-24 21 0 25Q24 21 14 3Z" fill="#ee9c3c"/><path d="M-11 -29H11" stroke="#b87741" stroke-width="8"/>';
@@ -16,7 +38,15 @@ function motion(r,k){
  const orbit=(a,s,body)=>'<g transform="translate(140 75)"><g style="animation:revolve31 '+s+'s linear infinite '+a+'">'+body+'</g></g>';
  const flow=d=>'<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-dasharray="6 7" stroke-width="2.6" class="flow31"/>';
  let b='';
- if(id==='rook'){
+ if(id==='hoop'){
+  b=flow('M20 110Q74 22 107 102T184 95T265 67').replace(ink,'#af701d')+at(53,76,'<circle r="23" fill="none" stroke="#a86419" stroke-width="4" stroke-dasharray="64 3" class="hand"/>')+at(80,45,parcel,'tumble');
+ }else if(id==='stamp'){
+  b=at(48,76,'<circle r="32" fill="#e2c491" stroke="#745330" stroke-width="2"/>'+path('M0 -22V18M-17 18H17M-21 -12H21M-16 -12L-25 5H-7ZM16 -12L7 5H25Z M-25 5Q-16 20 -7 5M7 5Q16 20 25 5','#4d271b',2)+path('M-16 10L-12 15','#e2c491',5),'rise')+flow('M17 112Q42 124 90 106');
+ }else if(id==='volumes'){
+  b=repeat(3,i=>at(48,52+19*i,'<rect x="-24" y="-8" width="48" height="16" rx="3" fill="#f3deb3" stroke="#764926" stroke-width="2"/>'+path('M-15 -6V6M-11 -6V6M14 -6V6','#8c461b',2),['rise','rise wait','rise later'][i]));
+ }else if(id==='linen'){
+  b=at(49,83,path('M-16 -55V49M14 -55V49M-16 -43H14M-16 -21H14M-16 1H14M-16 23H14','#845121',5)+'<rect x="7" y="13" width="17" height="36" rx="3" stroke="#432e2c" fill="#ffffec"/>'+repeat(6,i=>'<path d="M'+(i%2?7:15)+' '+(13+i*6)+'h9v6h-9Z" fill="#875153"/>'),'rise');
+ }else if(id==='rook'){
   b=at(67,82,'<g class="rise"><path d="M-19 18L-12 0V-12H-17V-24H-10V-18H-4V-24H4V-18H10V-24H17V-12H12V0L19 18Z" fill="#453625" stroke="#f8d781" stroke-width="2"/></g>')+flow('M96 84Q140 50 177 81')+at(209,80,'<path d="M-22 -15H22V15H-22Z M-22 -15L0 2L22 -15" fill="#fff5d5" stroke="#4e3620" stroke-width="2"/>','glint')+at(210,85,leaf);
  }else if(id==='accounts'){
   b=repeat(3,j=>path('M18 '+(42+31*j)+'h76','#785430',3)+repeat(4,i=>'<circle class="glint" cx="'+(29+16*i)+'" cy="'+(42+j*31)+'" r="6" fill="#d0a557" stroke="#433629"/>'))+at(216,76,clock);
@@ -26,8 +56,11 @@ function motion(r,k){
   if(r.mission==='01')b=flow('M22 104Q66 115 93 93T145 89T205 107T276 83');
   else if(r.mission==='02')b=at(67,69,clock)+path('M42 114H95M185 114H238')+at(213,69,clock);
   else b=repeat(3,i=>'<g transform="translate(0 '+(99+i*9)+')">'+flow('M8 0H44l10 -6 8 13 10 -24 9 23 10 -6H154l10 -6 8 13 10 -24 9 23 10 -6H272')+'</g>');
- }else if(['lungs','pond','secret'].includes(id)&&r.mission==='02'){
-  b=repeat(7,i=>'<g transform="translate('+(i*32+45)+' 17)"><path class="rain31" style="animation-delay:-'+i*.39+'s" d="M0 0Q-10 14 0 15Q10 14 0 0" fill="#318bbd"/></g>');
+ }else if(['lungs','pond','secret','scale','debt'].includes(id)&&r.mission==='02'){
+  const petal='<path d="M0 0Q-10 -12 0 -21Q10 -12 0 0" fill="#fff6da" stroke="#426566" stroke-width="1.5"/>';
+  b=at(56,76,clock)+at(214,80,repeat(8,i=>'<g transform="rotate('+45*i+')">'+petal+'</g>')+'<circle r="5" fill="#ffb437"/>','glint')+flow('M94 76Q135 57 192 80');
+ }else if(['diary','footprint','post'].includes(id)&&r.mission==='01'){
+  b=at(54,73,'<rect x="-32" y="-35" width="64" height="68" rx="3" fill="#fff4d8" stroke="#96653b" stroke-width="2"/>'+path('M-22 -23H21M-22 -17H12M-22 23H23','#a67b45',2)+path('M0 13L-16 -5M0 13V-9M0 13L16 -5','#472942',3),'rise');
  }else if(['bell','tune','voice','relay','gate','tear','master'].includes(id)&&r.mission==='03'){
   b=repeat(26,i=>'<rect class="sound31" style="animation-delay:-'+i*.127+'s" x="'+(12+i*10)+'" y="104" width="4" height="31" rx="2" fill="#644097"/>');
  }else if(mode==='deduce'){
@@ -45,7 +78,7 @@ function motion(r,k){
  }else b=orbit('reverse',11,repeat(10,i=>'<g transform="rotate('+36*i+')">'+path('M0 -63L3 -59L0 -55L-3 -59Z','#dfb572')+'</g>'));
  return '<svg class="fx31" viewBox="0 0 280 150" aria-hidden="true">'+b+'</svg>'
 }
-const labels={paper:'Pokwitowania',clock:'Rekonstrukcja',pair:'Narożnik L7',delivery:'Trzy nasiona',sealSketch:'Pieczęć zmierzchu',sunSketch:'Znak słońca',learned:'Pieczęć zmierzchu',essence:'Esencja echa',herbTest:'Księżycowe ziele',pureWater:'Czysta rosa',ink:'Atrament prawdy',potion:'Nalewka świtu',collision:'Na placu',report:'Rada Gildii',rest:'Odnowa',signature:'Pierwotny zapis'};
+const labels={paper:'Pokwitowania',clock:'Rekonstrukcja',pair:'Pół słońca',delivery:'Trzy nasiona',sealSketch:'Pieczęć zmierzchu',sunSketch:'Znak słońca',learned:'Pieczęć zmierzchu',essence:'Esencja echa',herbTest:'Księżycowe ziele',pureWater:'Czysta rosa',ink:'Atrament prawdy',potion:'Nalewka świtu',collision:'Na placu',report:'Rada Gildii',rest:'Odnowa',signature:'Pierwotny zapis'};
 function scene(r={},key){
  const k=r.target||key,t=ARData.places[k],id=r.step||r.action||'';
  let body='',label=labels[id]||t?.[0]||'Echo magii',kind='ink';
@@ -68,22 +101,30 @@ function scene(r={},key){
   const sample=id==='herbTest'?leaf:id==='pureWater'?'<path d="M0 -25Q-31 16 0 19Q31 16 0 -25Z" fill="#84cbff"/>':'<path d="M-16 13L-3 -26L19 7Z" fill="#ecf7fa" stroke="#88ceff"/>';
   body=svg(at(55,75,sample,'glint')+'<path d="M72 74H225" stroke="#f3cd81" stroke-width="3" stroke-dasharray="5 6" class="trace"/>'+at(140,75,gem,'glint')+at(227,75,vial,'rise'))
  }else if(r.brew||id==='potion'||id==='ink'||id==='seed'||id==='saved'||id==='signature'){
-  body=(t?pic(k):'')+svg(at(140,75,vial,'swirl')+[0,1,2].map((n)=>at(127+n*13,57,id==='seed'?seed:'<circle r="5" fill="#f3ca67"/>','bubble b'+n)).join('')+(id==='seed'?at(140,79,seed,'rise later'):''));
+  const light=t?detailLight(k):'',cx=light?(cropPoint(k)[0]>=96?53:227):140;
+  body=(t?pic(k)+light:'')+svg(at(cx,75,vial,'swirl')+[0,1,2].map((n)=>at(cx-13+n*13,57,id==='seed'?seed:'<circle r="5" fill="#f3ca67"/>','bubble b'+n)).join('')+(id==='seed'?at(cx,79,seed,'rise later'):''));
  }else if(id==='sunSketch'||id==='sealSketch'||id==='learned'||id==='sealed'||id==='report'||id==='rest'){
   body=svg(at(140,75,'<circle r="56" stroke="#bf9558" fill="none" stroke-dasharray="2 6" stroke-width="4" class="hand"/><path stroke="#ffe0a4" stroke-width="4" fill="none" class="trace" d="'+(id==='sunSketch'?'M0 -43L33 -10L0 24L-33 -10Z M0 24V44':'M-26 -34V34L26 -34V34Z')+'"/>'))
  }else if(t){
-  body=pic(k);
+  const light=detailLight(k);
+  body=pic(k)+light;
   if(['thought','lamp','inn','roof'].includes(id))body+='<img class="fly" src="'+(globalThis.Pictures?.bird||'assets/magpie.svg')+'" alt="Sroka z nasionem">';
   else if(id==='warm')body+=svg(at(140,80,leaf,'rise')+[-1,0,1].map(n=>at(140+n*22,111,'<ellipse rx="9" ry="12" fill="#fff3cd" stroke="#7d5027" stroke-width="2"/>','glint')).join(''));
   else if(r.animation==='memory'||r.action==='past')body+=svg(at(212,76,clock));
-  else body+='<i class="focus-fx"></i>';
+  else if(!t[1]&&!light)body+='<i class="focus-fx"></i>';
  }else body=svg(at(140,75,clock));
- if(r.ok&&r.spot==null)body+=motion(r,k);
+ if(r.ok&&r.spot==null){
+  body+=motion(r,k);
+  if(t?.[1]&&!r.pair&&!r.sequence&&!['collision','delivery','reward','report','rest'].includes(id)){
+   const [u,v]=cropPoint(k);
+   body+='<svg aria-hidden="true" class="person36" viewBox="0 0 192 162" preserveAspectRatio="xMidYMid meet"><ellipse cx="'+u+'" cy="'+v+'" rx="16.2" ry="30.24" fill="none" stroke="#784106" stroke-width="1.836"/><ellipse cx="'+u+'" cy="'+v+'" rx="17.82" ry="31.86" fill="none" stroke="#fdd864" stroke-width="1.62"/></svg>';
+  }
+ }
  return '<figure class="evidence20 '+kind+'"><div class="stage20">'+body+'</div><figcaption>'+label+'</figcaption></figure>'
 }
 function art(k,spot){
  const d=Cards[k];
- return '<div class="detail21"><img alt="'+d.name+'" src="'+(globalThis.Pictures?.['room'+k]||'assets/rooms/'+k+'.jpg')+'">'+d.spots.map(([x,y,n],i)=>spot!=null&&i!==spot?'':'<span class="'+(spot!=null?'found27 '+(i>=3&&i<d.spots.length-1?'actor32':'item32'):'')+'" data-spot="'+i+'" style="left:'+(x/.7)+'%;top:'+(y/1.2)+'%">'+'ABCDEFGHI'[i]+'</span>').join('')+'</div>'
+ return '<div class="detail21"><img alt="'+d.name+'" src="'+(globalThis.Pictures?.['room'+k]||'assets/rooms/'+k+'.jpg')+'">'+d.spots.map(([x,y,n],i)=>spot!=null&&i!==spot?'':'<span class="'+(spot!=null?'found27 '+(i>=3&&i<d.spots.length-2?'actor32':'item32'):'')+'" data-spot="'+i+'" style="left:'+(x/.7)+'%;top:'+(y/1.2)+'%">'+String.fromCharCode(65+i)+'</span>').join('')+'</div>'
 }
 return {scene,art}
 })();

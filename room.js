@@ -2,7 +2,61 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const key='chrono-city-hybrid-310',read=(slot=key)=>{try{return JSON.parse(localStorage.getItem(slot))}catch{return null}};
+ const edition='0390',key='chrono-city-hybrid-390',legacyKey='chrono-city-hybrid-310';
+ const earlier=['0380','0370'];
+ // 0.37, 0.38 and 0.39 use the same evidence and role IDs. Old storage is
+ // left intact. New online sessions always require matching map editions.
+ function migrate(state){
+   state.edition=edition;
+   const story=Stories[state.mission];
+   if(!story||!Array.isArray(state.evidence)||!Array.isArray(state.history))return state;
+   // Old logs show the newest event first. Each evidence title is a question.
+   // The separate "seen" keys identify off-story inspections and their spells.
+   const results=[],inspections=[];
+   for(const entry of state.history.slice().reverse()){
+     if(!entry||typeof entry.title!=='string')continue;
+     if(entry.title.endsWith('?'))results.push(entry);
+     else if(entry.target)inspections.push(entry);
+   }
+   if(results.length===state.evidence.length){
+     const steps=new Map(story.steps.map(x=>[x.id,x]));
+     results.forEach((entry,i)=>{
+       const x=steps.get(state.evidence[i]);
+       if(!x||typeof entry.text!=='string')return;
+       const extra=entry.text.match(/\n\n(?:Karta |Straż wystawiła |Gildia |W Pracowni można )[\s\S]*$/);
+       entry.title=x.q;
+       entry.text=x.text+(extra?.[0]||'');
+     });
+   }
+   const seen=Object.keys(state.seen||{});
+   if(seen.length===inspections.length)seen.forEach((stamp,i)=>{
+     const [kind,mission,id,action]=stamp.split('/'),entry=inspections[i];
+     if(!kind.startsWith('M')||mission!==state.mission||entry.target!==id)return;
+     const place=ARData.places[id];
+     if(!place)return;
+     entry.title=place[0];
+     // Only update independent, fixed map descriptions. Keep the original
+     // response when it reflected a particular stage of the investigation.
+     if(Case.observation&&!Case.interiors[id]&&!story.steps.some(x=>x.t===id)){
+       entry.text=Case.observation(state,id,action);
+     }
+   });
+   return state;
+ }
+ function read(slot=key){
+   try{
+     const current=localStorage.getItem(slot);
+     if(current!=null||!slot.startsWith(key))return JSON.parse(current);
+     for(const old of earlier){
+       const raw=localStorage.getItem('chrono-city-hybrid-'+old.slice(1)+slot.slice(key.length));
+       if(raw==null)continue;
+       const value=JSON.parse(raw);
+       if(earlier.includes(value?.edition))return migrate(value);
+       if(typeof value==='string'||typeof value==='boolean')return value;
+     }
+   }catch{}
+   return null;
+ }
  const button=(cmd,label,primary=false)=>`<button data-room="${cmd}" class="wide ${primary?'primary':''}">${label}</button>`;
  let pairing=false,seat=0,onlineMode=false,deadline,attempt=0;
  function cancelPending(){
@@ -19,22 +73,41 @@ const Room=(()=>{
   let n=document.getElementById('notice');if(!n){n=document.createElement('div');n.id='notice';document.body.append(n)}
   n.textContent=msg;n.hidden=false;clearTimeout(n.timer);n.timer=setTimeout(()=>n.hidden=true,4200);
  }
- function save(){mark(R.state);try{localStorage.setItem(lastSlot,JSON.stringify(R.host?"host":"guest"));localStorage.setItem(R.host?key:key+'-guest',JSON.stringify(R.state))}catch{notify('Nie udało się zapisać gry na tym urządzeniu.')}}
+ function save(){R.state.edition=edition;mark(R.state);try{localStorage.setItem(lastSlot,JSON.stringify(R.host?"host":"guest"));localStorage.setItem(R.host?key:key+'-guest',JSON.stringify(R.state))}catch{notify('Nie udało się zapisać gry na tym urządzeniu.')}}
  function panel(html){box.hidden=false;box.innerHTML='<section><div class="overline">CHRONO DETECTIVE</div>'+html+'<p id="pairError" role="alert"></p></section>';box.scrollTop=0}
  const cleared=key+'-completed',lastSlot=key+'-last';
  function mark(state){
    if(state?.ending&&state.mission==='01')try{localStorage.setItem(cleared,'true')}catch{}
  }
- function unlocked(){return !!read('chrono-city-hybrid-210-completed')||!!read(cleared)||[read(),read(key+'-guest')].some(s=>s?.mission==='01'&&s.ending)}
+ // Read only access flags from older editions. The same evidence ID may now
+ // describe a different event, so old states never enter this edition's game.
+ function legacy(){
+   return [read(legacyKey),read(legacyKey+'-guest')].filter(Boolean)
+ }
+ function unlocked(){
+   if(read(cleared)||read(legacyKey+'-completed')||read('chrono-city-hybrid-210-completed'))return true;
+   const finished=s=>s?.mission==='01'&&s.ending;
+   return [read(),read(key+'-guest')].some(finished)||
+     legacy().some(s=>finished(s)||s.started&&['02','03'].includes(s.mission))
+ }
+ function compatible(st){
+   return !!(st?.edition===edition&&st.started&&!st.ending&&Stories[st.mission]&&
+     Case.roles[st.count]&&Array.isArray(st.pools)&&st.pools.length===st.count&&
+     Array.isArray(st.history)&&Array.isArray(st.evidence))
+ }
  function latest(){
    const guest=read(lastSlot)==='guest';
+   let played=false;
    for(const g of [guest,!guest]){
      const st=read(key+(g?'-guest':''));
-     if(st?.started&&!st.ending&&st.pools)return {st,g};
+     if(compatible(st))return {st,g};
+     if(st?.started&&st.edition===edition)played=true;
    }
+   if(!played&&legacy().some(st=>st.started&&!st.ending))return {legacy:true};
  }
  function resume(){
    const item=latest();if(!item)return;
+   if(item.legacy)return R.newEdition?.();
    if(item.g)return join();
    R.state=item.st;R.host=true;R.me=0;R.local=R.state.count===1;R.mission=R.state.mission;
    if(R.local)enter();else roster()
@@ -57,7 +130,7 @@ const Room=(()=>{
   panel('<h2>Przygotowuję kod QR…</h2>'+button('roster','Drużyna'));
   try{Link.quick(i,null,id=>{
    if(token!==attempt)return;
-   const url=new URL(location.href);url.search='';url.hash='join='+i+'.'+id;
+   const url=new URL(location.href);url.search='';url.hash='join='+i+'.'+id+'.'+edition;
    const qr=qrcode(0,'M');qr.addData(url.href);qr.make();
    panel('<h2>'+name(i)+'</h2><p>Gracz '+(i+1)+' z '+R.state.count+' · Zeskanuj kod aparatem drugiego telefonu i otwórz link.</p>'+
     qr.createSvgTag({cellSize:6,margin:24,scalable:true})+
@@ -65,8 +138,14 @@ const Room=(()=>{
   },fail)}catch{fail()}
  }
  function follow(code){
-  const found=/^#join=([1-3])\.(cd-[0-9a-f]{32})$/.exec(code);
+  const found=/^#join=([1-3])\.(cd-[0-9a-f]{32})(?:\.(\d{4}))?$/.exec(code);
   if(!found)return false;
+  // Every member of the party needs the same city map.
+  if(found[3]!==edition){
+   cancelPending();pairing=false;
+   panel('<h2>Różne wersje gry</h2><p>Odświeżcie grę na obu telefonach. Gdy numery wersji będą takie same, wygenerujcie nowy kod.</p>'+button('exit','Wróć do menu'));
+   return true;
+  }
   cancelPending();const token=attempt;
   R.host=R.local=false;R.me=Number(found[1]);seat=0;pairing=true;fast=true;
   const fail=()=>{
@@ -121,6 +200,15 @@ const Room=(()=>{
    deadline=setTimeout(()=>{if(id===attempt)fallback('Drugi telefon nie odpowiedział w ciągu 10 sekund.')},10000);
   }
  }
+ function disconnected(i){
+  if(Link.connected(i))return;
+  if(pairing&&seat===i){
+   if(R.host)return fallback('Połączenie przerwano. Przygotuj nowy kod dla tego gracza.');
+   cancelPending();pairing=false;fast=false;
+   return panel('<h2>Połączenie przerwane</h2><p>Poproś gospodarza o nowy kod dla swojej roli.</p>'+button('again','Skanuj nowy kod',true)+button('exit','Wróć do menu'));
+  }
+  status();
+ }
  function status(){
   if(!R.state)return;
   if(R.host&&fast&&pairing&&Link.connected(seat)){
@@ -136,6 +224,10 @@ const Room=(()=>{
  }
  function online(){return R.local?R.state.count:R.host?Case.roles[R.state.count].filter((_,i)=>!i||Link.connected(i)).length:Link.connected(0)?2:1}
  function receive(state,note){
+  if(state?.edition!==edition){
+   pairing=false;fast=false;Link.drop(0);
+   return panel('<h2>Różne wersje gry</h2><p>Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.</p>'+button('exit','Wróć do menu'));
+  }
   pairing=false;fast=false;R.state=state;if(state.started)save();
   if(!state.started)return panel('<h2>'+name(R.me)+'</h2><p>Połączono. Gospodarz rozpocznie grę, gdy drużyna będzie gotowa.</p>'+button('exit','Opuść'));
   if(!box.hidden)enter();else R.refresh?.();
@@ -162,11 +254,18 @@ const Room=(()=>{
    if(a==='exit')location.reload();
    if(['local','host','manual','resume','guest'].includes(a)){
     const old=read();if(a!=='resume'&&old?.turn&&!old.ending&&!confirm('Zastąpić poprzedni zapis drużyny?'))return;
-    R.state=a==='resume'?old:a==='guest'?read(key+'-guest'):Case.initial(i,R.mission);R.host=true;R.me=0;
+    if(a==='resume'||a==='guest'){
+     const saved=a==='guest'?read(key+'-guest'):old;
+     if(!compatible(saved))return;
+     R.state=saved;
+    }else{
+     R.state=Case.initial(i,R.mission);R.state.edition=edition;
+    }
+    R.host=true;R.me=0;
     R.local=a==='local'||R.state.count===1;
     if(R.local){R.state.started=true;save();enter()}else if(a==='host')inviteQuick(1);else roster();
    }
-   if(a==='pass'){if(confirm('Przenieść wszystkie role na to urządzenie? Pozostali gracze zostaną rozłączeni.')){R.state.started=true;save();sessionStorage.setItem('pass','1');location.reload()}}
+   if(a==='pass'){if(confirm('Przenieść wszystkie role na to urządzenie? Pozostali gracze zostaną rozłączeni.')){R.state.started=true;save();sessionStorage.setItem('pass',edition);location.reload()}}
    if(a==='start'){R.state.started=true;save();Link.broadcast();enter()}
    if(a==='quick')return inviteQuick(i);if(a==='roster')roster();
    if(a==='trouble')return fallback('Możesz zmienić sposób połączenia dla tej roli.');
@@ -189,6 +288,14 @@ const Room=(()=>{
    if(a==='paste')await process(box.querySelector('#code').value.trim());
   }catch(e){error(e)}
  };
- function restore(){mark(read());mark(read(key+"-guest"));if(fromURL())return;if(sessionStorage.getItem('pass')&&read()){sessionStorage.removeItem('pass');R.state=read();enter()}}
- return Object.assign(R,{latest,resume,unlocked,choose,join,roster,commit,receive,status,name,online,restore,notify,button});
+ function restore(){
+  mark(read());mark(read(key+'-guest'));
+  if(unlocked())try{localStorage.setItem(cleared,'true')}catch{}
+  const passed=sessionStorage.getItem('pass');
+  if(passed)sessionStorage.removeItem('pass');
+  if(fromURL())return;
+  const st=read();
+  if((passed===edition||earlier.includes(passed))&&compatible(st)){R.state=st;R.local=R.host=true;R.me=0;enter()}
+ }
+ return Object.assign(R,{latest,resume,unlocked,choose,join,roster,commit,receive,status,disconnected,name,online,restore,notify,button});
 })();
