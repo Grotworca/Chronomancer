@@ -16,7 +16,13 @@ function motion(r,k){
  const orbit=(a,s,body)=>'<g transform="translate(140 75)"><g style="animation:revolve31 '+s+'s linear infinite '+a+'">'+body+'</g></g>';
  const flow=d=>'<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-dasharray="6 7" stroke-width="2.6" class="flow31"/>';
  let b='';
- if(k==='13'){
+ if(id==='rook'){
+  b=at(67,82,'<g class="rise"><path d="M-19 18L-12 0V-12H-17V-24H-10V-18H-4V-24H4V-18H10V-24H17V-12H12V0L19 18Z" fill="#453625" stroke="#f8d781" stroke-width="2"/></g>')+flow('M96 84Q140 50 177 81')+at(209,80,'<path d="M-22 -15H22V15H-22Z M-22 -15L0 2L22 -15" fill="#fff5d5" stroke="#4e3620" stroke-width="2"/>','glint')+at(210,85,leaf);
+ }else if(id==='accounts'){
+  b=repeat(3,j=>path('M18 '+(42+31*j)+'h76','#785430',3)+repeat(4,i=>'<circle class="glint" cx="'+(29+16*i)+'" cy="'+(42+j*31)+'" r="6" fill="#d0a557" stroke="#433629"/>'))+at(216,76,clock);
+ }else if(id==='dust'){
+  b=repeat(5,i=>flow('M'+(15+i*19)+' 130Q60 120 90 76T246 '+(18+7*i)))+at(238,41,gem,'glint');
+ }else if(k==='13'){
   if(r.mission==='01')b=flow('M22 104Q66 115 93 93T145 89T205 107T276 83');
   else if(r.mission==='02')b=at(67,69,clock)+path('M42 114H95M185 114H238')+at(213,69,clock);
   else b=repeat(3,i=>'<g transform="translate(0 '+(99+i*9)+')">'+flow('M8 0H44l10 -6 8 13 10 -24 9 23 10 -6H154l10 -6 8 13 10 -24 9 23 10 -6H272')+'</g>');

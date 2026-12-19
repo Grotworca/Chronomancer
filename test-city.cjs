@@ -53,7 +53,7 @@ for(const [id,pt] of Object.entries(ARData.targets)){
  assert.equal(ARData.pick(...pt),id);
  assert(fs.statSync(asset('obj-'+id+'.webp')).size>0)
 }
-for(const [id,x,y] of [['99',36,15],['115',27,10],['149',0,32],['60',0,29],['142',-15,52],['188',0,-24],['175',32,20]]){
+for(const [id,x,y] of [['99',36,15],['115',27,10],['149',0,32],['60',0,29],['142',-15,52],['188',0,-24],['175',27,37]]){
  const [u,v]=ARData.targets[id];assert(svg.includes('id="clue-'+id+'"'));assert.equal(ARData.pick(u+x,v+y),id);
 }
 for(const [name,kind,key] of Object.values(ARData.tokens))assert.equal(Game.itemNames[key],name)

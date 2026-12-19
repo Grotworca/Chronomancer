@@ -1,14 +1,14 @@
-# Chrono Detective 0.32.0 | Wroni Bród
+# Chrono Detective 0.35.0 | Wroni Bród
 
 ## Uruchomienie
 
-Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie tytułowym sprawdź numer 0.32.0. Na wszystkich urządzeniach użyj tej samej wersji.
+Rozpakuj ZIP do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na ekranie tytułowym sprawdź numer 0.35.0. Na wszystkich urządzeniach użyj tej samej wersji.
 
 Kontynuuj wznawia zapis w tej samej przeglądarce pod tym samym adresem. Nowa gra otwiera wybór spraw. Ukończenie „Zaginionej przesyłki” odblokowuje obie dalsze sprawy. Odblokowanie jest przechowywane oddzielnie od bieżącego zapisu. Wyczyszczenie danych strony usuwa oba zapisy.
 
 ## Przygotowanie stołu
 
-Wydanie 0.32.0 wymaga nowych kart wnętrz i pełnej aktualizacji aplikacji. Jeśli masz mapę 0.31.0, zachowaj ją razem z żetonami i pracownią. Zapis 0.31.0 nadal działa.
+Do wersji 0.35.0 wymień aplikację i cztery arkusze mapy. Karty wnętrz, żetony i pracownia z 0.34.0 pozostają aktualne. Nowe tropy dotyczą spotkań mieszkańców. W starszym zapisie mogą pojawić się dodatkowe pytania.
 
 1. Wydrukuj assets/0200/mapa-a4.pdf na czterech arkuszach A4 w poziomie, w skali 100%. Do samouczka wystarczy arkusz A.
 2. Przytnij arkusze wzdłuż znaczników. U góry ułóż A i B, pod nimi C i D. Sklej arkusze od spodu. Cała mapa ma 570 × 396 mm.

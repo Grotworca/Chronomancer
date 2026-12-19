@@ -83,7 +83,7 @@ let selecting=false;
 function missionPage(){
  const save=Room.latest();
  if(!selecting)return `<section class="mission-home title30">${sealFace()}<div class="overline">Gildia Czasu</div><h1>Chrono Detective</h1>
- <div class="choices30">${btn('Kontynuuj','continue',save?'primary':'',save?'':'disabled')}${btn('Nowa gra','new',save?'':'primary')}${btn('Dołącz do drużyny','join')}</div><small>0.32.0</small></section>`;
+ <div class="choices30">${btn('Kontynuuj','continue',save?'primary':'',save?'':'disabled')}${btn('Nowa gra','new',save?'':'primary')}${btn('Dołącz do drużyny','join')}</div><small>0.35.0</small></section>`;
  return `<section class="mission-home cases30">${btn('‹','home','icon-button','aria-label="Wróć"')}<h1>Wybierz sprawę</h1>${Object.entries(Stories).sort().filter(([id])=>id==='01'||Room.unlocked()).map(([id,m])=>`<article class="mission-card"><div class="overline">Sprawa ${id}${id==='01'?' · Samouczek':''}</div><h2>${m.title}</h2><p>${m.desc}</p>${btn('Wybierz','story:'+id,'primary wide')}</article>`).join('')}</section>`
 }
 function spellPage(){return grimoire()}

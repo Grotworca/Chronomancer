@@ -35,8 +35,21 @@ globalThis.Stories={
     "need": [],
     "group": "Kupiec i dwie paczki",
     "q": "Po czym Hilary pozna swoją przesyłkę?",
-    "note": "Na lewo od straganu z owocami stoi kupiec z medalionem. Przy nim leży worek ze znakiem listka.",
-    "text": "„Wspólnik obiecał mi, że pokryje połowę kosztów. Potem przeczytał rachunek. Od wczoraj prowadzę interes sam”. Hilary pokazuje kwit. Przesyłka L7, zielona wstążka, odbiór za podpisem. Do skargi poczta dołączyła przepustkę. Odpowiedź czeka w skrzynce z liściem przy poczcie.",
+    "note": "Na lewo od straganu z owocami kupiec z medalionem wyciąga rękę nad szachownicą.",
+    "text": "Na kwicie Hilarego widnieje L7. Zielona wstążka, mosiężne okucia, odbiór za podpisem. „Przez cały ranek siedziałem tutaj. Niech pan spyta mojego przeciwnika!”. Szachista bez słowa przesuwa wieżę. Spod podstawki wystaje róg papieru.",
+    "chapter": 0
+   },
+   {
+    "id": "rook",
+    "t": "211",
+    "a": "eye",
+    "q": "Co szachista podłożył pod wieżę?",
+    "note": "Naprzeciw Hilarego siedzi gracz pochylony nad szachownicą. Pilnuje, żeby wiatr nie porwał kartki.",
+    "text": "To awizo, a nie pokwitowanie odbioru. Na odwrocie jest zgoda na wejście do sortowni i znak liścia. „Listonosz zostawił je przed partią. Od tego czasu przyszedł tu tylko goniec z rachunkiem za stolik”.",
+    "need": [
+     "merchant"
+    ],
+    "group": "Kupiec i dwie paczki",
     "chapter": 0
    },
    {
@@ -44,11 +57,12 @@ globalThis.Stories={
     "a": "eye",
     "t": "301",
     "need": [
-     "merchant"
+     "merchant",
+     "rook"
     ],
     "group": "Kupiec i dwie paczki",
     "q": "Co właściwie potwierdziła poczta?",
-    "note": "Pod Pocztą stoi skrzynka ze znakiem takim jak na worku kupca.",
+    "note": "Pod Pocztą stoi skrzynka z tym samym znakiem, który odbito na awizie spod wieży.",
     "text": "W szczelinie tkwi kopia zawiadomienia. „Doręczono do rąk własnych. L1”. Atrament przy ostatniej cyfrze rozlał się po papierze. Na oryginale powinien zostać ślad nacisku pióra.",
     "chapter": 0
    },
@@ -61,7 +75,7 @@ globalThis.Stories={
     ],
     "group": "Kupiec i dwie paczki",
     "q": "Kto sporządził odpis?",
-    "note": "W budynku Poczty przed ladą, po lewej stronie, mężczyzna trzyma rozwinięty zwój.",
+    "note": "Na Poczcie, między ladą a stolikiem z paczką, kopista przytrzymuje oburącz rozwinięty zwój.",
     "text": "Kopista przepisuje numery ze zwoju. Dolny brzeg papieru podwinął się dokładnie pod poprzeczką siódemki. Na odwrocie przebija zdanie „L1, komplet łyżeczek, odebrano”. Oryginały obu pokwitowań leżą pod kopertą na kontuarze.",
     "card": 5,
     "chapter": 0
@@ -143,7 +157,7 @@ globalThis.Stories={
     ],
     "group": "Brawa na komendę",
     "q": "Co zagłuszyło ostrzeżenie z tłumu?",
-    "note": "Nad kuglarzem, nieco na prawo, stoi herold z trąbką. Na jej brzegu zachowała się chwila sprzed występu.",
+    "note": "Na rynku trąbka niemal dotyka piłek podrzucanych przez kuglarza. Kto dał sygnał do oklasków?",
     "text": "Herold daje sygnał do oklasków. Lew odwraca głowę w jego stronę, a zza pleców kuriera wylatuje biała piłka. Z lewej strony dobiega głuche uderzenie.",
     "chapter": 2
    },
@@ -156,7 +170,7 @@ globalThis.Stories={
     ],
     "group": "Brawa na komendę",
     "q": "Kiedy klapa torby otworzyła się po raz drugi?",
-    "note": "Na środku placu stoją ludzie, ale tylko jeden ma wokół głowy piłki.",
+    "note": "Tuż obok trębacza piłki zawisły w powietrzu. Jednej z nich brakuje do pełnego obiegu.",
     "text": "11:44 · Kuglarz wpada na Lwa. Piłka zostawia ślad na jego plecach. Z torby wypadają dwa przedmioty. Lew zbiera zawartość grzechoczącego pakunku w podarty papier. Drugi odbija się od napiętej skóry.",
     "chapter": 2
    },
@@ -169,7 +183,7 @@ globalThis.Stories={
     ],
     "group": "Brawa na komendę",
     "q": "Na czym wylądował drugi pakunek?",
-    "note": "Tuż nad kręgiem kuglarza leży bęben z liściem. Na jego membranie mogło coś zostać.",
+    "note": "Powyżej występującej pary stoi bęben z liściem. Napięta skóra pamięta nawet najlżejsze uderzenie.",
     "text": "Na skórze odcisnął się metalowy narożnik. W otarciu tkwi zielona nić i maleńka cyfra 7.",
     "chapter": 2
    },
@@ -420,7 +434,7 @@ globalThis.Stories={
     "group": "Siedem lat w kwadrans",
     "q": "Kto w aptece zna skutki przyspieszonego wzrostu?",
     "note": "W głębi Apteki kobieta z małą wagą odmierza susz. Uczeń zajmuje się moździerzem.",
-    "text": "Aptekarka ma w kieszeni ostrzeżenie. „Nie cofać całego gniazda. Zeszłej wiosny z kury zrobiło się jajko”. Na dole dopisała „Recepta wśród suszu”.",
+    "text": "Aptekarka ma w kieszeni ostrzeżenie. „Nie cofać całego gniazda. Zeszłej wiosny z kury zrobiło się jajko”. Na dole dopisała „Recepta na szkatułce pod suszem”.",
     "card": 3,
     "chapter": 7
    },
@@ -433,7 +447,7 @@ globalThis.Stories={
     ],
     "group": "Siedem lat w kwadrans",
     "q": "Jak przywrócić roślinie poranną postać?",
-    "note": "W Aptece mała kartka wystaje spod pęku ziół nad szufladkami.",
+    "note": "Pod pękami suszu, na szkatułce stojącej na szafce z szufladami, leży kartka.",
     "text": "Recepta A01. Rosa ze studni na rynku, ziele spod szklarni i echo nasiona z osłonki. Do oddzielenia echa służy pryzmat między apteką a Archiwum.",
     "card": 1,
     "chapter": 7
@@ -555,7 +569,7 @@ globalThis.Stories={
     ],
     "group": "Do rąk własnych",
     "q": "Kto podpisze pokwitowanie L7?",
-    "note": "Kupiec czeka tam, gdzie zaczęła się sprawa. Ma na szyi duży medalion.",
+    "note": "Kupiec z medalionem nadal czeka przy szachownicy. Przeciwnik najwyraźniej nie zamierza oddać mu ruchu.",
     "text": "Hilary otwiera dłoń. W środku leżą trzy nasiona. Każde jajo dało początek osobnemu złotolistowi. „Na przyszłość”, mówi kupiec, „odbiorę osobiście”.",
     "chapter": 9
    }
@@ -564,8 +578,8 @@ globalThis.Stories={
    [
     "Kupiec i dwie paczki",
     "",
-    "Na Starym Rynku Hilary rozłożył ręce. Puste. Dziś miał pokazać radnym jedyne w mieście nasiono złotolista. Tymczasem poczta twierdzi, że doręczenie odbyło się bez zarzutu.",
-    "merchant mail dispatch post paper",
+    "Hilary miał dziś pokazać radnym jedyne w mieście nasiono złotolista. Zamiast tego od kwadransa kłóci się na rynku z człowiekiem, który nawet nie wstał od szachów. Poczta twierdzi, że paczka dotarła. Kupiec gotów jest przysiąc, że nikt mu jej nie wręczył.",
+    "merchant rook mail dispatch post paper",
     ""
    ],
    [
@@ -635,7 +649,7 @@ globalThis.Stories={
  },
  "02": {
   "title": "Waga wody",
-  "desc": "Inspektor Iwo umarł na progu Domu Miar. Lekarz stwierdził utonięcie, stróż przysiągł, że Iwo od świtu nie wychodził z budynku. Obaj znali się na swojej pracy. Stróż prosi, żebyście zaczęli od księgi w rękach zmarłego.",
+  "desc": "Inspektor Iwo umarł na progu Domu Miar. Lekarz stwierdził utonięcie. Według stróża od chwili wejścia do budynku Iwo ani razu nie zbliżył się do wody. W strumieniu czasu przetrwał jeszcze obraz sprzed kontroli. Inspektor porównuje księgę z rachunkami kobiety przy liczydle.",
   "questions": [
    "Kto zginął przy kontroli rachunków?",
    "Z którego zbiornika pochodziła woda w płucach Iwa?",
@@ -668,9 +682,21 @@ globalThis.Stories={
     "t": "98",
     "need": [],
     "group": "Suche utonięcie",
-    "q": "Z czym Iwo wyszedł z Domu Miar?",
-    "note": "Przed południową ścianą Domu Miar w porcie stoi mężczyzna w berecie. Trzyma otwartą księgę.",
-    "text": "18:14 · Iwo zatacza się za progiem. Z ust płynie mu woda. W księdze zapisano „Ładunek 48. Wypłacono dwa razy”. Między kartkami tkwi klucz do Domu Miar."
+    "q": "Co Iwo zabrał ze sobą na ostatnią kontrolę?",
+    "note": "Pod Domem Miar w porcie mężczyzna w berecie trzyma otwartą księgę. Obok niego kobieta przesuwa paciorki liczydła.",
+    "text": "18:14 · Księga zachowała ostatnią chwilę życia Iwa. Inspektor wychodzi sam. Z ust płynie mu woda. Na stronie otwartej przy upadku widnieje zapis „Ładunek 48. Wypłacono dwa razy”. Spomiędzy kart wypada klucz do Domu Miar."
+   },
+   {
+    "id": "accounts",
+    "t": "116",
+    "a": "past",
+    "q": "Kiedy pojawiła się różnica w rachunkach?",
+    "note": "Kobieta obok Iwa kończy dodawanie. Księga i liczydło powinny pokazywać tę samą sumę.",
+    "text": "17:40 · Jeszcze przed kontrolą Iwo kładzie palec na numerze 48. Kobieta cofa rząd paciorków. „Skreśliłam drugi kurs, tak jak pan chciał”. „Wtedy zgadzają się pieniądze, ale brakuje łodzi” - mówi inspektor. Gdy wchodzi do Domu Miar, kobieta zostaje na ulicy.",
+    "need": [
+     "victim"
+    ],
+    "group": "Suche utonięcie"
    },
    {
     "id": "lungs",
@@ -705,7 +731,8 @@ globalThis.Stories={
     "a": "eye",
     "t": "97",
     "need": [
-     "scale"
+     "scale",
+     "accounts"
     ],
     "group": "Suche utonięcie",
     "q": "Dlaczego Iwo ważył pustą szalkę?",
@@ -798,7 +825,7 @@ globalThis.Stories={
     ],
     "group": "Dwa kwity na jeden worek",
     "q": "Kto wypłacał pieniądze za ładunek 48?",
-    "note": "Na karcie Komory celnej, na prawo od otwartej księgi, ktoś ogląda monetę pod światło.",
+    "note": "W Komorze celnej, na prawo od otwartej księgi, kasjerka ogląda monetę pod światło.",
     "text": "W kieszeni fartucha są dwa odcinki kasowe. Jeden dla przewoźnika Bora, drugi dla zastępcy. Każdy na pełną kwotę frachtu. W obu rubrykach widnieje numer 48.",
     "card": 4
    },
@@ -836,7 +863,7 @@ globalThis.Stories={
     ],
     "group": "Dwa kwity na jeden worek",
     "q": "Czy paragon przetrwał pranie?",
-    "note": "Przy zachodnich pomostach kobieta nachyla się nad balią. Powyżej widać zacumowaną łódź.",
+    "note": "Przy zachodnich pomostach kobieta trzyma dłonie w balii. Podniosła głowę, żeby usłyszeć, co mówi marynarz.",
     "text": "Na wyżętym papierze ocalał numer pierwszej wypłaty i odcisk celnego stempla. Bor odebrał należność osobiście. Kto w takim razie był jego zastępcą?"
    },
    {
@@ -860,7 +887,7 @@ globalThis.Stories={
     ],
     "group": "Dwa kwity na jeden worek",
     "q": "Kto w Archiwum przywraca wymazane litery?",
-    "note": "Między drabiną a pulpitem w Archiwum kobieta niesie stos książek. Widać ją od tyłu.",
+    "note": "W Archiwum, na prawo od drabiny, kobieta niesie stos książek. Widać ją od tyłu.",
     "text": "Za uchem ma pióro bez stalówki. Do odczytu starych zapisów wystarcza sam atrament. Jego receptura leży na pulpicie.",
     "card": 3
    },
@@ -923,7 +950,7 @@ globalThis.Stories={
     ],
     "group": "Dwa kwity na jeden worek",
     "q": "Czy mogła istnieć druga dostawa poza księgą?",
-    "note": "Marynarz o kuli stoi na nabrzeżu nad szafką z kotwicą. Pilnował łańcucha zamykającego port.",
+    "note": "Marynarz o kuli unosi jeden palec. Praczka przy balii przerwała mu w pół zdania. O ilu łodziach mówili?",
     "text": "Marynarz podnosi łańcuch dla łodzi Bora. Po jej przejściu celnik zakłada na ogniwa plombę z datą. Ta sama plomba wisi na nich do końca dnia."
    },
    {
@@ -976,7 +1003,7 @@ globalThis.Stories={
     ],
     "group": "Świadek z brązu",
     "q": "Na kogo powołała się Marta?",
-    "note": "Na prawo od rejestru księgowa trzyma przed sobą liczydło.",
+    "note": "Księgowa z podpisu to kobieta z liczydłem, z którą Iwo porównywał kwoty przed kontrolą. Komu miała się pokazać później?",
     "text": "„Lea mnie widziała. O osiemnastej dwanaście przy fontannie. Powtórzy to choćby przed samym królem”. Marta wyobraża sobie kobietę w welonie przed młynem."
    },
    {
@@ -1154,19 +1181,32 @@ globalThis.Stories={
     "need": [],
     "group": "Głos bez właściciela",
     "q": "Co dokładnie stracił Erazm?",
-    "note": "Pod Gabinetem w dzielnicy Kolegium mag rozłożył ręce. Obok niego stoi kryształ.",
-    "text": "Erazm mówi zupełnie normalnie. Tyle że kiedy prosi o ogień, zapala się lampa w oknie Lecznicy po drugiej stronie rzeki. Na jego palcu pozostał chłodny ślad po pierścieniu mocy."
+    "note": "Pod Gabinetem mag w szerokich rękawach wyciąga dłonie. Dziewczyna z miotłą cofa się przed zaklęciem.",
+    "text": "Erazm mówi zupełnie normalnie. Kiedy prosi o ogień, lampa w oknie Lecznicy po drugiej stronie rzeki rozbłyska. Tuż przed nim uczennica odruchowo osłania twarz. Z miotły posypały się drobiny, które błyszczą jak szkło."
+   },
+   {
+    "id": "dust",
+    "t": "222",
+    "a": "matter",
+    "q": "Czy ogień dotarł choćby do stóp uczennicy?",
+    "note": "Dziewczyna z miotłą była najbliżej wyciągniętych dłoni Erazma. Zanim odskoczyła, koniec miotły znajdował się tuż pod jego dłońmi.",
+    "text": "Słoma jest zimna, bez śladów ognia. W pyle tkwi drobina kryształu, który powinien zasilać pierścień Erazma. Ciepło płynęło przez nią w odwrotnym kierunku. Czy ten sam ślad został w krysztale na placu?",
+    "need": [
+     "master"
+    ],
+    "group": "Głos bez właściciela"
    },
    {
     "id": "glass",
     "a": "matter",
     "t": "60",
     "need": [
-     "master"
+     "master",
+     "dust"
     ],
     "group": "Głos bez właściciela",
     "q": "Czy zapas mocy się wyczerpał?",
-    "note": "Kryształ tuż na prawo od maga mierzy przepływ mocy przez pierścień.",
+    "note": "Na prawo od uczennicy z miotłą stoi kryształ pomiarowy. Rejestruje każdy przepływ mocy przez pierścień.",
     "text": "Kryształ jest pełny. Wszystko, co powinno trafić do dłoni Erazma, płynie na południe. Do podstawki przywarł odcisk laski z podwójnym okuciem."
    },
    {
@@ -1214,7 +1254,7 @@ globalThis.Stories={
     ],
     "group": "Głos bez właściciela",
     "q": "Kto rozpozna biblioteczny stempel?",
-    "note": "Pod Biblioteką starzec w spiczastym kapeluszu opiera się na lasce.",
+    "note": "Pod Biblioteką starzec w spiczastym kapeluszu pochyla się nad dymem z fajki rozmówcy. Wspiera się na lasce.",
     "text": "Profesor Neri liczy w pamięci niezwrócone płytki. Jednej brakuje od rana. Zostawił dla Gildii kartę wstępu. Ostatni czytelnik jeszcze nie wyszedł."
    },
    {
@@ -1252,7 +1292,7 @@ globalThis.Stories={
     ],
     "group": "Drugie kichnięcie",
     "q": "Jakie urządzenie zostało na stole?",
-    "note": "W Domu Echa przed pustym fotelem stoi długi stół. Na lewo od bliższego świecznika widać okrągłą płytkę z igłą.",
+    "note": "Na długim stole w Domu Echa, na lewo od bliższego świecznika, widać okrągłą płytkę z igłą.",
     "text": "Na stole wiruje płytka z numerem zamówienia Lecznicy. Igła zatrzymała się tuż za drugim wersem. W fotelu zostało coś, co wypadło z kieszeni operatora.",
     "card": 3
    },
@@ -1278,7 +1318,7 @@ globalThis.Stories={
     ],
     "group": "Drugie kichnięcie",
     "q": "Co zarejestrował portowy dzwon?",
-    "note": "Na karcie Dzwonu Mgły nad pomostem wisi ogromny metalowy kielich.",
+    "note": "Pod belką Dzwonu Mgły, po prawej stronie okna z widokiem na statki, wisi wielki dzwon.",
     "text": "09:08 · Przez linię przebiega melodia. Kichnięcie w drugim wersie, potem jeszcze raz dokładnie to samo kichnięcie. Dzwon odzywa się, choć obserwator stoi z dala od liny.",
     "card": 1
    },
@@ -1392,7 +1432,7 @@ globalThis.Stories={
     ],
     "group": "Łóżko numer trzy",
     "q": "Dla kogo przygotowano środkowe łóżko?",
-    "note": "Między łóżkami a parawanem w Lecznicy dyżurna niesie kubek w obu dłoniach.",
+    "note": "W Lecznicy kobieta w czepku niesie kubek w obu dłoniach. Jest już przy wózku z miską.",
     "text": "Teo, lat osiem. Od pięciu nocy budzi się z cudzymi wspomnieniami. Zalecono jedną pieśń przed snem. W rubryce „zgoda na zabieg magiczny” nie ma podpisu.",
     "card": 3
    },
@@ -1418,7 +1458,7 @@ globalThis.Stories={
     ],
     "group": "Łóżko numer trzy",
     "q": "Co zapamiętała osoba siedząca najbliżej?",
-    "note": "Na karcie Lecznicy dziewczyna z warkoczem pochyla się nad kocem przy najdalszym łóżku.",
+    "note": "Przy najdalszym łóżku siedzi dziewczyna. Trzyma na kolanach brzeg koca.",
     "text": "Na kocu haftuje ptaka. Długi dziób, szklane okulary, guzik zamiast oka. Tak wyglądał człowiek, który obiecał jej bratu przespać całą noc bez snów.",
     "card": 4
    },
@@ -1444,7 +1484,7 @@ globalThis.Stories={
     ],
     "group": "Łóżko numer trzy",
     "q": "Kto wyszedł z Lecznicy po wizycie?",
-    "note": "Na prawo od Lecznicy stoi kobieta z bukietem. Czekała na otwarcie drzwi.",
+    "note": "Pod Lecznicą kobieta podaje bukiet siedzącemu chłopcu. Chwilę wcześniej czekała przy drzwiach.",
     "text": "Kobieta odsuwa bukiet, przepuszczając człowieka w masce z dziobem. Z jego torby zwisa naderwany bandaż. Na klamce zostaje zielona grudka."
    },
    {
@@ -1549,7 +1589,7 @@ globalThis.Stories={
     ],
     "group": "Recepta na własny sen",
     "q": "Jaki lek przywraca utracone wspomnienia?",
-    "note": "Na karcie Apteki między ziołami na środkowym stole leży kartka.",
+    "note": "Na środkowym stole w Aptece, obok ziół i moździerza, leży kartka.",
     "text": "Nalewka świtu przywraca stan sprzed pierwszego dźwięku. Potrzebne są szkło z rozbitego przewodu, rosa ze źródła i księżycowe ziele. Pryzmat z Ogrodów oddzieli echo od szkła.",
     "card": 2
    },
@@ -1663,7 +1703,7 @@ globalThis.Stories={
     ],
     "group": "Recepta na własny sen",
     "q": "Kto rozpozna skrzypienie łóżka?",
-    "note": "Pod Lecznicą chłopiec siedzi na niskim stołku, tuż obok lampionu.",
+    "note": "Pod Lecznicą chłopiec na stołku wyciąga ręce po kwiaty. Jego własny głos wciąż czeka po drugiej stronie szczeliny.",
     "text": "Teo przymyka oczy. „Trzeba przestawić nogę łóżka o dwie deski”. Ze szczeliny przestaje dobiegać jego głos. Pozostał tylko refren."
    },
    {
