@@ -1,7 +1,28 @@
 /* Self-contained planar fiducial tracker. No external service or camera uploads. */
 (function(root){'use strict';
 function solve(A,b){const n=b.length;A=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;if(Math.abs(A[p][i])<1e-10)return null;[A[i],A[p]]=[A[p],A[i]];let d=A[i][i];for(let k=i;k<=n;k++)A[i][k]/=d;for(let j=0;j<n;j++)if(j!==i){d=A[j][i];for(let k=i;k<=n;k++)A[j][k]-=d*A[i][k];}}return A.map(r=>r[n]);}
-function homography(src,dst){const a=[],b=[];for(let i=0;i<src.length;i++){const[x,y]=src[i],[u,v]=dst[i];a.push([x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]);b.push(u,v);}const m=Array.from({length:8},(_,i)=>Array.from({length:8},(_,j)=>a.reduce((s,r)=>s+r[i]*r[j],0))),v=Array.from({length:8},(_,i)=>a.reduce((s,r,j)=>s+r[i]*b[j],0));return solve(m,v);}
+function fit(src,dst){const a=[],b=[];for(let i=0;i<src.length;i++){const[x,y]=src[i],[u,v]=dst[i];a.push([x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]);b.push(u,v);}const m=Array.from({length:8},(_,i)=>Array.from({length:8},(_,j)=>a.reduce((s,r)=>s+r[i]*r[j],0))),v=Array.from({length:8},(_,i)=>a.reduce((s,r,j)=>s+r[i]*b[j],0));return solve(m,v);}
+// Center and normalize each local crop before fitting the plane.
+function normal(a){
+ let sx=0,sy=0;for(let i=0;i<a.length;i++){sx+=a[i][0];sy+=a[i][1]}
+ const x=sx/a.length,y=sy/a.length;
+ let v=0;for(let i=0;i<a.length;i++)v+=(a[i][0]-x)**2+(a[i][1]-y)**2;
+ const s=Math.sqrt(v/(2*a.length))||1;
+ return {x,y,s,a:a.map(([u,v])=>[(u-x)/s,(v-y)/s])};
+}
+function homography(src,dst){
+ const a=normal(src),b=normal(dst),H=fit(a.a,b.a);
+ if(!H)return null;
+ const z=a.s-H[6]*a.x-H[7]*a.y;
+ if(Math.abs(z)<1e-14)return null;
+ const q=H[6]/z,r=H[7]/z;
+ const s=b.s/z;
+ return [
+ H[0]*s+b.x*q,H[1]*s+b.x*r,s*(H[2]*a.s-H[0]*a.x-H[1]*a.y)+b.x,
+ H[3]*s+b.y*q,H[4]*s+b.y*r,s*(H[5]*a.s-H[3]*a.x-H[4]*a.y)+b.y,
+ q,r];
+};
+
 function project(H,p){if(!H)return null;const[x,y]=p,z=H[6]*x+H[7]*y+1;if(Math.abs(z)<1e-8)return null;return[(H[0]*x+H[1]*y+H[2])/z,(H[3]*x+H[4]*y+H[5])/z];}
 const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 function hull(points){points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let lo=[],hi=[];for(const p of points){while(lo.length>1&&cross(lo.at(-2),lo.at(-1),p)<=0)lo.pop();lo.push(p);}for(let i=points.length-1;i>=0;i--){const p=points[i];while(hi.length>1&&cross(hi.at(-2),hi.at(-1),p)<=0)hi.pop();hi.push(p);}return lo.slice(0,-1).concat(hi.slice(0,-1));}

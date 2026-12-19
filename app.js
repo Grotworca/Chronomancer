@@ -27,7 +27,7 @@ function dossier(){
  ${tracks.every(x=>!x.left)?btn('Raport dla Rady','nav:report','primary wide'):''}
  </section>`;
 }
-const sources41=new Set(["Z regulaminu Poczty","Z notatek aptekarki","Ze skargi złożonej w porcie","Zeznanie Marty","Zeznanie Lei","Napis przy Domu Miar","Wspomnienie profesora Neriego","Z listu Iny do prawniczki","Zeznanie pomocnika z pralni","Myśli doktora Kosa","Z recepty doktora Kosa","Z przepisów o dziedziczeniu mocy","Z listu mistrza Erazma"]);
+const sources41=new Set(["Z regulaminu Poczty","Z notatek aptekarki","Słowa Marty do Iwa","Z listu lustrzarki do ucznia","Myśli Bora","Ze skargi złożonej w porcie","Z zapisków Anny","Z przepisu Anny na Atrament prawdy","Zeznanie Marty","Zeznanie Lei","Pouczenie na odwrocie kwitu","Napis przy Domu Miar","Wspomnienie profesora Neriego","Z listu Iny do prawniczki","Z raportu dyżurnej","Zeznanie pomocnika z pralni","Myśli doktora Kosa","Z recepty doktora Kosa","Z przepisów o dziedziczeniu mocy","Z listu mistrza Erazma"]);
 function prose40(value){
  return String(value??'').trim().split(/\n\s*\n/).filter(Boolean).map(x=>{
   const style=sources41.has(x)?' source41':x.startsWith('„')?' voice40':x.startsWith('Karta wnętrza · ')?' slip40':'';
@@ -46,7 +46,8 @@ function guild(){
  return opened.map((name,i)=>{
   const label=(st.chapters?'Rozdział ':'Wątek ')+(groups.indexOf(name)+1)+' z '+groups.length;
   const copy=prose40(passage40(st,name));
-  return i?`<details class="clue30 parallel40"><summary>${esc(name)}</summary>${copy}</details>`:
+  const started=st.steps.some(t=>t.group===name&&known(t.id));
+  return i||started?`<details class="clue30 parallel40"><summary>${esc(name)}</summary>${copy}</details>`:
     `<div class="guild"><small>${label}</small><b>${esc(name)}</b>${copy}</div>`;
  }).join('');
 }
@@ -108,7 +109,7 @@ Room.newEdition=()=>{
 function missionPage(){
  const save=selecting?null:Room.latest();
  if(!selecting)return `<section class="mission-home title30">${sealFace()}<div class="overline">Gildia Czasu</div><h1>Chrono Detective</h1>
- <div class="choices30">${btn('Kontynuuj','continue',save?'primary':'',save?'':'disabled')}${btn('Nowa gra','new',save?'':'primary')}${btn('Dołącz do drużyny','join')}</div><small>0.41.0</small></section>`;
+ <div class="choices30">${btn('Kontynuuj','continue',save?'primary':'',save?'':'disabled')}${btn('Nowa gra','new',save?'':'primary')}${btn('Dołącz do drużyny','join')}</div><small>0.42.0</small></section>`;
  const unlocked=Room.unlocked();
  const note=editionNotice?'<aside role="status" class="edition37"><b>Nowe wydanie gry</b><p>Ten zapis pochodzi z wersji sprzed 0.37.0. Zmieniły się sprawy i zagadki, więc śledztwo trzeba zacząć od początku.'+(unlocked?' Odblokowane sprawy są nadal dostępne.':'')+'</p></aside>':'';
  const cases=Object.entries(Stories).sort().filter(([id])=>id==='01'||unlocked)

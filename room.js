@@ -2,9 +2,9 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const edition='0410',key='chrono-city-hybrid-410',legacyKey='chrono-city-hybrid-310';
- const earlier=['0400','0390','0380','0370'];
- // 0.37 through 0.41 use the same evidence and role IDs. Old storage is
+ const edition='0420',key='chrono-city-hybrid-420',legacyKey='chrono-city-hybrid-310';
+ const earlier=['0410','0400','0390','0380','0370'];
+ // 0.37 through 0.42 use the same evidence and role IDs. Old storage is
  // left intact. New online sessions always require matching map editions.
  function migrate(state){
    state.edition=edition;

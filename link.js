@@ -62,7 +62,7 @@ async function decode(str){
 }
 async function pair(i,code,online=false){
  const incoming=code?await decode(code.trim()):null;
- if(incoming&&incoming.edition!=='0410')throw Error('Różne wersje gry. Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.');
+ if(incoming&&incoming.edition!=='0420')throw Error('Różne wersje gry. Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.');
  if(incoming?.type==='answer'){
   const v=peers.get(i);
   if(!Room.host||!v||incoming.key!==v.key||!!incoming.online!==v.online)throw Error('To odpowiedź na inne zaproszenie.');
@@ -88,7 +88,7 @@ async function pair(i,code,online=false){
  if(peers.get(i)?.pc!==pc)throw Error('Próba anulowana.');
  const {type,sdp}=pc.localDescription;
  if(!sdp.includes('a=candidate:'))throw Error('Brak lokalnego adresu. Zezwól na kamerę i dostęp do sieci lokalnej, potem ponów próbę.');
- return encode({type,sdp,key,online,seat:incoming?.seat||i,edition:'0410'});
+ return encode({type,sdp,key,online,seat:incoming?.seat||i,edition:'0420'});
 }
 function stop(){scanID++;stream?.getTracks().forEach(t=>t.stop());stream=null}
 async function scan(video,cb){

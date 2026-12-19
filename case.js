@@ -1723,7 +1723,7 @@ function observation(s,v,a,spot){
  if(a==='spirit'&&!actor)return 'Tym czarem można odczytać tylko myśli żywej osoby.';
  if(objects39[v])return objects39[v][m];
  if(actor&&['spirit','pulse','memory'].includes(a)&&!story(s).steps.some(x=>x.t===v&&x.a==='spirit'))return '„'+actor[1]+'”';
- if(special[v])return (a==='eye'?actor[0]+'\n\n':'')+special[v][m];
+ if(special[v])return special[v][m];
  if(actor)return actor[0];
  if(card)return threshold40[v]+'\n\n'+(access(s,v)?'Karta wnętrza · '+card.name:'Drzwi są zamknięte. Gildia nie ma jeszcze prawa wstępu.');
  return 'W tym miejscu strumień czasu nie zachował żadnego śladu.';
@@ -1732,7 +1732,7 @@ function evidenceText(state,s,x){
  const st=story(s),c=chapter(s),next=st.chapters?.[c];
  const granted=st.steps.find(t=>t.card!=null&&!access(state,t.t)&&access(s,t.t)&&t.need.includes(x.id));
  const extra=granted?'\n\nKarta wnętrza · '+interiors[granted.t].name:
- (x.id==={'01':'pair','02':'scale','03':'relay'}[s.mission]?'\n\nStraż przyznała Gildii prawo wstępu do miejskich budynków. W niektórych miejscach nadal będzie potrzebna osobna przepustka.':'');
+ (x.id==={'01':'pair','02':'scale','03':'relay'}[s.mission]?'\n\nStraż otwiera przed Gildią miejskie budynki. Do niektórych wciąż potrzebna jest przepustka.':'');
  const message=next&&c!==x.chapter&&next[4]?'\n\n'+next[4]:'';
  return x.text+extra+message;
 }
