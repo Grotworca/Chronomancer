@@ -1,3 +1,5 @@
+'use strict';
+const {askAll,count,payload}=require('./test-dialogues.cjs');
 require('./cards');
 global.Game=require('./engine');require('./stories');require('./ar-data');const C=require('./case'),assert=require('node:assert/strict');
 require('./vision');
@@ -20,31 +22,33 @@ for(const [id,m] of Object.entries(Stories))for(let n=1;n<=4;n++)for(const rever
  assert(C.apply(s,0,'eye',m.steps[0].t).result.ok);
  assert(!C.can(s,0,'freeze'));
  while(s.evidence.length<m.steps.length){
- const todo=m.steps.filter(x=>!s.evidence.includes(x.id)&&x.need.every(k=>s.evidence.includes(k)));
+ s=askAll(s,route,reverse);
+ const todo=m.steps.filter(x=>C.ready(s,x));
  const x=todo.at(reverse?-1:0);assert(x);
- let a=C.power(s,x.a),t=x.t,p=C.owner(s,a),e={};assert(p>=0);
+ let a=C.power(s,x.a),t=x.t,p=C.owner(s,a),e=payload(id,x);assert(p>=0,x.id);
  if(a==='deduce'){
     assert.equal(x.options.length,3);assert.ok(x.correct>=0&&x.correct<x.options.length);
     for(let i=0;i<3;i++)if(i!==x.correct){
       const wrong=C.apply(s,p,a,t,{choice:i});assert(!wrong.result.ok);assert.equal(wrong.state,s);assert.equal(wrong.result.text,x.options[i][1]);
-    }e.choice=x.correct
+    }
   }
- if(x.card!=null){assert(!C.apply(s,p,a,t).state.evidence.includes(x.id));e.spot=x.card;}
- if(a==='draw')e={pattern:t,edges:Game.patternEdges(Game.drawingPatterns[t])};
- if(a==='timeline')e={order:t.split(',')};
- if(a==='connect')e={numbers:t.split('+').reverse()};
- if(a==='workshop')e={items:t.split(',')};
- if(a==='brew'){let r=Game.recipes[t];e={recipe:t,items:r.physical,virtual:r.virtual,temp:r.temp,stir:r.stir,power:r.power}}
- if(a==='learnRune')e={sequence:Game.runeSpells.seal.sequence};
- if(a==='use')e={item:id==='02'?'elixir':'antidote'};
+ if(x.card!=null)assert(!C.apply(s,p,a,t).state.evidence.includes(x.id));
  if(s.pools[p]<(x.id==='sealed'?2:1)&&C.powers[a]&&!['eye','spark'].includes(a))run(p,'rest','',{ritualWon:true});
  if(n>1&&p>0)assert(!C.apply(s,0,a,t,e).result.ok);
  run(p,a,t,e);assert(s.evidence.includes(x.id));assert(C.apply(s,p,a,t,e).state===s);
  }
+ s=askAll(s,route,reverse);
+ assert.equal(s.asked.length,count(id),'unreachable dialogue in '+id);
  assert(C.tracks(s).every(g=>!g.left));
- assert.equal(C.unlocked(s).length,36);for(const k of C.unlocked(s))for(let spot=0;spot<C.interiors[k].spots.length;spot++){
-  const r=C.apply(s,0,'eye',k,{spot});assert(r.result.ok);assert.equal(r.state.evidence.length,m.steps.length);assert.equal(r.result.spot,spot);assert(r.result.text&&!r.result.text.includes("undefined"));
-  assert(C.apply(r.state,0,'eye',k,{spot}).result.cached)
+ const rooms=new Set(m.steps.filter(x=>x.card!=null).map(x=>x.t));
+ assert.deepEqual(new Set(C.unlocked(s)),rooms);
+ for(const [k,room] of Object.entries(C.interiors)){
+  assert.equal(C.access(s,k),rooms.has(k));
+  for(let spot=0;spot<room.spots.length;spot++){
+   const r=C.apply(s,0,'eye',k,{spot});
+   assert(!r.result.ok);assert.equal(r.state,s);
+   assert(!C.accepts(s,'eye',k,{spot}));
+  }
  }
  for(let p=0;p<n;p++)run(p,'report','',{answers:Object.fromEntries(C.fields.map((k,i)=>[k,id==="01"&&reverse&&p%2===0?["07","22","03","193"][i]:m.answers[i]]))});
  assert(s.ending);if(id==='01')assert.equal(s.reward.silver,10);if(!reverse)console.log(id,n,s.turn,m.steps.length);

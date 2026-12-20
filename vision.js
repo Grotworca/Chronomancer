@@ -134,5 +134,27 @@ function prose(value){
   return '<p class="page40'+style+'">'+escape(line.replace(/(^|\s)([aiouwz]) /gi,'$1$2\u00a0'))+'</p>';
  }).join('');
 }
-return {scene,art,prose}
+// Portrait offsets are local to the illustrated scene (not tracker coordinates).
+// Centre the face and working hands, even when the AR target is on the torso.
+const portraits={
+ merchant:[2,-16,38],rook:[1,-12,35],dispatch:[0,0,9],late:[5,-16,37],
+ collision:[0,-13,36],hoop:[1,-9,34],walk:[2,-8,40],herbalist:[0,-1,9],
+ accounts:[2,-16,33],diary:[0,-17,35],cash:[0,-1,9],pilot:[0,-15,39],
+ wash:[3,-10,38],mooring:[1,-17,36],archive:[1,-1,9],widow:[0,-19,34],stamp:[3,-14,39],
+ master:[2,-20,38],staff:[-2,-13,38],scholar:[6,-14,39],reader:[0,-1,9],
+ nurse:[0,-2,9],sister:[0,-1,9],linen:[1,-10,37],witness:[0,-12,40],
+ ladder:[0,-15,41],doctor:[0,-20,35]
+};
+function portrait(step){
+ const id=step.t,inRoom=step.card!=null;
+ const path=inRoom?globalThis.Pictures?.['room'+id]:file(id);
+ if(!path)return '';
+ const [u,v]=inRoom?Cards[id].spots[step.card]:cropPoint(id);
+ const [dx,dy,size]=portraits[step.id]||[0,0,inRoom?12:50];
+ const width=inRoom?70:192,height=inRoom?120:162;
+ const x=Math.max(0,Math.min(u+dx-size/2,width-size));
+ const y=Math.max(0,Math.min(v+dy-size/2,height-size));
+ return '<span class="portrait44" aria-hidden="true"><img src="'+path+'" alt="" style="width:'+(100*width/size)+'%;height:'+(100*height/size)+'%;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%"></span>';
+}
+return {scene,art,prose,portrait}
 })();

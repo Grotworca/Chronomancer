@@ -1,79 +1,70 @@
-# Chrono Detective 0.43.0 | Gildia Czasu
+# Chrono Detective 0.44.0 | Gildia Czasu
 
-## Uruchomienie
+## Instalacja na GitHub Pages
 
-Jeśli aktualizujesz wersję 0.42.0, rozpakuj małe archiwum aktualizacji i zastąp wszystkie 14 plików w katalogu publikowanym przez GitHub Pages. Pozostałe pliki zostaw na miejscu.
+- Masz wersję 0.43.0? Rozpakuj Chrono_Detective_0430_do_0440.zip. Wgraj wszystkie 17 plików do katalogu z grą, zastępując starsze pliki o tych samych nazwach. Dwa nowe pliki to dialogues.js i test-dialogues.cjs. Pozostałe pliki gry zostaw na miejscu.
+- Przy pierwszej instalacji lub zmianie z innej wersji rozpakuj Chrono_Detective_0440.zip. Wgraj całą zawartość razem z katalogiem assets. Plik index.html powinien leżeć bezpośrednio w katalogu publikowanym przez GitHub Pages.
+- Otwórz adres gry przez HTTPS. Sprawdź, czy pod menu na każdym telefonie widnieje 0.44.0. Jeśli widzisz starszy numer, odśwież stronę z dostępem do internetu. Po pobraniu aktualizacji zamknij poprzednie karty z grą i otwórz ją ponownie.
+- Wydruki z wersji od 0.39.0 do 0.43.0 pasują w całości. W zestawach 0.37.0 i 0.38.0 wymień tylko cztery arkusze mapy.
 
-Jeśli instalujesz grę od początku albo masz inną wersję, rozpakuj pełną paczkę i wgraj całą zawartość do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu.
+## Pierwsze śledztwo
 
-Otwórz adres HTTPS w przeglądarce. Na wszystkich telefonach sprawdź numer 0.43.0. Jeśli wyświetla się starsza wersja, połącz się z internetem, odśwież stronę i otwórz ją ponownie po aktualizacji.
+Wybierz „Nowa gra”, potem „Przesyłka za pokwitowaniem” i liczbę graczy. Po rozwiązaniu sprawy dostępne będą „Cena świeżości” i „Pogrzeb pana Erazma”.
 
-## Zmiany w wydaniu 0.43.0
+W zatrzymanym czasie czary pozwalają przywoływać echa świadków. Po odkryciu rozmówcy wybierz „Porozmawiaj” albo „Później”. Do każdego poznanego świadka z dostępnymi pytaniami możesz wrócić z Notatnika lub Akt. Kolejny skan nie jest potrzebny.
 
-- Do trzech spraw wprowadzono redakcję z dokumentu autora. Obejmuje ona 130 etapów, 13 zagadek z wyborem odpowiedzi, wskazówki, wpisy w Kronice, komunikaty, raporty i zakończenia.
-- Nowe opisy i myśli dotyczą 380 celów na mapie i 335 szczegółów na 36 kartach wnętrz. Przy ponownym badaniu tego samego rysunku odpowiedź nadal zależy od sprawy i odkrytych dowodów.
-- Pod tym samym adresem i w tej samej przeglądarce „Kontynuuj” wczytuje postęp z 0.42.0 i odświeża teksty w historii. Nie usuwaj danych strony. W grze online gospodarz wznawia sprawę i udostępnia nowe kody QR po aktualizacji wszystkich telefonów.
-- Jeśli masz wydruki z wersji 0.39.0, 0.40.0, 0.41.0 lub 0.42.0, zachowaj cały zestaw. Mapa, wnętrza, Pracownia i żetony pozostają bez zmian.
+- Wybierz pytanie. Niektóre odpowiedzi otwierają dalszą rozmowę. Inne pozwalają zbadać nowy trop na mapie lub karcie wnętrza.
+- „Ważny trop” oznacza, że odpowiedź jest potrzebna do dalszego śledztwa. Pozostałe pytania są dobrowolne. Rozmowa nie kosztuje many.
+- Po znalezieniu dowodu zajrzyj ponownie do Notatnika. Świadek, z którym już rozmawialiście, może teraz wyjaśnić znaczenie znaleziska.
+- W Kronice rozwiń nazwisko lub opis świadka, aby ponownie przeczytać pytania i odpowiedzi. Poniżej znajdziesz dowody i godziny zdarzeń.
+- Księga pokazuje działania dostępne w bieżącym śledztwie dla twojej roli. Pytanie w Notatniku można rozwinąć, by przeczytać dodatkową wskazówkę. Jeśli zadanie należy do innej osoby, obok pojawi się nazwa jej roli.
+- Soczewka przyjmuje wyłącznie cele pasujące do dostępnych tropów i wybranego czaru. Cel z innej sprawy, zamkniętego etapu lub już zakończonego badania nie zużywa many. Do tego samego rysunku można wrócić, gdy pojawi się nowy trop.
+- Przy wnioskach wybierasz jedno z trzech wyjaśnień. W razie pomyłki przeczytaj uzasadnienie i spróbuj ponownie. W raporcie dla Rady wybierasz aparatem spośród miejsc, osób i przedmiotów z tej sprawy.
 
-Jeśli masz już wydanie 0.37.0 lub 0.38.0, wymień cztery arkusze mapy. Zachowaj 36 kart wnętrz, Pracownię i żetony.
+## Gra w drużynie i powrót do zapisu
 
-Wybierz „Nowa gra”. Ukończenie „Przesyłki za pokwitowaniem” odblokowuje „Cenę świeżości” i „Pogrzeb pana Erazma”. W tym samym profilu przeglądarki pod tym samym adresem dostęp do odblokowanych spraw pozostaje zachowany. „Kontynuuj” wznawia także śledztwa z 0.37.0, 0.38.0, 0.39.0, 0.40.0, 0.41.0 i 0.42.0. Zapis z wcześniejszych wydań wymaga rozpoczęcia sprawy od nowa. Wyczyszczenie danych strony usuwa zapis i odblokowania.
+Gospodarz wybiera sprawę i liczbę osób. Pozostali gracze wybierają „Dołącz do drużyny” i skanują kody QR swoich ról. Do zestawienia połączenia potrzebny jest internet (PeerJS Cloud i Google STUN). Wszyscy korzystają z tej samej wersji aplikacji.
+
+Każdy mag może zadawać pytania. Wystarczy, że jedna osoba zdobędzie odpowiedź. Cała drużyna ma wspólną Kronikę, Torbę, rozmowy i odblokowane tropy. Po zakończeniu śledztwa każdy mag składa własny raport. Rada przyjmie zgodne i poprawne odpowiedzi.
+
+„Kontynuuj” korzysta z zapisu w tej samej przeglądarce pod tym samym adresem. Zachowaj dane strony. Gra wczytuje zapisy od wersji 0.37.0. Jeśli w starszym zapisie masz już dowód, który teraz wymaga rozmowy, odpowiednia wymiana zdań trafi do Kroniki. Nie musisz powtarzać wykonanych czynności. Przy wznowieniu gry w drużynie gospodarz otwiera zapis, a goście skanują nowe zaproszenia.
 
 ## Przygotowanie stołu
 
 1. Wydrukuj assets/0200/mapa-a4.pdf na czterech arkuszach A4 w poziomie, w skali 100%. Do samouczka wystarczy arkusz A.
 2. Przytnij arkusze wzdłuż znaczników. U góry ułóż A i B, pod nimi C i D. Sklej arkusze od spodu. Cała mapa ma 570 × 396 mm.
-3. Wydrukuj assets/pracownia-a4.pdf i assets/0200/zetony-przedmioty-a4.pdf. Wytnij sześć żetonów i trzy karty. Karty połóż zakryte. Odkrywaj je zgodnie z poleceniami w grze.
+3. Wydrukuj assets/pracownia-a4.pdf i assets/0200/zetony-przedmioty-a4.pdf. Wytnij sześć żetonów i trzy karty. Karty A01, A02 i R01 pozostają zakryte do chwili, gdy ich symbole pojawią się w Torbie.
+4. Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie są cztery karty pionowe i dwie obrócone. Tnij według znaczników poza ilustracją. Najpierw oddziel oba rzędy. Pomiędzy rzędami pozostają 2 mm odpadu. Gotowa karta ma 70 × 120 mm.
 
-## Karty wnętrz
+## Wnętrza i aparat
 
-Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie są cztery karty pionowe i dwie obrócone. Tnij według znaczników umieszczonych poza ilustracją. Najpierw oddziel oba rzędy. Pomiędzy rzędami pozostają 2 mm odpadu. Gotowa karta ma 70 × 120 mm. Do samouczka wystarczy pierwszy arkusz kart. Druga sprawa wykorzystuje Dom Miar, Komorę celną i Archiwum. W trzeciej przydadzą się Biblioteka, Dom Echa, Dzwon Mgły, Lecznica i Apteka. W każdym wnętrzu można zbadać pięć elementów wystroju lub przedmiotów. Mieszkańcy mają osobne punkty rozpoznawania, a w gęstych grupach jeden wspólny.
+Pierwsza sprawa korzysta z Poczty i Apteki. W drugiej potrzebne będą Dom Miar, Komora celna i Archiwum. W trzeciej przydadzą się Biblioteka, Dom Echa, Dzwon Mgły, Lecznica i Apteka. Gdy pojawi się nazwa karty, połóż ją obok mapy. Dostęp jest wspólny dla całej drużyny.
 
-- Kiedy w wyniku odkrycia pojawi się nazwa karty, odłóż tę kartę obok mapy. Dostęp jest wspólny dla całej drużyny. Kronika zachowuje nazwę karty.
-- Rozpoznanie na mapie bada tylko to, co widać z ulicy. We wnętrzu skieruj aparat na wyciętą kartę. Trzymaj telefon równolegle do karty. Wystarczy charakterystyczny fragment ilustracji. Nazwa i brzegi karty mogą pozostać poza kadrem. Naprowadź krąg na interesujący Cię szczegół. Gdy pojawi się właściwa nazwa, dotknij ekranu. W grupie celuj w środek sylwetki. Jeśli cel zmieni się między dotknięciem a oderwaniem palca, czar nie zostanie rzucony.
-- Cele na mapie i kartach, składniki na stole oraz odpowiedzi w raporcie rozpoznaje aparat. Na ekranie pod Księgą czarów znajdziesz Notatnik. Dotknięcie pytania rozwija zapisaną poszlakę.
-- Wgraj całą zawartość ZIP razem z katalogiem assets. Pliki ar-data.js, features.js i pictures.js zawierają współrzędne, wzory rozpoznawania i ilustracje 160 postaci oraz 220 pozostałych celów na mapie. Wszystkie osoby w drużynie muszą korzystać z wersji 0.43.0.
+Pozwól przeglądarce korzystać z aparatu. Trzymaj telefon równolegle do kartki. Wyceluj kropką w postać lub przedmiot. Gdy krąg zmieni kolor na złoty i pojawi się właściwa nazwa, dotknij ekranu. W grupie celuj w środek sylwetki. We wnętrzu skieruj aparat na wyciętą kartę. Wystarczy charakterystyczny fragment ilustracji. Nazwa i brzegi karty mogą pozostać poza kadrem.
 
-## Pierwsze śledztwo
+Jeśli obraz jest rozmyty albo obok siebie są podobne szczegóły, odsuń nieco telefon od papieru. W kadrze powinien się znaleźć fragment otoczenia. Unikaj odblasków i cienia telefonu. Po zasłonięciu obiektywu lub zmianie sceny wyceluj ponownie.
 
-„Przesyłka za pokwitowaniem” to sprawa dla uczniów Gildii. Poczta twierdzi, że Hilary odebrał przesyłkę. Kupiec zarzeka się, że nie widział kuriera. Kto podpisał pokwitowanie?
+## Pracownia i magia
 
-- Gdy odkryjesz pierwszy trop, wstęp w Notatniku się zwinie. Dotknij tytułu, by do niego wrócić. W Aktach znajdziesz pytania bez odpowiedzi. Każde można rozwinąć, żeby przeczytać dodatkową poszlakę. Samodzielnie wybierasz cel i sposób badania.
-- Gdy zbierzesz wystarczająco dużo dowodów, w Notatniku pojawią się trzy możliwe wnioski. Błędna odpowiedź nie kosztuje many.
-- Kronika przechowuje dowody i wcześniejsze wpisy z Notatnika. Godziny przy dowodach pomogą ustalić kolejność wydarzeń na Osi czasu.
-- Karty A01, A02 i R01 pozostają zakryte do chwili, gdy ich symbole pojawią się w Torbie. Odkrycie kart nie wymaga osobnej akcji.
-- Gdy zabraknie many, dotknij „+5” i ułóż osiem trójek run. Mag może mieć najwyżej 8 punktów many.
-- W Pracowni pokaż oba żetony i znacznik stanowiska. Esencję echa dodajesz w aplikacji.
+- Do odczytu w Pracowni pokaż całe oznaczenie stanowiska i oba właściwe żetony. Esencję echa dodajesz w aplikacji.
 - Kiedy mikstura będzie gotowa, połóż jej żeton obok celu. Wybierz „Użyj mikstury” i skieruj krąg na cel.
-- Po zakończeniu śledztwa każdy mag składa własny raport. Rada przyjmie tylko zgodne i poprawne odpowiedzi.
+- Jeśli zabraknie many, dotknij „+5” i ułóż osiem trójek run. Mag może mieć najwyżej 8 punktów many.
 
-## Gra w drużynie
+## Krótki test na wydruku
 
-Gospodarz wybiera sprawę i liczbę graczy. Każdy gracz ma swój telefon i kod zaproszenia. Kronika i Torba są wspólne.
+1. Zacznij „Przesyłkę za pokwitowaniem”. W Rozpoznaniu skieruj celownik na siedzącego szachistę. Na początku ten cel jest niedostępny.
+2. Przenieś celownik na stojącego obok kupca w berecie. Zbadaj go i wybierz „Porozmawiaj”. Pytanie o złoty pył powinno być jeszcze ukryte.
+3. Zapytaj „Kto był z panem o 11.47?”. Wróć do śledztwa. Teraz można zbadać szachistę. Jeśli gracie w drużynie, sprawdźcie odpowiedź Hilarego w Kronice drugiego gracza.
+4. Po zbadaniu szachisty wybierz „Później”. Otwórz jego rozmowę z Notatnika. Po zadaniu pytania wróć do menu głównego i wybierz „Kontynuuj”. Sprawdź, czy odpowiedź została w Kronice.
+5. W dalszej części sprawy po znalezieniu pustej szkatułki wróć do Hilarego z Notatnika. Pojawi się pytanie o złoty pył na aksamicie. Odpowiedź otworzy nowy trop.
 
-Gość wybiera „Dołącz do drużyny” i skanuje kod QR gospodarza. Do zestawienia połączenia potrzebny jest internet (PeerJS Cloud i Google STUN). Przy wznowieniu gry gospodarz otwiera zapis, a goście skanują nowe zaproszenia swoich ról.
+## Testy kodu
 
-## Aparat
+Uruchom w katalogu gry polecenia Node.js.
 
-Pozwól przeglądarce korzystać z aparatu. Trzymaj telefon równolegle do kartki. Wyceluj kropką w postać lub przedmiot. Gdy krąg zmieni kolor na złoty i pojawi się właściwa nazwa, dotknij ekranu. Nie trzeba mieścić całej ilustracji w kręgu ani w kadrze. Najłatwiej rozpoznać wyraźny fragment z kilkoma szczegółami.
+- `node test-dialogues.cjs` sprawdza pytania, ich warunki, postęp i blokady dla 1-4 graczy.
+- `node test-city.cjs` sprawdza przebieg spraw z rozmowami, przedmioty, ilustracje i Oś czasu.
+- `node test-scenes.cjs` sprawdza położenia celownika na mapie i odrzucanie nieaktywnych akcji.
+- `node test-coordinates.cjs` sprawdza punkty mapy, kart i ilustracje wyników.
 
-Jeśli dwie wieże albo drogowskazy wyglądają tak samo, odsuń nieco telefon, aby w kadrze znalazł się też kawałek ulicy. Jeśli obraz jest rozmyty, zwiększ odległość od papieru. Unikaj odblasków i cienia telefonu. Do odczytu żetonów w Pracowni nadal potrzeba całego oznaczenia stanowiska i właściwych żetonów.
-
-Soczewka analizuje obraz na urządzeniu. Krótka utrata ostrości nie kasuje od razu wyboru. Po zasłonięciu obiektywu lub zmianie sceny wyceluj ponownie.
-
-## Wybór detalu w scenie
-
-W jednej scenie można zbadać kilka przedmiotów. Na Starym Rynku, obok Drukarni, skieruj środek kręgu na beczki w wozie, a potem na jego koło. Najpierw zobaczysz nazwę „Wóz z beczkami”, a potem „Koło wozu”. Po rzuceniu czaru badane miejsce rozświetli się na ilustracji. Jeśli szczegóły wyglądają podobnie, zostaw w kadrze sąsiedni przedmiot.
-
-## Testy
-
-W katalogu z plikiem index.html polecenie node test-city.cjs sprawdza każdą sprawę dla 1-4 graczy w dwóch kolejnościach badania tropów, nazwy żetonów, obszary wyboru na mapie oraz ilustracje wyników, wnętrza i godziny na Osi czasu. Polecenie node test-scenes.cjs sprawdza m.in. dziewięć położeń celownika przy każdym mieszkańcu. Polecenie node test-coordinates.cjs sprawdza celownik, opisy i punkty na kartach. Test aparatu na wydruku wykonaj osobno.
-
-## Szybki test z wydrukiem
-
-1. Na każdym telefonie sprawdź numer 0.43.0 i pozwól stronie używać aparatu.
-2. Przygotuj arkusz A i wyciętą kartę Poczty. Rozpocznij „Przesyłkę za pokwitowaniem”. W grze drużynowej połącz pozostałe telefony przed rozpoczęciem.
-3. W Notatniku rozdział „Kwit bez przesyłki” zaczyna się od zdania „Hilary umówił się z kurierem przy szachownicy na Starym Rynku”. Na rynku znajdź szachownicę. Skieruj Rozpoznanie na stojącego przy niej kupca. Następnie przesuń celownik na siedzącego szachistę. Pytanie o paczkę Hilarego powinno prowadzić do listu ogrodnika, a pytanie o wizytę kuriera do zeznania szachisty. Po każdej czynności sprawdź wpis w Kronice drugiej osoby.
-4. Zbadaj skrzynkę pocztową przy Poczcie. Gdy pojawi się nazwa karty, przenieś telefon nad jej ilustrację. Zbadaj pisarza na prawym końcu lady, wózek przy worku i kopertę na ladzie.
-5. Sprawdź złoty krąg przy lekkim drżeniu ręki i częściowo widocznej sylwetce. Zasłoń obiektyw. Wybór powinien zniknąć. Ponownie wyceluj, przytrzymaj palec na ekranie, zmień cel i puść. Liczba dowodów powinna pozostać bez zmian.
-6. Wróć do ekranu tytułowego i wznów zapis. Jeśli gracie w drużynie, połączcie się nowymi kodami. Porównajcie Kronikę oraz dostęp do Poczty.
+Test aparatu na papierze wykonaj osobno.

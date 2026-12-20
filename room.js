@@ -2,41 +2,31 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const edition='0430',key='chrono-city-hybrid-430',legacyKey='chrono-city-hybrid-310';
- const earlier=['0420','0410','0400','0390','0380','0370'];
- // 0.37 through 0.43 use the same evidence and role IDs. Old storage is
+ const edition='0440',key='chrono-city-hybrid-440',legacyKey='chrono-city-hybrid-310';
+ const earlier=['0430','0420','0410','0400','0390','0380','0370'];
+ // 0.37 through 0.44 use the same evidence and role IDs. Old storage is
  // left intact. New online sessions always require matching map editions.
  function migrate(state){
    state.edition=edition;
    const story=Stories[state.mission];
    if(!story||!Array.isArray(state.evidence)||!Array.isArray(state.history))return state;
-   // Old logs show the newest event first. Each evidence title is a question.
-   // The separate "seen" keys identify off-story inspections and their spells.
-   const results=[],inspections=[];
-   for(const entry of state.history.slice().reverse()){
-     if(!entry||typeof entry.title!=='string')continue;
-     if(entry.title.endsWith('?'))results.push(entry);
-     else if(entry.target)inspections.push(entry);
-   }
+   state.rev??=0;
+   // Only the old evidence entries used a question as title. Remove
+   // default map observations, including in saves with no evidence yet.
+   state.seen={};
+   state.history=state.history.filter(entry=>entry&&typeof entry.title==='string'&&
+     (!entry.target||entry.title.trimEnd().endsWith('?')));
+   const results=state.history.slice().reverse().filter(e=>e.title.trimEnd().endsWith('?'));
+   const steps=new Map(story.steps.map(x=>[x.id,x]));
    if(results.length===state.evidence.length){
-     const steps=new Map(story.steps.map(x=>[x.id,x]));
      results.forEach((entry,i)=>{
        const x=steps.get(state.evidence[i]);
-       if(!x||typeof entry.text!=='string')return;
+       if(!x)return;
+       entry.step=x.id;
        entry.title=x.q;
        entry.text=Case.evidenceText({...state,evidence:state.evidence.slice(0,i)},{...state,evidence:state.evidence.slice(0,i+1)},x);
      });
    }
-   const seen=Object.keys(state.seen||{});
-   if(seen.length===inspections.length)seen.forEach((stamp,i)=>{
-     const [kind,mission,id,action,idx,open]=stamp.split('/'),entry=inspections[i];
-     if(mission!==state.mission||entry.target!==id)return;
-     const place=ARData.places[id],card=Case.interiors[id],inside=kind.startsWith('W'),spot=inside?Number(idx):undefined;
-     if(!place||(inside&&!card?.spots[spot]))return;
-     entry.title=inside?card.name+' · '+card.spots[spot][2]:place[0];
-     const then=card&&open==='false'?{...state,evidence:[]}:state;
-     entry.text=Case.observation(then,id,action,spot);
-   });
    // Refresh the log while preserving the original order, players and votes.
    if(state.ending)state.ending=story.ending;
    const messages=Case.reportMessages;
@@ -47,10 +37,11 @@ const Room=(()=>{
        entry.title='Rozbieżne zeznania';entry.text=messages.different;
      }
      if(entry.title==='Rada prosi o wyjaśnienia')entry.text=messages.wrong;
-     if(state.ending&&entry.title==='Sprawa rozwiązana'){
+     if(state.ending&&['Sprawa rozwiązana','Sprawa zamknięta'].includes(entry.title)){
        entry.title=messages.complete;entry.text=state.ending;
      }
    }
+   Case.migrateDialogues(state);
    return state;
  }
  function read(slot=key){
@@ -119,6 +110,7 @@ const Room=(()=>{
    const item=latest();if(!item)return;
    if(item.legacy)return R.newEdition?.();
    if(item.g)return join();
+   previous.clear();
    R.state=item.st;R.host=true;R.me=0;R.local=R.state.count===1;R.mission=R.state.mission;
    if(R.local)enter();else roster()
  }
@@ -243,9 +235,26 @@ const Room=(()=>{
   if(!box.hidden)enter();else R.refresh?.();
   if(note&&note.p!==R.me)notify(name(note.p)+' · '+note.title);
  }
- function commit(p,a,t,e){
+ // Keep a window of one concurrent action per seat. If the team has moved
+ // on, a request must have been legal both when sent and when received.
+ const previous=new Map();
+ function commit(p,a,t,e,rev=R.state.rev){
+  const current=R.state;
+  const outdated=()=>({ok:false,title:'Nowe ustalenia',text:'Drużyna zdobyła nowe informacje. Sprawdźcie aktualne tropy w Notatniku.'});
+  let prior;
+  if(rev!==current.rev){
+   const past=previous.get(rev);
+   if(!past||past.mission!==current.mission||past.count!==current.count)return outdated();
+   prior=Case.apply(past,p,a,t,e);
+   if(!prior.result.ok||prior.state===past)return outdated();
+  }
   const out=Case.apply(R.state,p,a,t,e);
+  if(prior&&(out.state===current||prior.result.step!==out.result.step))return outdated();
   if(out.state!==R.state){
+   if(!R.local){
+    previous.set(current.rev,current);
+    if(previous.size>current.count)previous.delete(previous.keys().next().value);
+   }
    R.state=out.state;save();
    const note={p,title:out.result.title};
    if(!R.local)Link.broadcast(note);
@@ -271,6 +280,7 @@ const Room=(()=>{
     }else{
      R.state=Case.initial(i,R.mission);R.state.edition=edition;
     }
+    previous.clear();
     R.host=true;R.me=0;
     R.local=a==='local'||R.state.count===1;
     if(R.local){R.state.started=true;save();enter()}else if(a==='host')inviteQuick(1);else roster();

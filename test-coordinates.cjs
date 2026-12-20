@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
 global.self=global;global.postMessage=()=>{};
 global.importScripts=(...args)=>args.forEach(name=>vm.runInThisContext(fs.readFileSync(name.split('?')[0],'utf8')));
-importScripts('ar-worker.js','stories.js','vision.js');
+importScripts('ar-worker.js','stories.js','dialogues.js','vision.js');
 global.Game=require('./engine.js');
 const session=require('./case.js');
 let people=0,all=0;
@@ -29,8 +29,29 @@ for(const st of Object.values(Stories)){
  }
  if(st.chapters)assert.deepEqual(st.chapters.flatMap(x=>x[3].split(' ')),st.steps.map(x=>x.id));
 }
+// A valid coordinate is not enough. Neither the camera nor any role may
+// inspect evidence from the other cases or a later part of this one.
+for(const [m,st] of Object.entries(Stories)){
+ const s=session.initial(1,m),start=st.steps[0];
+ for(const id of Object.keys(ARData.targets)){
+  const permitted=Boolean(start.a==='eye'&&start.t===id);
+  assert.equal(session.accepts(s,'eye',id,{}),permitted,m+' '+id);
+  const out=session.apply(s,0,'eye',id);
+  assert.equal(out.result.ok,permitted,m+' '+id);
+  if(!permitted)assert.equal(out.state,s);
+ }
+ for(const [id,d] of Object.entries(Cards))for(let spot=0;spot<d.spots.length;spot++){
+  assert(!session.accepts(s,'eye',id,{spot}));
+  const out=session.apply(s,0,'eye',id,{spot});
+  assert.equal(out.state,s);assert(!out.result.ok);
+ }
+}
 for(const [n,skill] of [[2,'pulse'],[3,'memory'],[4,'spirit']]){
- let s=session.initial(n,'02'),p=session.owner(s,skill);
- assert.equal(session.apply(s,p,skill,'213').result.text,'„Stąd widzę kukiełki i kuglarza. Cudownie, niczego nie przegapię!”');
+ const s=session.initial(n,'02');
+ assert(!session.accepts(s,skill,'213',{}));
+ for(let p=0;p<n;p++){
+  const out=session.apply(s,p,skill,'213');
+  assert.equal(out.state,s);assert(!out.result.ok);
+ }
 }
 console.log('AR centers and results OK',Object.keys(ARData.targets).length,all)

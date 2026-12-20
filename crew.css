@@ -292,3 +292,90 @@ body .mission-home .muted,body .mission-card p,.game-shell .panel p,.game-shell 
 
 body :is(.notes .guild,.notes .parallel40,.panel,.entry,.ar-result-content .echo40,.story-result) p.page40.source41{color:#a7d6de;font:600 13px/1.35 system-ui,sans-serif;letter-spacing:.025em;margin-bottom:0}
 body :is(.notes .guild,.notes .parallel40,.panel,.entry,.ar-result-content .echo40,.story-result) p.source41+p.voice40{margin-top:.35em}
+
+/* Conversation and case-specific leads */
+.ar-v4 #ar-result .ar-dialog-actions{
+ display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:8px;flex:none
+}
+.ar-v4 #ar-result .ar-dialog-actions button{
+ margin:0;min-width:0;min-height:44px;font-size:15px;letter-spacing:normal;padding:7px 4px;white-space:normal
+}
+.ar-v4 #ar-result #ar-later{background:#1b263b;color:#e3ecff;border-color:#63718c}
+.conversation44{
+ width:min(100%,620px);min-height:100vh;min-height:100dvh;margin:0 auto;
+ display:flex;flex-direction:column;isolation:isolate;color:#f3ecde;
+ background:radial-gradient(ellipse at 32% 0%,#263d55 0%,#151f35 42%,#0d1629 90%)
+}
+.conversation44>header,.conversation44>footer{
+ position:sticky;z-index:3;background:#132035f7;backdrop-filter:blur(12px)
+}
+.conversation44>header{
+ top:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+ gap:13px;border-bottom:1px solid #49546a;padding:calc(env(safe-area-inset-top) + 14px) 18px 14px
+}
+.conversation44 h2{color:#f7dfb0;font:bold clamp(20px,5.7vw,25px)/1.15 Georgia,serif;margin:3px 0;overflow-wrap:anywhere}
+.conversation44 small,.person44 small,.notes .active44 small{
+ display:block;color:#a6dacb;font:600 12px/1.35 system-ui,sans-serif;letter-spacing:.025em
+}
+.conversation44>header small,.bridge44 small,.question44 small{
+ font-size:11px;letter-spacing:.09em;text-transform:uppercase
+}
+button.close44{min-width:44px;min-height:44px;background:transparent;color:#dae6ef;font-size:26px;line-height:1;border:1px solid #556782;padding:4px}
+.portrait44{
+ display:block;position:relative;width:64px;height:64px;overflow:hidden;border-radius:50%;
+ outline:1px solid #dcbd80;outline-offset:3px;background:#fff9eb
+}
+.portrait44 img{position:absolute;max-width:none;max-height:none;filter:sepia(.22);object-fit:fill}
+.dialogBody44{flex:1;padding:20px 18px 24px;min-width:0;overflow-wrap:anywhere}
+.conversation44 .reply44{margin:0 0 20px}
+.conversation44 .exchange44 b,.witnessLog44 .exchange44 b{display:block;color:#a8cede;font:600 15px/1.48 system-ui,sans-serif;margin:0 0 12px}
+.conversation44 .reply44 p.page40{
+ margin:0;padding:2px 3px 3px 16px;font:19px/1.51 Georgia,serif;color:#fff4db;
+ border-left:2px solid #d5b36f;white-space:pre-line;text-wrap:pretty
+}
+.conversation44 h3{margin:22px 0 12px;color:#e5e9f4;font:600 16px/1.36 system-ui,sans-serif}
+.options44{display:grid;gap:10px}
+.question44,.person44{
+ position:relative;display:block;width:100%;margin:0;min-height:52px;padding:13px 15px;
+ text-align:left;color:#f2f6ff;background:#1e2c47;border:1px solid #536480;
+ border-radius:12px;line-height:1.45;font-size:16px;white-space:normal;overflow-wrap:anywhere
+}
+.question44{padding-right:34px;font-weight:550}
+.question44:after{position:absolute;right:13px;top:50%;transform:translateY(-52%);content:'›';font:24px/1 Georgia;color:#b6c4df}
+.question44 small{color:#9edfd4;margin:0 0 4px}
+.question44.key44,.person44.urgent44{background:linear-gradient(115deg,#423525,#282b33);border-color:#bca16b}
+.question44.key44 small,.person44.urgent44 small,.person44.urgent44 b{color:#ffdc94}
+.bridge44{padding:12px 14px;margin:12px 0;border-radius:10px;background:#13383e;color:#dbf8ed;border:1px solid #437a74}
+.bridge44 b{display:block;margin-top:4px;font-size:16px;line-height:1.42}
+.conversation44>footer{bottom:0;padding:10px 18px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid #49546a}
+.conversation44>footer button{margin:0;width:100%;min-height:48px;color:#211d19;background:#edce95}
+.people44{margin:10px 0 14px}
+.people44 .person44{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:13px;align-items:center;
+ padding:12px 15px;margin:8px 0;background-color:#172c3c;border-color:#49617c}
+.person44 b{display:block;color:#f8eedb;font:bold 17px/1.28 Georgia,serif}
+.person44 small{margin-top:4px}
+.person44 i{font:24px/1 Georgia;color:#eed399}
+.speech44{position:relative;display:block;margin:0 auto 4px;width:22px;height:16px;border:1.6px solid currentColor;border-radius:5px;color:#edd09c}
+.speech44:before{content:'';position:absolute;top:6px;left:8px;width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:-5px 0 currentColor,5px 0 currentColor}
+.speech44:after{content:'';position:absolute;top:14px;left:5px;width:6px;height:5px;border-left:1.6px solid currentColor;transform:skewX(-35deg)}
+.people44 summary,.tip44 summary,.transcript44 summary{
+ color:#bad1ea;font:600 15px/1.45 system-ui,sans-serif;min-height:44px;padding:12px 0;cursor:pointer;overflow-wrap:anywhere
+}
+.tip44>p,.team44{color:#d5e0f3;font-size:15px;line-height:1.42}
+.notes .active44 small{margin-top:6px}
+.transcript44{border-top:1px solid #40516a}
+.dialogBody44 .transcript44{margin-top:18px}
+.transcript44 .exchange44{padding:8px 0 18px}
+.transcript44 .exchange44+.exchange44{border-top:1px solid #344359;padding-top:16px}
+.transcript44 .exchange44 b{margin-bottom:5px}
+.transcript44 .exchange44 p.page40{color:#eee4d0;font:17px/1.5 Georgia,serif;margin:0}
+@media (prefers-reduced-motion:no-preference){
+ .reply44,.bridge44{animation:speak44 .26s ease-out both}
+ @keyframes speak44{from{opacity:.1;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media (max-width:365px),(max-height:510px){
+ .portrait44{height:46px;width:46px}.conversation44>header{gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+ .conversation44 h2{font-size:18px}.dialogBody44{padding:15px 12px 20px}
+ .conversation44 .reply44 p.page40{font-size:18px}.question44{font-size:15px}
+}
+@media(max-height:480px){.conversation44>header,.conversation44>footer{position:static}}

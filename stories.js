@@ -36,7 +36,7 @@ globalThis.Stories={
     "group": "Kwit bez przesyłki",
     "q": "Po czym rozpoznamy paczkę Hilarego?",
     "note": "Szukajcie przy szachownicy kupca w berecie i z grubym łańcuchem na szyi.",
-    "text": "Hilary pokazuje list od ogrodnika: „O, tu ją macie. Szkatułka. Na mosiężnym narożniku pół słońca i trzy promienie. Takiej drugiej nie znajdziecie”.\n\nNa rysunku widać też zawartość: jedno nasiono złotolista, zamknięte w szklanej łusce, na aksamitnej wyściółce.",
+    "text": "Kupiec ściska w dłoni list od ogrodnika. Na dole strony widać szkic szkatułki. Na mosiężnym narożniku wyryto pół słońca z trzema promieniami.\n\nOgrodnik narysował też to, co zapakował do środka. Na aksamicie spoczywa jedno nasiono złotolista w szklanej łusce.",
     "chapter": 0
    },
    {
@@ -45,7 +45,7 @@ globalThis.Stories={
     "a": "eye",
     "q": "Czy o 11.47 przy szachownicy pojawił się kurier?",
     "note": "Zapytajcie człowieka siedzącego naprzeciwko Hilarego. To on może potwierdzić, czy kurier się pojawił.",
-    "text": "„Od wpół do dwunastej próbuję dać Hilaremu mata. Nikt do nas nie podchodził. Kwit? Sam go odwiązałem gołębiowi od nogi. Gołąb, o ile wiem, nie zażądał podpisu”.\n\nW rubryce na podpis są trzy kreski rozchodzące się jak wachlarz. W rogu widnieje pieczęć w kształcie liścia.",
+    "text": "„Od wpół do dwunastej siedzę tu z Hilarym. Nikt do nas nie podchodził. Kwit? Sam go odwiązałem gołębiowi od nogi”.\n\nW miejscu podpisu widnieją trzy kreski rozchodzące się jak wachlarz. W rogu kwitu ktoś odcisnął pieczęć w kształcie liścia.",
     "need": [
      "merchant"
     ],
@@ -147,7 +147,7 @@ globalThis.Stories={
     "group": "Pięć minut na rynku",
     "q": "Jaki znak pozostawia na bruku prawy but Leona?",
     "note": "Przy bramie z dwiema chorągwiami wypatrzcie biegnącego człowieka w czapce z piórem.",
-    "text": "11:42. Z podkówki prawego obcasa została połowa. Co drugi odcisk buta kończy się krótkim łukiem.\n\nWystający z torby mosiężny narożnik ma znak połowy słońca. Klamra torby jest pęknięta; zastępuje ją kawałek luźnego sznurka.",
+    "text": "11:42. Z podkówki prawego obcasa została połowa. Co drugi odcisk buta kończy się krótkim łukiem.\n\nWystający z torby mosiężny narożnik ma znak połowy słońca. Zamiast pękniętej klamry torbę spina luźno zawiązany sznurek.",
     "chapter": 1
    },
    {
@@ -173,7 +173,7 @@ globalThis.Stories={
     "group": "Przerwany występ",
     "q": "Dlaczego Leon i kuglarz na siebie wpadli?",
     "note": "Herolda poznacie po trąbce z chorągiewką i po śladach kuriera biegnących tuż obok.",
-    "text": "Herold dmie w trąbkę. Leon odruchowo odwraca głowę, a kuglarz cofa się za piłką. Zderzenie tyleż nieuniknione, co mało godne obu panów. Z pękniętej klamry torby zsuwa się sznurek.",
+    "text": "Herold dmie w trąbkę. Leon odruchowo odwraca głowę, a kuglarz cofa się za piłką. Wpadają na siebie. Z pękniętej klamry torby zsuwa się sznurek.",
     "chapter": 2
    },
    {
@@ -195,7 +195,7 @@ globalThis.Stories={
     "a": "past",
     "q": "Co Leon zebrał z bruku?",
     "note": "Wypatrzcie chłopca z obręczą niedaleko lalkarza.",
-    "text": "Obręcz rozdziera papier. Na bruku rozsypuje się kreda. Leon zgarnia ją i zawija z powrotem.\n\nZa plecami chłopca rozlega się głuche „bum”. Dziwne, bo obie pałeczki bębna leżą bez ruchu.",
+    "text": "Obręcz rozdziera papier. Na bruku rozsypuje się kreda. Leon zgarnia ją i zawija z powrotem.\n\nZa plecami chłopca rozlega się głuche „bum”.",
     "need": [
      "collision"
     ],
@@ -294,7 +294,7 @@ globalThis.Stories={
     "group": "Zguba na bruku",
     "q": "Przy czym Jan zatrzymał się ze szkatułką?",
     "note": "Znajdźcie łatany kaftan jeszcze raz, między rynkiem a rzeką. Tym razem Jan pochyla się nad koszem.",
-    "text": "Jan stoi przy fontannie i nerwowo przekłada bułki. Złoty pył błyszczy zarówno na pieczywie, jak i na brzegu fontanny. Ktoś zakładał, że złoto będzie dobrze chronione. Nie przewidział bułek.",
+    "text": "Jan pochyla się nad koszem i przekłada bułki po jednej. Na skórce każdej z nich błyszczą drobinki złotego pyłu. Ten sam pył osiadł na kamiennym brzegu fontanny.",
     "chapter": 3
    },
    {
@@ -320,7 +320,7 @@ globalThis.Stories={
     "group": "Zguba na bruku",
     "q": "Co stało się z zamkiem szkatułki?",
     "note": "Po prawej stronie fontanny leży pudełko z wgnieceniem przy zamku.",
-    "text": "11:47. Uderzenie w bęben złamało zamek. Gdy Jan postawił szkatułkę przy fontannie i odsunął kciuk, wieczko samo odskoczyło. Krople wody spadły na aksamit.\n\nZawartości nie ma. Na brzegu pudełka zostały trzy świeże rysy.",
+    "text": "11:47. Zamek pękł przy uderzeniu w bęben. Gdy Jan postawił szkatułkę na brzegu fontanny i cofnął kciuk, wieczko odskoczyło. Na aksamit spadły krople wody.\n\nTeraz szkatułka jest pusta. Na brzegu zostały trzy świeże rysy, a na wyściółce błyszczy złoty pył.",
     "chapter": 3
    },
    {
@@ -521,7 +521,7 @@ globalThis.Stories={
     "group": "Gniazdo na wieży",
     "q": "Czy da się uwolnić jajka bez rozbijania skorupek?",
     "note": "W Aptece zwróćcie się do kobiety przy stole z moździerzem, rozmawiającej z zakapturzonym klientem.",
-    "text": "„Miałam już takie gniazdo, tyle że obrósł je bluszcz. Jedna kropla Nalewki świtu, roślina znowu była nasionkiem. Pisklęta? Zdrowe, głośne, niewdzięczne”.\n\n„Przepis leży tu gdzieś na stole. A01, żebyście nie pomylili z miksturą na odciski”.",
+    "text": "„Miałam już takie gniazdo, tyle że obrósł je bluszcz. Jedna kropla Nalewki świtu, roślina znowu była nasionkiem. Pisklęta? Zdrowe, głośne, niewdzięczne”.",
     "card": 3,
     "chapter": 7
    },
@@ -535,7 +535,7 @@ globalThis.Stories={
     "group": "Gniazdo na wieży",
     "q": "Jak sprawić, żeby nalewka zadziałała tylko na złotolist?",
     "note": "Na przednim brzegu stołu, po prawej od rozsypanego ziela, leży recepta A01.",
-    "text": "Notatka aptekarki: „Szkło pamięta kształt nasiona sprzed kiełkowania. Z odłamka, przy pomocy pryzmatu, wydobądź jego obraz. Otrzymasz esencję echa; dzięki niej nalewka rozpozna właściwą roślinę”.\n\nDo przepisu potrzebne są jeszcze czysta rosa i świeży liść księżycowego ziela.",
+    "text": "Notatka aptekarki: „Szkło pamięta kształt nasiona sprzed kiełkowania. Pryzmat pozwoli ci wydobyć ten obraz nawet z odłamka szkła. Otrzymasz esencję echa; dzięki niej nalewka rozpozna właściwą roślinę”.\n\nDo przepisu potrzebne są jeszcze czysta rosa i świeży liść księżycowego ziela.",
     "card": 7,
     "chapter": 7
    },
@@ -655,7 +655,7 @@ globalThis.Stories={
      "seed"
     ],
     "group": "Do rąk własnych",
-    "q": "Dlaczego w szkatułce słychać trzy nasiona?",
+    "q": "Czy tym razem Hilary pokwituje odbiór przesyłki?",
     "note": "Wróćcie do kupca w berecie przy szachownicy na Starym Rynku.",
     "text": "Hilary unosi wieczko. „Zamawiałem jedno”, mówi po dłuższej chwili. Na aksamicie leżą trzy nasiona.\n\nPrzy każdym z trzech jajek ze zgrubienia korzenia zdążył wyrosnąć osobny pęd. Nalewka cofnęła wszystkie trzy do postaci nasion.",
     "chapter": 9
@@ -665,49 +665,49 @@ globalThis.Stories={
    [
     "Kwit bez przesyłki",
     "",
-    "Hilary umówił się z kurierem przy szachownicy na Starym Rynku. Tuż przed południem zamiast kuriera zjawił się gołąb. Ptak wylądował na stoliku z pokwitowaniem przywiązanym do nogi.\n\nZ kwitu jasno wynika, że Hilary odebrał paczkę o 11.47. Ale Hilary twierdzi że nie odebrał niczego. Ktoś się myli. Na początek wypytajcie kupca i jego partnera od szachów.",
+    "Hilary czekał na kuriera przy szachownicy na Starym Rynku. Zamiast kuriera przyleciał gołąb. Do nóżki miał przywiązany kwit, według którego kupiec odebrał przesyłkę o 11.47. Hilary przysięga, że niczego nie dostał.\n\nW zatrzymanym czasie można rozmawiać z echem świadka. Rozpoznanie przywoła echo Hilarego. Jeśli później zechcecie o coś dopytać, znajdziecie go w Notatniku.",
     "merchant rook mail dispatch sack post paper",
     ""
    ],
    [
     "Pięć minut na rynku",
     "",
-    "Leon wszedł przez bramę o 11.42. Pięć minut później księga ogłosiła sukces doręczenia. W zamrożonym mieście widać Leona kilkakrotnie, ale na rynku roi się od ludzi. Znajdźcie szczegół, który pozwoli odróżnić go od innych przechodniów.",
+    "Leon odebrał paczkę od ogrodnika. Od bramy do rynku prowadzi jedna droga, ale w strumieniu czasu widać na niej dziesiątki przechodniów. Jak rozpoznać ślady kuriera wśród tylu odcisków butów?",
     "heel late",
     ""
    ],
    [
     "Przerwany występ",
     "",
-    "Jeżeli Leon miał pecha na rynku, to najpewniej dokładnie tam, gdzie ślady prowadzą między kuglarzem a trębaczem. Ten drugi miał wyjątkowo dobry widok na drogę od bramy. Sprawdźcie jego wspomnienie.",
+    "Na plecach Leona zostały białe ślady dłoni. Kurier nie widział, kto go potrącił. Za to herold z trąbką stał tuż przy drodze i miał przed sobą cały rynek.",
     "herald collision hoop drum broom choice pair",
     "Gildia odblokowała Wizję przeszłości. Użyjcie jej, żeby zobaczyć wydarzenie z perspektywy świadka."
    ],
    [
     "Zguba na bruku",
     "",
-    "Wołanie ginie w muzyce. Za skrzypkiem ktoś schyla się po zgubę, a kurier biegnie dalej, zadowolony z siebie na kredyt.",
+    "Ktoś za plecami skrzypka woła za kurierem. Leon nie słyszy go wśród muzyki. Biegnie dalej, a człowiek, który go wołał, schyla się po coś na bruku.",
     "coat walk splash box",
     ""
    ],
    [
     "Pusta szkatułka",
     "",
-    "Ogrodnik oprószył wyściółkę złotym pyłem, który po zmoczeniu ciemnieje. Jeżeli w chwili otwarcia coś leżało na aksamicie, woda tego miejsca nie dosięgła. Zbadajcie je magicznie.",
+    "Złoty pył na bułkach pochodzi z wyściółki szkatułki. Po co ogrodnik posypał nim aksamit? Może wspomniał o tym w liście do Hilarego.",
     "empty velvet clock",
     "Macie dostęp do Magicznej analizy. Pozwoli odczytać ślady, których bez czaru nie sposób dostrzec."
    ],
    [
     "Trzy kreski",
     "",
-    "Jan twierdzi, że tylko chciał umyć dłonie z wosku. Z jego pamięci możemy wyczytać, co wydarzyło się, gdy puścił wieczko.",
+    "Gdy na kwicie pojawił się podpis, Jan trzymał kosz obiema rękami. Kto jeszcze był wtedy przy fontannie? W pamięci Jana zachowała się chwila, w której otworzyła się szkatułka.",
     "thought diary footprint sunSketch",
     "Gildia odblokowała Czytanie myśli. Wybierzcie świadka, by zajrzeć w jego ostatnie wspomnienie."
    ],
    [
     "Lot nad rynkiem",
     "",
-    "Sroka siedziała na latarni, ale Jan nie widział, co miała w dziobie. Czas zajrzeć jej w dziób przy pomocy Wyczuwania magii. Jeśli nasiono jest przy niej, zostawi złoty ślad.",
+    "Jan widział srokę na latarni nad rzeką. Z daleka nie rozpoznał, co trzymała w dziobie. Jeśli porwała nasiono, jego magię da się wyczuć nawet wysoko nad dachami.",
     "lamp inn roof",
     ""
    ],
@@ -779,7 +779,7 @@ globalThis.Stories={
     "a": "past",
     "q": "Co Marta rozpoznała na skrzyniach?",
     "note": "Sprawdźcie wspomnienie kobiety z liczydłem, stojącej przy księdze Iwa.",
-    "text": "„Pamiętasz, jak ojciec zamykał skrzynie ze śledziami? Ja rysowałam w glinie myszy z jednym uchem, ty dodawałeś ogonki. Wczoraj widziałam nasze myszy. Na wszystkich czterech skrzyniach! A według księgi to nowa dostawa”.",
+    "text": "W pamięci Marty wraca wczorajsza rozmowa z bratem.\n\n„Pamiętasz, Iwo, jak ojciec zamykał skrzynie ze śledziami? Ja rysowałam w glinie myszy z jednym uchem, ty dodawałeś ogonki. Wczoraj widziałam nasze myszy. Na wszystkich czterech skrzyniach! A według księgi to nowa dostawa”.",
     "need": [
      "victim"
     ],
@@ -966,7 +966,7 @@ globalThis.Stories={
     "group": "Ładunek pod płótnem",
     "q": "Jaki ładunek zgłoszono pod numerem przewozu 19?",
     "note": "Sprawdźcie otwartą księgę z dwiema zakładkami po lewej stronie Komory, naprzeciw kasjera.",
-    "text": "Przewoźnik Bor; jeden rejs, cztery skrzynie śledzi, każda po 60 funtów. Wynajęta łódź z jednym wiosłem. Przy śluzie dyżurował marynarz o kuli.\n\nNumer rejsu jest niepowtarzalny. Pod tym samym numerem kwituje się odbiór zapłaty w rejestrze na placu przed Komorą.",
+    "text": "Przewoźnik Bor miał przewieźć jednym rejsem cztery skrzynie śledzi po 60 funtów każda. Wynajęta łódź z jednym wiosłem. Przy śluzie dyżurował marynarz o kuli.\n\nNumer rejsu jest niepowtarzalny. Pod tym samym numerem kwituje się odbiór zapłaty w rejestrze na placu przed Komorą.",
     "card": 0
    },
    {
@@ -1217,7 +1217,7 @@ globalThis.Stories={
     ],
     "group": "Świadkowie z rynku",
     "q": "Co działo się przed śmiercią Iwa i w jej trakcie?",
-    "note": "Ułóżcie godziny z Kroniki: oddanie klucza, licytacja, pęknięcie plomb, śmierć Iwa.",
+    "note": "Co było najpierw? Porównajcie w Kronice godzinę pobrania klucza, początek licytacji, pęknięcie plomb i śmierć Iwa.",
     "text": "Wiktor zwrócił klucz, zanim zaczął licytację. Gdy plomby pękły, był już na rynku. Iwo zmarł minutę później, a celnik nadal przyjmował oferty."
    },
    {
@@ -1230,7 +1230,7 @@ globalThis.Stories={
     "group": "Świadkowie z rynku",
     "q": "Czy obecność na rynku wystarcza, żeby oczyścić Wiktora z zarzutu?",
     "note": "Fontanna dowodzi, gdzie był Wiktor, ale zwierciadło pamięta wcześniej wybraną pozycję strzałki.",
-    "text": "Alibi Wiktora jest prawdziwe. Nie dowodzi jednak jego niewinności. Zwierciadło mógł ustawić wcześniej i zostawić, a czar zadziałałby dopiero, gdy Iwo podpisał protokół.\n\nSprawdźcie jeszcze, czy celnik mógł nie zdawać sobie sprawy ze skutków. Instrukcję wyryto na głazie przy Domu Miar.",
+    "text": "Wiktor rzeczywiście był na rynku, kiedy zginął Iwo. Mógł jednak przestawić zwierciadło z samego rana. Czar zadziałał dopiero wtedy, gdy Iwo przyłożył pieczęć do protokołu.\n\nPozostaje jedno pytanie. Czy celnik wiedział, co się stanie z inspektorem?",
     "correct": 0,
     "options": [
      [
@@ -1297,7 +1297,7 @@ globalThis.Stories={
    }
   ],
   "beats": {
-   "victim": "Marta nie ma wątpliwości: „Wczoraj dmuchał trzydzieści świeczek. Dzisiaj umarł mi na rękach, stary jak nasz dziad. Miał bliznę na kciuku. Sama mu kiedyś wyciągałam stamtąd haczyk”.\n\nW strumieniu czasu nadal widać Martę i Iwa z otwartą księgą na nabrzeżu. Zacznijcie od inspektora.",
+   "victim": "„Wczoraj mój brat zdmuchnął trzydzieści świeczek. Dziś umarł mi na rękach, stary jak nasz dziad. Pytacie, skąd wiem, że to Iwo? Po bliźnie na kciuku. Sama mu kiedyś wyciągałam stamtąd haczyk”.\n\nW strumieniu czasu widać jeszcze Martę i Iwa na nabrzeżu. Inspektor trzyma otwartą księgę.",
    "cash": "Księga twierdzi, że wczoraj przypłynęły cztery nowe skrzynie śledzi. Marta twierdzi, że to skrzynie sprzed osiemnastu lat. Sprawdźcie, komu i za co wypłacono pieniądze w Komorze celnej.",
    "stand": "W porcie znajdziecie rejestr z wypłatą za przewóz numer 19. Niestety w miejscu podpisu rozlał się olej. Ktoś ma już tego dość i wniósł skargę. Zajrzyjcie do pulpitu skarg.",
    "clerk": "Wiktor miał wszelkie powody, by nie dopuścić do kontroli Iwa. Marta przypomniała sobie jednak coś, co może dać celnikowi alibi. Wysłuchajcie jej, zanim postawicie zarzut."
@@ -1340,7 +1340,7 @@ globalThis.Stories={
     "group": "Ostatnia wola mistrza",
     "q": "Co zostało na rękach mistrza po utracie mocy?",
     "note": "Przed Gabinetem wypatrzcie maga w gwiaździstej szacie przy dziewczynie z miotłą.",
-    "text": "Z dłoni Erazma sypią się srebrne drobiny. Dziewczyna zmiata je razem z kurzem. Chyba nie wszyscy wiedzą, ile warte jest srebro."
+    "text": "Na opuszkach palców Erazma połyskują drobiny srebra. Kiedy mistrz rozprostowuje dłoń, kilka z nich sypie się na bruk."
    },
    {
     "id": "dust",
@@ -1555,7 +1555,7 @@ globalThis.Stories={
     "group": "Trzy uderzenia",
     "q": "Jak uzyskano trzy uderzenia bez poruszania dzwonem?",
     "note": "Porównajcie dźwięk ze szklanej płyty i dźwięki z fontanny. Czy naturalne echo dałoby trzy identyczne szczeknięcia i zgrzyty?",
-    "text": "O siódmej aparat trzykrotnie odtworzył tę samą płytę. Pieczęć po trzecim uderzeniu posłusznie pękła. Człowiek, który nastawił zegar, mógł spokojnie odejść przed odtworzeniem.\n\nPęknięcie uruchamia również lirę w Domu Echa. Powtarza ona dokładną treść testamentu.",
+    "text": "O siódmej aparat trzykrotnie odtworzył tę samą płytę. Pieczęć po trzecim uderzeniu posłusznie pękła. Człowiek, który nastawił zegar, mógł spokojnie odejść przed odtworzeniem.",
     "options": [
      [
       "Trzykrotnie odtworzono jedno nagranie dzwonu.",
@@ -1659,7 +1659,7 @@ globalThis.Stories={
     "group": "Pod oknami Lecznicy",
     "q": "Kto przyszedł do Lecznicy przed rozbiciem lampki?",
     "note": "Znajdźcie dyżurną z miską między łóżkami a wózkiem z lekarstwami.",
-    "text": "„Przed siódmą zjawił się fachowiec z drabiną, zmienił knot nad łóżkiem. Rękawicę zostawił na łóżku koło wazonu z kwiatami”.\n\n„Szłam za nim, kiedy coś trzasnęło, a potem rozległ się krzyk. Otworzyłam drzwi. Kobieta z bukietem klęczała nad Teo, braciszkiem naszej pacjentki”.",
+    "text": "„Przed siódmą zjawił się fachowiec z drabiną, zmienił knot nad łóżkiem. Rękawicę zostawił na łóżku koło wazonu z kwiatami”.\n\n„Wracałam z miską wody, kiedy usłyszałam brzęk szkła, a potem krzyk. Otworzyłam drzwi. Kobieta z bukietem klęczała nad Teo, braciszkiem naszej pacjentki”.",
     "card": 3
    },
    {
@@ -1672,7 +1672,7 @@ globalThis.Stories={
     "group": "Pod oknami Lecznicy",
     "q": "Czy znaleziona rękawica pasuje do strzępka z Domu Echa?",
     "note": "Spójrzcie pod poduszkę łóżka przy tylnej ścianie, obok wazonu z kwiatami.",
-    "text": "Rękawica ma dwa mosiężne nity przy kciuku. Skórzany strzęp z fotela pasuje dokładnie do miejsca po trzecim nicie.\n\nNa mankiecie wyhaftowano literę K. W nitkach osiadł jasny pył taki jak na parawanie.",
+    "text": "Rękawica ma dwa mosiężne nity przy kciuku. Skórzany strzęp z fotela pasuje dokładnie do miejsca po trzecim nicie.\n\nNa mankiecie wyhaftowano literę K. W nitkach osiadł jasny pył.",
     "card": 8
    },
    {
@@ -1968,7 +1968,7 @@ globalThis.Stories={
     "group": "Ciepło dłoni",
     "q": "Czy po użyciu nalewki iskra opuści dłoń Teo?",
     "note": "Wróćcie do Teo na stołku przed Lecznicą. Zgodnie z receptą wystarczy kropla na dłoń.",
-    "text": "Nalewka spływa po oszronionych palcach. Iskra skacze na odłamek lampki. Nadgarstek Teo pulsuje już jednym, jego własnym rytmem.\n\nTeraz dar Erazma można cofnąć. Zasady znajdziecie w Księdze darowizn niedaleko Krypty."
+    "text": "Nalewka spływa po oszronionych palcach. Iskra skacze na odłamek lampki. Nadgarstek Teo pulsuje już jednym, jego własnym rytmem."
    },
    {
     "id": "runes",

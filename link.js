@@ -21,7 +21,7 @@ function dispatch(i,dc,msg){
  catch{drop(i);Promise.resolve().then(()=>Room.disconnected(i))}
 }
 function attach(i,pc,dc){
- let buf='';
+ let buf='',lastRequest=0,lastRevision=-1,mission,started=false;
  if(peers.get(i)?.pc!==pc){dc.close();return}
  peers.get(i).dc=dc;
  dc.onopen=()=>{if(peers.get(i)?.dc!==dc)return;if(Room.host)dispatch(i,dc,{state:Room.state,seat:i});Room.status()};
@@ -34,10 +34,21 @@ function attach(i,pc,dc){
   try{
    m=JSON.parse(raw);
    if(Room.host){
-    if(!Number.isInteger(m.id)||!Room.state.started||!Case.can(Room.state,i,m.a))throw Error();
-    const result=Room.commit(i,m.a,m.t,m.e);
+    const s=Room.state;
+    if(!Number.isSafeInteger(m.id)||m.id<=lastRequest||!s.started||
+       m.edition!==s.edition||m.mission!==s.mission||!Number.isSafeInteger(m.rev)||
+       m.rev<0||m.rev>s.rev||typeof m.a!=='string')throw Error();
+    if(m.a==='talk'&&(typeof m.t!=='string'||typeof m.e?.question!=='string'))throw Error();
+    lastRequest=m.id;
+    // The host checks both role and case progress, including simultaneous
+    // scans of the same witness and questions that were just answered.
+    const result=Room.commit(i,m.a,m.t,m.e,m.rev);
     dispatch(i,dc,{id:m.id,result});
    }else if(m.state&&m.seat===Room.me){
+    const s=m.state;
+    if(!Number.isSafeInteger(s.rev)||s.rev<0||s.rev<lastRevision||
+       (mission&&mission!==s.mission)||(started&&(!s.started||s.rev===lastRevision)))return;
+    lastRevision=s.rev;mission=s.mission;started=!!s.started;
     Room.receive(m.state,m.note);
    }else if(waiting.has(m.id)){waiting.get(m.id)(m.result);waiting.delete(m.id)}
   }catch{if(Room.host)dispatch(i,dc,{id:m?.id,result:{ok:false,title:'Błąd',text:'Nieprawidłowa akcja'}})}
@@ -47,9 +58,10 @@ function broadcast(note){for(const [i,v] of peers)if(connected(i))dispatch(i,v.d
 function ask(a,t,e){
  return new Promise(resolve=>{
   const id=++seq,fail=()=>{waiting.delete(id);resolve(unconfirmed())};
-  if(!connected(0))return fail();
+  if(!connected(0)||!Room.state?.started)return fail();
   const timer=setTimeout(fail,9000);waiting.set(id,r=>{clearTimeout(timer);resolve(r)});
-  dispatch(0,peers.get(0).dc,{id,a,t,e});
+  const {edition,mission,rev}=Room.state;
+  dispatch(0,peers.get(0).dc,{id,a,t,e,edition,mission,rev});
  });
 }
 async function encode(obj){
@@ -62,7 +74,7 @@ async function decode(str){
 }
 async function pair(i,code,online=false){
  const incoming=code?await decode(code.trim()):null;
- if(incoming&&incoming.edition!=='0430')throw Error('Różne wersje gry. Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.');
+ if(incoming&&incoming.edition!=='0440')throw Error('Różne wersje gry. Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.');
  if(incoming?.type==='answer'){
   const v=peers.get(i);
   if(!Room.host||!v||incoming.key!==v.key||!!incoming.online!==v.online)throw Error('To odpowiedź na inne zaproszenie.');
@@ -88,7 +100,7 @@ async function pair(i,code,online=false){
  if(peers.get(i)?.pc!==pc)throw Error('Próba anulowana.');
  const {type,sdp}=pc.localDescription;
  if(!sdp.includes('a=candidate:'))throw Error('Brak lokalnego adresu. Zezwól na kamerę i dostęp do sieci lokalnej, potem ponów próbę.');
- return encode({type,sdp,key,online,seat:incoming?.seat||i,edition:'0430'});
+ return encode({type,sdp,key,online,seat:incoming?.seat||i,edition:'0440'});
 }
 function stop(){scanID++;stream?.getTracks().forEach(t=>t.stop());stream=null}
 async function scan(video,cb){
