@@ -1,7 +1,6 @@
 /* AR camera overlay, powered by local planar marker tracking. */
 (function(root){'use strict';const D=root.ARData,T=root.ARTracker;let options={};let overlay=null,stream=null,video=null,canvas=null,ctx=null,raf=0,session=0,lastDraw=0,H=null,markers=[],candidate=null,reticle=[.5,.5],mode=null,spell=null,effect=null,callbacks=null,cameraStarting=false;
 let worker=null,ready=false,busy=false,frameId=0,epoch=0,lastScan=0,lastPose=0,lastSeen=0,pendingKey='',pendingCount=0,lastResultTime=0,scanCanvas=null,scanCtx=null,resizeObserver=null,displayPoint=null,frameWidth=0,frameHeight=0,debugMs=0,tapFreeze=0;
-const sources41=new Set(["Z regulaminu Poczty","Z notatek aptekarki","Słowa Marty do Iwa","Z listu lustrzarki do ucznia","Myśli Bora","Ze skargi złożonej w porcie","Z zapisków Anny","Z przepisu Anny na Atrament prawdy","Zeznanie Marty","Zeznanie Lei","Pouczenie na odwrocie kwitu","Napis przy Domu Miar","Wspomnienie profesora Neriego","Z listu Iny do prawniczki","Z raportu dyżurnej","Zeznanie pomocnika z pralni","Myśli doktora Kosa","Z recepty doktora Kosa","Z przepisów o dziedziczeniu mocy","Z listu mistrza Erazma"]);
 const LOCK_MS=2800,POSE_MS=1100,SCAN_MS=50;
 let acquiredAt=0,pressedTarget=null;
 // Only bridge brief gaps in the same scene. A changed subject, a blank
@@ -24,7 +23,7 @@ function prepare(){
  if(retire)clearTimeout(retire);
  retire=0;
  if(warm)return warm;
- const w=new Worker('ar-worker.js?v=42.0');
+ const w=new Worker('ar-worker.js?v=43.0');
  const item=warm={worker:w,ready:false,failed:false};
  w.onmessage=e=>{
   if(item!==warm)return;
@@ -123,7 +122,7 @@ if(m.pose?.source==='card'){
  if(mode!=='spell'||options.action!=='eye'||!d){resetCandidate();return}
  const access=Case.access(callbacks.getState(),target);
  if(!access||!aimed||!Number.isInteger(spot)||!d.spots[spot]){
-   resetCandidate();status(access?d.name+' · Wyceluj w szczegół':'Karta zamknięta');return;
+   resetCandidate();status(access?d.name+' · Wyceluj w szczegół':Case.attempts.closed);return;
  }
  H={toScreen:p=>T.project(f,p),source:'card'};lastPose=lastResultTime;
  const token=d.name+' · '+d.spots[spot][2];
@@ -151,7 +150,7 @@ let sending=-1;async function cast(){if(sending===session||!candidate||effect||p
  }catch(err){
   console.error(err);
   result={ok:false,title:'Brak potwierdzenia',text:'Połączenie mogło się urwać. Jeśli w Kronice nie ma nowego wpisu, spróbuj jeszcze raz.'}
- }finally{if(sending===id)sending=-1}if(session!==id||!overlay)return;effect={...c,result,start:performance.now()};if(!displayPoint)displayPoint=[...reticle];epoch++;updateMana();refreshButton();status('Wynik działania');const r=$('#ar-result');r.classList.toggle('cast31',!!result.ok&&!result.cached&&mode==='spell');r.hidden=false;r.scrollTop=0;r.classList?.toggle('has-scene',true);$('#ar-close').disabled=true;$('#ar-select').disabled=true;overlay.querySelectorAll('[data-armode]').forEach(b=>b.disabled=true);r.innerHTML=`<div class="ar-result-content"><div class="eyebrow">${!result.ok?'Przerwana próba':result.step?'Trop':'Obserwacja'}</div><h3>${safe(result.title)}</h3>${resultScene(c,result)}<div class="echo40">${String(result.text||'').trim().split(/\n\s*\n/).map(x=>'<p class="page40'+(sources41.has(x)?' source41':x.startsWith('„')?' voice40':'')+'">'+safe(x.replace(/(^|\s)([aiouwz]) /gi,'$1$2\u00a0'))+'</p>').join('')}</div>${(result.clues||[]).map(k=>`<span class="tag">+ ${safe(k)}</span>`).join(' ')}${result.cached?'<div class="ar-free">Ponowne odczytanie · bez utraty many</div>':''}</div><button id="ar-next" class="primary wide">DALEJ</button>`;$('#ar-next').onclick=result.nextChapter?close:clearEffect;r.querySelector('.ar-result-content').scrollTop=0;}
+ }finally{if(sending===id)sending=-1}if(session!==id||!overlay)return;effect={...c,result,start:performance.now()};if(!displayPoint)displayPoint=[...reticle];epoch++;updateMana();refreshButton();status('Wynik działania');const r=$('#ar-result');r.classList.toggle('cast31',!!result.ok&&!result.cached&&mode==='spell');r.hidden=false;r.scrollTop=0;r.classList?.toggle('has-scene',true);$('#ar-close').disabled=true;$('#ar-select').disabled=true;overlay.querySelectorAll('[data-armode]').forEach(b=>b.disabled=true);r.innerHTML=`<div class="ar-result-content"><div class="eyebrow">${!result.ok?'Przerwana próba':result.step?'Trop':'Obserwacja'}</div><h3>${safe(result.title)}</h3>${resultScene(c,result)}<div class="echo40">${Vision.prose(result.text)}</div>${(result.clues||[]).map(k=>`<span class="tag">+ ${safe(k)}</span>`).join(' ')}${result.cached?'<div class="ar-free">Ponowne odczytanie · bez utraty many</div>':''}</div><button id="ar-next" class="primary wide">DALEJ</button>`;$('#ar-next').onclick=result.nextChapter?close:clearEffect;r.querySelector('.ar-result-content').scrollTop=0;}
 function ring(p,t,kind='normal'){const x=p[0],y=p[1],r=18+6*Math.sin(t/240);ctx.save();ctx.translate(x,y);ctx.strokeStyle=kind==='secret'?'#ffcf6d':'#d7baff';ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=14;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();ctx.setLineDash([5,6]);ctx.rotate(t/1000);ctx.beginPath();ctx.arc(0,0,r+7,0,Math.PI*2);ctx.stroke();ctx.restore();}
 function revealArt(e,p,t,w,h){if(!e.result.ok||e.result.title==='Brak magicznego echa')return false;const anim=e.result.animation;if(!anim)return false;const age=t-e.start,progress=Math.min(1,age/1800),ease=progress*progress*(3-2*progress);const origin=e.point||D.targets[e.target]||D.targets['02'];let A=H?.toScreen(origin),X=H?.toScreen([origin[0]+70,origin[1]]),Y=H?.toScreen([origin[0],origin[1]+70]);if(H?.source!=="card"&&A&&X&&Y&&[...A,...X,...Y].every(Number.isFinite)&&t-lastPose<POSE_MS){e.artMatrix=[(X[0]-A[0])*w/70,(X[1]-A[1])*h/70,(Y[0]-A[0])*w/70,(Y[1]-A[1])*h/70,A[0]*w,A[1]*h];}ctx.save();if(e.artMatrix){ctx.transform(...e.artMatrix);if(anim==='seal')ctx.scale(1.45,1.45);}else{ctx.translate(p[0],p[1]-20);ctx.scale(w/520,w/520);}ctx.lineJoin='round';ctx.lineCap='round';function glow(x,y,r,c){const g=ctx.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(100,50,160,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);}function line(points,color,width=2){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();points.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.stroke();}
 const cast=e.result.fx||e.action;

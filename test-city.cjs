@@ -78,6 +78,9 @@ for(const m of Object.values(Stories)){
  for(const e of Object.values(m.events))assert(!/\d\d:\d\d/.test(e));
  for(const x of m.steps){
   assert(x.note?.length>20&&x.note===C.hint(x));
-  assert(!/\b(wybierz|kliknij|wskaż|naciśnij|zeskanuj|użyj|narysuj|przesuń|zaznacz)\s/i.test([x.q,x.note,x.text].join(' ')));
+  // Spoken or written evidence can contain instructions addressed to an NPC.
+  // Check the narrator, questions and hints for direct UI commands.
+  const narration=x.text.replace(/„[^”]*”/gu,' ');
+  assert(!/\b(wybierz|kliknij|wskaż|naciśnij|zeskanuj|użyj|narysuj|przesuń|zaznacz)\s/i.test([x.q,x.note,narration].join(' ')),x.id);
  }
 }

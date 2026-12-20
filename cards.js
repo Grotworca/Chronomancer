@@ -48,24 +48,24 @@ globalThis.Cards={
   ],
   "order": 4,
   "people": [
-   "Kobieta przyciska zwoje do piersi. Najkrótszy wysunął się tak daleko, że ledwie przytrzymuje go brodą.",
-   "Archiwista zagląda za rząd pudeł. Sądząc po kurzu na czapce, nikt tu od dawna nie szukał dokumentów.",
-   "Kartograf nanosi na plan bieg rzeki od mostu do młyna. Przy każdym zakolu porównuje nową linię ze starym szkicem."
+   "Archiwistka z całych sił przytrzymuje zwoje przy piersi. Najkrótszy wysunął się tak bardzo, że ratuje go tylko jej broda.",
+   "Archiwista zagląda za pudełka. Warstwa kurzu na jego nakryciu głowy to znak, że dawno tam nikt nie zaglądał.",
+   "Kartograf nanosi na plan bieg rzeki od mostu do młyna; przy każdym zakolu porównuje nową linię ze starym szkicem."
   ],
   "detail": [
-   "Na dawnym planie Starego Rynku w miejscu dzisiejszej fontanny zaznaczono dwie lipy.",
-   "Spod zagiętego rogu planu rzeki wystaje kartka z odręcznymi notatkami.",
-   "Przerywana linia od Wieży Snu do rzeki wyznacza dawną trasę obchodu latarnika."
+   "Stary plan rynku nie pokazuje fontanny. W tym miejscu rysownik umieścił dwie lipy.",
+   "Zagięty róg planu rzeki zasłania kartkę z ręcznie zapisanymi uwagami.",
+   "Przerywana kreska między Wieżą Snu a rzeką to stara trasa codziennego obchodu latarnika."
   ],
   "traces": [
-   "Pod drabiną leżą okruchy laku. Na największym zachował się fragment miejskiego herbu z pieczęci.",
-   "Na obręczy wyryto datę zaćmienia. Według kronik właśnie tego dnia otwarto Archiwum.",
-   "Prasa ściska między arkuszami bibuły kartę zalanej księgi. Na bibule odbił się zarys liter."
+   "Okruchy laku leżą pod drabiną. Na największym ocalał fragment miejskiego herbu z pieczęci.",
+   "Data zaćmienia na obręczy odpowiada według kronik dniowi otwarcia Archiwum.",
+   "Prasa ściska między arkuszami bibuły kartę zalanej księgi; na bibule odbił się zarys liter."
   ],
   "near": [
-   "Na najstarszym zwoju zachował się wykaz drzew w szkolnym ogrodzie. Ostatni wiąz powaliła burza.",
-   "W beczułce stoją plany dawnych wałów. Brunatna smuga na pergaminie pokazuje, dokąd woda sięgnęła w samym Archiwum.",
-   "W spisie dawnych latarników przez pięć pokoleń powtarza się jedno nazwisko. Matki uczyły córki tego samego fachu."
+   "Na najstarszym zwoju ocalał wykaz drzew w szkolnym ogrodzie. Ostatni wiąz powaliła burza.",
+   "Plany dawnych wałów stoją w beczułce. Brunatna smuga na pergaminie pokazuje, dokąd woda sięgnęła w samym Archiwum.",
+   "Spis latarników przez pięć pokoleń nosi to samo nazwisko. Matki przyuczały córki do swojego fachu."
   ]
  },
  "24": {
@@ -117,24 +117,24 @@ globalThis.Cards={
   ],
   "order": 10,
   "people": [
-   "Kapłan stoi na najwyższym stopniu. W ciszy między słowami modlitwy słychać jeszcze jego oddech.",
-   "Mnich prowadzi kadzielnicę szerokim łukiem. Z otworków w pokrywie wysnuły się trzy cienkie wstążki dymu.",
-   "Kobieta pochyliła głowę nad oparciem ławy. Między dłońmi trzyma wstążkę zdjętą z dziecięcego bucika."
+   "Kapłan stoi na najwyższym stopniu. W ciszy między słowami modlitwy wciąż słychać jego oddech.",
+   "Mnich prowadzi kadzielnicę szerokim łukiem; z otworków w pokrywie wysnuły się trzy cienkie wstążki dymu.",
+   "Kobieta pochyliła głowę nad oparciem ławy; między dłońmi trzyma wstążkę zdjętą z dziecięcego bucika."
   ],
   "detail": [
-   "Po obu stronach ołtarza stoją bukiety świeżych kwiatów. W kielichu jednego z nich śpi pszczoła.",
-   "Na dolnym stopniu wyryto imiona ludzi, którzy ratowali sąsiadów podczas powodzi. Przy wielu nazwiskach widnieje mała łódź.",
-   "Świece na ołtarzu płoną równym światłem. W mosiężnej podstawie krzyża odbija się każdy płomyk z osobna."
+   "Po obu stronach ołtarza stoją bukiety świeżych kwiatów; w kielichu jednego z nich śpi pszczoła.",
+   "Na dolnym stopniu wyryto imiona ludzi, którzy ratowali sąsiadów podczas powodzi. Przy wielu nazwiskach jest mała łódź.",
+   "Świece na ołtarzu płoną równym światłem; w mosiężnej podstawie krzyża odbija się każdy płomyk z osobna."
   ],
   "traces": [
-   "Kamień ściemniał tam, gdzie wchodzący zwykle opierają dłoń. Woda w misie jest zimna i zupełnie przejrzysta.",
-   "Z wąskiej szpary w skarbonie wystaje róg kartki. Ktoś włożył do środka prośbę o modlitwę.",
-   "Za szkłem leży kawałek starego drewna. Tabliczka głosi, że to fragment pierwszego mostu we Wronim Brodzie."
+   "Kamień ściemniał tam, gdzie wchodzący zwykle opierają dłoń; woda w misie jest zimna i zupełnie przejrzysta.",
+   "Z wąskiej szpary w skarbonie sterczy róg kartki. Ktoś włożył do środka prośbę o modlitwę.",
+   "Kawałek starego drewna leży za szkłem. Tabliczka głosi, że to fragment pierwszego mostu we Wronim Brodzie."
   ],
   "near": [
-   "Przy świecach leży garść krótkich knotów. Zakrystian zbiera je do małych lampek, które nocą oświetlają schody.",
-   "Kilka świec wyróżnia się zielonkawym woskiem. Takie odlewają rodziny flisaków przed pierwszym rejsem po zimie.",
-   "Zakrystian przenosi ogień z jednej świecy na drugą. Wzdłuż całego stolika ciągnie się rząd zapalonych knotów."
+   "Garść krótkich knotów leży przy świecach. Zakrystian zbiera je do małych lampek, które nocą oświetlają schody.",
+   "Parę świec wyróżnia się zielonkawym woskiem. Takie odlewają rodziny flisaków przed pierwszym rejsem po zimie.",
+   "Zakrystian zapala kolejne knoty, przenosząc płomyk ze świecy na świecę. Stolik zaczyna świecić całym rzędem."
   ]
  },
  "28": {
@@ -201,27 +201,27 @@ globalThis.Cards={
   ],
   "order": 1,
   "people": [
-   "Sortownik sięga po listy z górnej przegródki. Na kopertach widać adresy z tej samej ulicy.",
-   "Kurier podtrzymuje paczkę od spodu. Sznurek wrzyna się w papier i na jednym rogu zdążył go już przeciąć.",
-   "Urzędniczka podaje pakunek tak, żeby kurier mógł odczytać adres bez odwracania paczki.",
-   "Pisarz zatrzymał pióro nad rubryką na podpis. Na końcu stalówki drży kropla atramentu.",
-   "Pracownik wsunął obie ręce do worka. Ostatni list utkwił w podszewce.",
-   "Tragarz skręca w stronę lady. Na zakręcie najwyższa paczka zsunęła się ze stosu o szerokość dłoni."
+   "Sortownik sięga po listy z górnej przegródki. Na kopertach można dostrzec adresy z tej samej ulicy.",
+   "Kurier podtrzymuje pakunek dłonią od dołu. Sznurek naciągnięto tak mocno, że zdążył przeciąć papier przy narożniku.",
+   "Urzędniczka podaje pakunek tak, by kurier mógł odczytać adres bez odwracania paczki.",
+   "Pióro pisarza zawisło nad rubryką „Podpis”. Kropla atramentu na stalówce wygląda, jakby też na coś czekała.",
+   "Pracownik nurza obie dłonie w worku. Ostatni list opiera się doręczeniu i zaklinował się w podszewce.",
+   "Tragarz skręca w stronę lady; na zakręcie najwyższa paczka zsunęła się ze stosu o szerokość dłoni."
   ],
   "detail": [
-   "Na odwrocie koperty drobnym drukiem wypisano warunki doręczenia przesyłki.",
-   "Na ladzie suszą się dwie koperty z portowymi stemplami. Woda rozmyła atrament na obu adresach.",
-   "W świetle świecy na kopercie widać znak wodny papierni. Na skrzydłach sowy połyskują drobinki miki."
+   "Na odwrocie koperty drobny druk. Cała pocztowa mądrość dotycząca zasad doręczania przesyłek.",
+   "Na ladzie schną dwie koperty z pieczęciami portowymi. Na obu woda rozmyła adresy.",
+   "Przy świecy przez kopertę prześwituje znak wodny papierni. Na skrzydłach sowy drobiny miki."
   ],
   "traces": [
-   "Pisarz podłożył pod dzwonek krążek sukna. Dzwonek nie przesuwa się już po ladzie, a jego głos nadal słychać na zapleczu.",
-   "Na worku wyszyto kopertę. Gruba nić na dolnym szwie jest jeszcze jasna po niedawnej naprawie.",
-   "Pod uchwytem wózka mieści się rejestr przesyłek. Obok każdego numeru zapisano wynik ważenia paczki."
+   "Pod pocztowym dzwonkiem podkładka z sukna. Nie ślizga się już po ladzie, za to na zapleczu nadal słychać jego dźwięk.",
+   "Na worku emblemat koperty. Jaśniejsza gruba nić na dole zdradza świeżo zaszyty szew.",
+   "Pod uchwytem wózka wisi rejestr przesyłek. Obok ich numerów urzędnik zapisał wagę każdej paczki."
   ],
   "near": [
-   "W najszerszej przegródce leżą katalogi ogrodnicze. Przy każdej roślinie podano porę siewu i czas kiełkowania.",
-   "Na listach z Domu Miar widnieją dwie różne pieczęcie. Jedna należy do mierniczego, druga do inspektora.",
-   "Listy do pacjentów Lecznicy podzielono według numerów sal. Najwięcej przesyłek czeka na dzieci."
+   "Katalogi ogrodnicze leżą w najszerszej przegródce. Przy każdej roślinie podano porę siewu i czas kiełkowania.",
+   "Na listach z Domu Miar są dwie różne pieczęcie. Jedna należy do mierniczego, druga do inspektora.",
+   "Korespondencja do Lecznicy podzielona jest według numerów pokoi. Najwięcej przesyłek otrzymają małe dzieci."
   ]
  },
  "32": {
@@ -283,26 +283,26 @@ globalThis.Cards={
   ],
   "order": 11,
   "people": [
-   "Karczmarka trzyma dzban nisko nad kubkiem gościa. Odmierza mu piwo po kreskę, którą sam wyrył w cynie.",
-   "Gość uniósł kubek nad ladę. Przytrzymuje go oburącz, gdy karczmarka nalewa piwo.",
-   "Lutnista pochyla głowę nad instrumentem. Ostatnią strunę naciągnął za mocno i teraz ostrożnie luzuje kołek.",
-   "Śpiewak zamknął oczy przy długiej nucie. Kufel w jego dłoni jest wciąż pełny.",
-   "Kobieta przysunęła się do stołu. Zna tę balladę i już układa usta do refrenu."
+   "Karczmarka nalewa piwo do kreski, którą gość własnoręcznie wyrył w cynowym naczyniu.",
+   "Gość trzyma nad ladą kubek oburącz, czekając, aż zostanie napełniony.",
+   "Lutnista przesadził z naciągnięciem ostatniej struny. Garbi się nad instrumentem i powoli luzuje kołek.",
+   "Śpiewak zamknął oczy przy długiej nucie. Kufel w jego dłoni jest nadal pełny.",
+   "Kobieta przysunęła się do stołu. Refren tej ballady zna, już się szykuje do śpiewu."
   ],
   "detail": [
-   "Na beczce karczmarka zapisała kredą rachunek trupy kuglarzy. Zapłacili za nocleg i śniadanie przed występem na rynku.",
-   "Na beczce widać stempel bednarza z nabrzeża. Między klepkami tkwi jeszcze świeży mech, którym uszczelnił dno.",
-   "Kranik przy środkowej beczce przecieka. Nawet przez śpiew gości słychać krople uderzające o blachę."
+   "Kredowy rachunek kuglarzy na beczce poświadcza zapłatę za nocleg i śniadanie przed występem.",
+   "Na beczce można dostrzec stempel bednarza z nabrzeża. Między klepkami tkwi jeszcze świeży mech, którym uszczelnił dno.",
+   "Środkowa beczka ma nieszczelny kran. Między śpiewaniem gości wyraźnie przebija dźwięk kropli na blasze."
   ],
   "traces": [
-   "Na żelaznej obręczy zostało kilka ogarków z wczorajszej uczty. Wosk skapuje dokładnie między stołami.",
-   "Pies zwinął się przy schodach z nosem pod łapą. Z tej pozycji może jednym okiem doglądać kuchni.",
-   "Na środku dywanika runo jest niemal starte. Gdy zaczyna się muzyka, karczmarka odsuwa stąd stół."
+   "Na żelaznej obręczy zostało parę ogarków z wczorajszej uczty. Wosk skapuje dokładnie między stołami.",
+   "Pies zwinął się przy schodach z nosem pod łapą; z tej pozycji może jednym okiem doglądać kuchni.",
+   "Na środku dywanika runo jest niemal starte; gdy zaczyna się muzyka, karczmarka odsuwa stąd stół."
   ],
   "near": [
-   "W kociołku pęcznieją kluski. Jedna wypłynęła na wierzch, tuż obok pływającego w rosole listka pietruszki.",
-   "W wywarze widać skórkę cytryny i liść laurowy. Karczmarka gotuje dziś zupę rybną.",
-   "Wygasły ostatnie węgle, a pod pokrywką wciąż bulgocze gulasz. Grube żeliwo długo trzyma ciepło."
+   "W kociołku pęcznieją kluski. Jedna wypłynęła na wierzch, zaraz obok pływającego w rosole listka pietruszki.",
+   "W wywarze można dostrzec skórkę cytryny i liść laurowy. Karczmarka gotuje dziś zupę rybną.",
+   "Wygasły ostatnie węgle, a pod pokrywką nadal bulgocze gulasz. Grube żeliwo długo trzyma ciepło."
   ]
  },
  "36": {
@@ -354,24 +354,24 @@ globalThis.Cards={
   ],
   "order": 12,
   "people": [
-   "Drukarz wyciąga odbitkę w stronę światła. Sprawdza, czy przy dolnym brzegu litery odcisnęły się równie wyraźnie jak u góry.",
-   "Czeladnik trzyma arkusz za rogi. Stara się nie pobrudzić palcami świeżej odbitki.",
-   "Korektor porównuje odbitkę z rękopisem. Zaznaczył ołówkiem literę, którą zecer wstawił do góry nogami."
+   "Drukarz trzyma próbny egzemplarz pod światło, sprawdzając, czy wiersze u dołu wyszły tak wyraźnie jak górne.",
+   "Czeladnik podnosi arkusz za same rogi. Świeżą farbę bardzo łatwo zniszczyć nieuważnym dotykiem.",
+   "Korektor znalazł literę odwróconą przez zecera do góry nogami. Oznacza ją ołówkiem, porównując druk z rękopisem."
   ],
   "detail": [
-   "Na prasie zostały odbitki pocztowych formularzy. Rubrykę na nazwisko adresata oddzielono grubą linią od miejsca na podpis.",
-   "Świeża odbitka przedstawia plan rzecznych przystani. Farba na nazwach portów jeszcze lśni.",
-   "Na prasie została odbitka szerokiej, czarnej ramki. Drukarz używa takiej do ogłoszeń żałobnych."
+   "Odbitki pocztowych formularzy zostały na prasie. Rubrykę na nazwisko adresata oddzielono grubą linią od miejsca na podpis.",
+   "Drukowany plan przystani pachnie jeszcze farbą. Nazwy portów są świeże i połyskliwe.",
+   "Odbitka na prasie nosi szeroką czarną obwódkę, jakiej drukarz używa przy drukowaniu klepsydr pogrzebowych."
   ],
   "traces": [
-   "Na sznurze schną jeszcze mokre odbitki. Najbliższa okna wybrzuszyła się od przeciągu.",
-   "Pod wierzchnią kartą leży listek paproci. W papierni zaznaczają w ten sposób koniec każdej ryzy.",
-   "W beczce stoją zwinięte afisze teatralne. Na jednym widać łeb smoka z rozwartą paszczą."
+   "Mokre wydruki schną zawieszone na sznurze. Kartka przy oknie wygięła się od ruchu powietrza.",
+   "Listek paproci leży pod wierzchnią kartą. W papierni zaznaczają w ten sposób koniec każdej ryzy.",
+   "Zwinięte afisze teatralne stoją w beczce. Na jednym można dostrzec łeb smoka z rozwartą paszczą."
   ],
   "near": [
-   "Wśród czcionek są też drobne mosiężne listki. Drukarz ozdabia nimi pocztowe formularze.",
-   "Cyfry mają tu głębsze przegródki niż litery. Przed każdą licytacją zecer zużywa ich po kilka garści.",
-   "Wśród czcionek rozmaitych krojów jest jedna z maleńkim płomieniem. Zecer ozdabia nią zaproszenia na święto latarników."
+   "Między czcionkami leżą niewielkie mosiężne liście służące do zdobienia druków pocztowych.",
+   "Cyfry mają tu głębsze przegródki niż litery. Przed każdą licytacją zecer zużywa ich po parę garści.",
+   "W zestawie czcionek jest też mały płomień. Zecer używa go przy zaproszeniach na święto latarników."
   ]
  },
  "40": {
@@ -443,28 +443,28 @@ globalThis.Cards={
   ],
   "order": 13,
   "people": [
-   "Ogrodniczka unosi długi pęd i przywiązuje go do podpory paskiem miękkiego łyka.",
-   "Ogrodnik rozlewa wodę cienką strużką po brzegu doniczki. Ziemia przy samej łodydze pozostaje sucha.",
-   "Kobieta rozsuwa pływające liście. Na powierzchnię właśnie wynurzył się pyszczek żaby.",
-   "Pomocnik obchodzi dynię od tyłu. Pokazuje tragarzom, jak ją obrócić, żeby ogonek nie zaczepił o drzwi.",
-   "Tragarz z lewej wsunął obie dłonie pod dynię. Teraz czeka na znak od kolegi z drugiej strony.",
-   "Tragarz po prawej zerka na buty kolegi. Sam nie widzi pod dynią ani kawałka ścieżki.",
-   "Ogrodniczka odcina przekwitłe róże. Pod krzewem leży już garść płatków, a na ostrzu nożyc został jeden maleńki kolec."
+   "Ogrodniczka podnosi długi pęd i mocuje go do podpórki miękkim łykiem.",
+   "Woda z konewki płynie tylko po obrzeżu doniczki; ziemia najbliżej łodygi pozostaje sucha.",
+   "Kobieta rozsuwa pływające liście; na powierzchnię właśnie wynurzył się pyszczek żaby.",
+   "Pomocnik obchodzi dynię od tyłu. Pokazuje tragarzom, jak ją obrócić, by ogonek nie zaczepił o drzwi.",
+   "Tragarz z lewej wsunął dłonie pod ogromną dynię. Teraz potrzebuje sygnału od towarzysza po drugiej stronie.",
+   "Tragarz po prawej orientuje się po nogach kolegi, gdyż dynia całkowicie zasłania mu drogę.",
+   "Ogrodniczka odcina przekwitłe róże. Pod krzewem leży już garść płatków, a na ostrzu nożyc został jeden malutki kolec."
   ],
   "detail": [
-   "Datę siewu zapisano na tabliczce. Na wyhodowanie tak wielkiej dyni wystarczyły trzy miesiące.",
-   "Do ogonka przywiązano kartkę z wynikiem ważenia. Ogrodnik musiał pożyczyć wagę z targu rybnego.",
-   "Dynia wygrzewała się od rana pod szklanym dachem. Od spodu wciąż jest chłodna jak kamień, na którym leżała."
+   "Datę siewu zapisano na tabliczce; na wyhodowanie tak wielkiej dyni wystarczyły trzy miesiące.",
+   "Do ogonka przymocowano kartkę z wynikiem ważenia. Ogrodnik musiał pożyczyć wagę z targu rybnego.",
+   "Dynia wygrzewała się od rana pod szklanym dachem. Od spodu nadal jest chłodna jak kamień, na którym leżała."
   ],
   "traces": [
-   "Na tym samym krzewie rosną róże białe i herbaciane. Tuż przy ziemi widać miejsce szczepienia.",
-   "Doniczki w pierwszym rzędzie stoją na spodeczkach. W każdym jest dokładnie tyle wody, żeby zwilżyć końcówki korzeni.",
-   "Ogrodnicy zaznaczają na paliku, jak szybko rośnie drzewko. Najniższe nacięcie pochodzi sprzed trzech lat."
+   "Na tym samym krzewie rosną róże białe i herbaciane. Tuż przy ziemi można dostrzec miejsce szczepienia.",
+   "Doniczki w pierwszym rzędzie stoją na spodeczkach. W każdym jest dokładnie tyle wody, by zwilżyć końcówki korzeni.",
+   "Na paliku zaznaczano kolejne wysokości drzewka. Pierwsze nacięcie zrobiono trzy lata temu."
   ],
   "near": [
-   "Po wodzie sunie szeroki liść. Na nim płynie zielony żuk wśród kilku płatków róży.",
-   "Na jednym kłączu kwitną tuż obok siebie dwie lilie. Pod wodą widać tylko łodygi i cienkie korzenie.",
-   "Szklarnia ma własne ogrzewanie. Pod kamiennym brzegiem sadzawki biegną rury z ciepłą wodą."
+   "Po wodzie sunie szeroki liść; na nim płynie zielony żuk wśród kilku płatków róży.",
+   "Na jednym kłączu kwitną zaraz obok siebie dwie lilie. Pod wodą dostrzec można jedynie łodygi i cienkie korzenie.",
+   "Szklarnia ma własne ogrzewanie; pod kamiennym brzegiem sadzawki biegną rury z ciepłą wodą."
   ]
  },
  "41": {
@@ -531,27 +531,27 @@ globalThis.Cards={
   ],
   "order": 14,
   "people": [
-   "Strażnik oparł koniec włóczni o bruk i przygląda się beczce na wózku. Na pokrywie szuka znaku kupca.",
-   "Woźnica bezradnie rozkłada ręce. Dokumenty przewozowe schował na dnie wózka, pod ciężką beczką.",
-   "Wartownik chwycił wózek za burtę. Drugą ręką sprawdza, czy dobrze dociągnięto powróz.",
-   "Pisarz uważnie słucha pątników. W księdze przy dacie ich przybycia zostawił miejsce na datę powrotu.",
-   "Na plecach pątnika kołysze się zwinięty koc. Rondo kapelusza od strony słońca wypłowiało niemal do białości.",
-   "Pątniczka opiera ciężar ciała na kiju. Spod paska sandała wysunął się kawałek płótna osłaniający obtartą piętę."
+   "Strażnik oparł koniec włóczni o bruk i przypatruje się beczce na wózku. Na pokrywie szuka znaku kupca.",
+   "Woźnica rozłożył ręce. Dokumenty przewozowe zostawił na dnie wózka, pod najcięższą beczką. Doskonałe miejsce, dopóki nie przyjdzie straż.",
+   "Wartownik przytrzymuje burtę i drugą ręką próbuje sznura, by ocenić, czy dobrze zabezpieczono ładunek.",
+   "Pisarz uważnie słucha pątników; w księdze przy dacie ich przybycia zostawił miejsce na datę powrotu.",
+   "Za plecami pątnika kołysze się rulon koca, a wystawione na słońce rondo kapelusza jest prawie białe.",
+   "Pątniczka opiera ciężar ciała na kiju; spod paska sandała wysunął się kawałek płótna osłaniający obtartą piętę."
   ],
   "detail": [
-   "Między kratą a sklepieniem bramy jaskółki ulepiły dwa gniazda. Strażnicy opuszczają kratę powoli, żeby nie strącić młodych.",
-   "Na dolnym zębie kraty zaczepiło się źdźbło trzciny. Wczoraj przed zamknięciem bramy przejechał tędy wóz strzecharza.",
-   "Przy każdym ruchu kraty żelazo ociera się o kamień. Po prawej stronie wyżłobiło już wąską bruzdę."
+   "Między kratą a sklepieniem bramy jaskółki ulepiły dwa gniazda. Strażnicy opuszczają kratę powoli, by nie strącić młodych.",
+   "Dolny ząb kraty zatrzymał trzcinę z wozu strzecharza, który wczoraj zdążył przejechać przed zamknięciem.",
+   "Przy każdym ruchu kraty żelazo ociera się o kamień; po prawej stronie wyżłobiło już wąską bruzdę."
   ],
   "traces": [
-   "Pies wcisnął nos pod ogon. Ktoś przysunął mu pod samą łapę miskę wody.",
-   "Na wewnętrznej stronie każdej tarczy wypisano nazwisko wartownika. Rzemienie skrócono tak, by pasowały do jego przedramienia.",
-   "Pod hełmem wiszą suszące się rękawice. Do jednej strażnik wepchnął słomę aż po końce palców."
+   "Pies schował nos pod ogonem. Przy samej łapie postawiono mu miskę z wodą, chociaż nie wykazuje nią zainteresowania.",
+   "Na wewnętrznej stronie każdej tarczy wpisano nazwisko wartownika. Rzemienie skrócono tak, by pasowały do jego przedramienia.",
+   "Suszące się rękawice wiszą pod hełmem. Do jednej strażnik wepchnął słomę aż po końce palców."
   ],
   "near": [
-   "Na pokrywie beczki wypalono nazwę gospody. To tam woźnica ma dostarczyć ładunek.",
-   "Na obręczy koła zaschnął muł z drogi nad rzeką. W pęknięciu drewna tkwi drobna muszelka.",
-   "Spod obręczy beczki sączy się olej lniany. Woźnica podstawił pod nią cynowy kubek."
+   "Wypalona na pokrywie nazwa gospody informuje woźnicę, komu ma oddać beczkę.",
+   "Na obręczy koła zaschnął muł z drogi nad rzeką; w pęknięciu drewna tkwi drobna muszelka.",
+   "Olej lniany ucieka spod obręczy. Woźnica próbuje ocalić, ile zdoła, podstawiając cynowy kubek."
   ]
  },
  "49": {
@@ -618,27 +618,27 @@ globalThis.Cards={
   ],
   "order": 15,
   "people": [
-   "Wykładowca obraca globus w świetle z okna. Pokazuje studentom, gdzie w tej chwili zaczyna się dzień.",
-   "Studentka z warkoczem czyta z otwartej księgi. Śledzi palcem wiersz, w którym autor objaśnia ruch planet.",
-   "Słuchacz w pierwszej ławie ogląda mapę pod światło. Przez cienki papier prześwitują notatki z poprzedniego wykładu.",
-   "Na mapie nieba student zaznacza położenie gwiazd. Co chwilę zerka na model nad głową wykładowcy.",
-   "Student usiadł blisko stosu książek. Na krawędzi najgrubszej oparł zwój, żeby mieć wolną rękę do pisania.",
-   "W ostatniej ławie studentka czyta kilka stron naprzód. W rogu kartki odnotowuje pytania na koniec zajęć."
+   "W świetle okna wykładowca obraca globus, wskazując studentom miejsce, w którym właśnie wstaje słońce.",
+   "Studentka z warkoczem czyta wyjaśnienie ruchu planet, palcem prowadząc się wzdłuż drukowanego wiersza.",
+   "Słuchacz w pierwszej ławie ogląda mapę pod światło; przez cienki papier prześwitują notatki z poprzedniego wykładu.",
+   "Student nanosi kolejne pozycje gwiazd, wspomagając się modelem podwieszonym nad wykładowcą.",
+   "Student usiadł blisko stosu książek. Na krawędzi najgrubszej oparł zwój, by mieć wolną rękę do pisania.",
+   "W ostatniej ławie studentka czyta parę stron naprzód. W rogu kartki odnotowuje pytania na koniec zajęć."
   ],
   "detail": [
-   "Mała chorągiewka wskazuje położenie Wroniego Brodu. Wzdłuż rzeki ktoś zaznaczył jeszcze trzy miasta.",
-   "W miejscu, gdzie rzeka uchodzi do morza, zaznaczono płyciznę. Kapitanowie omijają ją od zachodu.",
-   "Słońce wpadające przez okno oświetla na globusie akurat tę część świata, w której zapadła już noc."
+   "Chorągiewka oznacza Wroni Bród, a na biegu rzeki naniesiono trzy pozostałe miasta.",
+   "Ujście rzeki ma zaznaczoną płyciznę. Żeglarze prowadzą statki zachodnią stroną.",
+   "Promień słońca przez okno oświetla właśnie tę część modelu świata, gdzie według wykładowcy trwa noc."
   ],
   "traces": [
-   "Nad otwartą księgą w godle lśni gwiazda między dwoma sierpami księżyca. Rzemieślnik wyszył ją srebrną nicią.",
-   "Model nieba obraca się na smukłej osi. Pod spodem znać ciemną smugę po częstym oliwieniu.",
-   "Na szyjkach kolb osiadły kropelki wody. W każdej odbija się okno sali."
+   "Gwiazda między dwoma sierpami księżyca lśni nad otwartą księgą w godle. Rzemieślnik wyszył ją srebrną nicią.",
+   "Model nieba obraca się na smukłej osi; pod spodem znać ciemną smugę po częstym oliwieniu.",
+   "Na szyjkach kolb osiadły kropelki wody; w każdej odbija się okno sali."
   ],
   "near": [
-   "Studentka sprawdza, czy zdoła wypowiedzieć całe zaklęcie, zanim ostatnie ziarnko piasku spadnie na dno klepsydry.",
-   "Ziarna piasku płyną równą strużką. Na ramie ktoś wyrył inicjały czterech kolejnych właścicieli.",
-   "Ostatnia ławka ma własną klepsydrę. Z tego miejsca trudno dostrzec wskazówki zegara w wieży."
+   "Studentka recytuje formułę, próbując wypowiedzieć ją do końca przed ostatnim ziarnkiem przesypującego się piasku.",
+   "Ziarna piasku płyną równą strużką; na ramie ktoś wyrył inicjały czterech kolejnych właścicieli.",
+   "Ostatnia ławka ma własną klepsydrę; z tego miejsca trudno dostrzec wskazówki zegara w wieży."
   ]
  },
  "51": {
@@ -680,22 +680,22 @@ globalThis.Cards={
   ],
   "order": 16,
   "people": [
-   "Uczony przytrzymuje palcem miejsce w księdze. Przy słowie, którego szukał, ktoś już wcześniej postawił pytajnik."
+   "Uczony przytrzymuje palcem miejsce w księdze; przy słowie, którego szukał, ktoś już wcześniej postawił pytajnik."
   ],
   "detail": [
-   "W polu widzenia lunety mieści się kawałek ogrodu za miastem. W rozwidleniu jabłoni kosy karmią pisklęta.",
-   "Na mosiężnym pierścieniu zaznaczono, jak ustawić ostrość na drugim brzegu rzeki. Dalej skala jest już prawie nieczytelna.",
-   "Luneta jest wycelowana w stronę rzeki. Przez otwarte okno słychać stamtąd skrzypienie wioseł."
+   "W polu widzenia lunety mieści się kawałek ogrodu za miastem; w rozwidleniu jabłoni kosy karmią pisklęta.",
+   "Na mosiężnym pierścieniu zaznaczono, jak ustawić ostrość na drugim brzegu rzeki. Dalej skala jest już niemal nieczytelna.",
+   "Luneta jest wycelowana w stronę rzeki; przez otwarte okno słychać stamtąd skrzypienie wioseł."
   ],
   "traces": [
-   "Wahadło zegara zastygło w połowie drogi. Na mosiężnym krążku widać odbicie oświetlonej strony biurka.",
-   "Między kartkami leży spłaszczone źdźbło trawy. Służy za zakładkę w rozdziale o roślinach leczniczych.",
-   "Każda kropka wosku na globusie oznacza miasto, w którym mistrz prowadził wykłady. Jedną z nich widać na dalekiej północy."
+   "Wahadło zegara zastygło w połowie drogi. Na mosiężnym krążku można dostrzec odbicie oświetlonej strony biurka.",
+   "Spłaszczone źdźbło trawy leży między kartkami. Służy za zakładkę w rozdziale o roślinach leczniczych.",
+   "Każda kropka wosku na globusie oznacza miasto, w którym mistrz prowadził wykłady. Jedną z nich można dostrzec na dalekiej północy."
   ],
   "near": [
-   "W krysztale odbija się pióro z kałamarza. Na każdej ściance ma inny kolor.",
-   "Kryształ działa jak szkło powiększające. Dzięki niemu można odczytać drobne litery w przypisach.",
-   "Nad kryształem unosi się iskierka światła. Tyle wystarczy, żeby wieczorem czytać bez świecy."
+   "W krysztale odbija się pióro z kałamarza; na każdej ściance ma inny kolor.",
+   "Kryształ działa jak szkło powiększające. Dzięki niemu da się odczytać drobne litery w przypisach.",
+   "Nad kryształem drży drobna iskra. Jej światło wystarczy do wieczornej lektury bez świecy."
   ]
  },
  "55": {
@@ -747,24 +747,24 @@ globalThis.Cards={
   ],
   "order": 5,
   "people": [
-   "Czytelniczka przestała przewracać strony. Pośrodku rozdziału znalazła złożoną na czworo kartkę.",
-   "Uczony pokazuje sąsiadce dawne koryto rzeki. Według jego atlasu biegło przez sam środek dzisiejszej Biblioteki.",
-   "Słuchaczka oparła łokieć na stole. Ołówkiem zaznacza na swojej kartce każde miejsce, o którym wspomina uczony."
+   "Kobieta wstrzymała lekturę. Między stronami, w połowie rozdziału, odkryła złożoną na czworo kartkę.",
+   "Uczony palcem pokazuje stare koryto rzeki z atlasu. Według atlasu przepływało właśnie przez środek dzisiejszej czytelni Biblioteki.",
+   "Słuchaczka oparta o stół notuje na kartce kolejne miejsca wymieniane przez uczonego."
   ],
   "detail": [
-   "W księdze przepisów pocztowych rośliny z korzeniami mają osobną taryfę. Za przewóz nasion płaci się jak za zwykłą paczkę.",
-   "Na marginesie przepisów o zapasach miejskich zapisano, ile soli potrzeba do zakonserwowania beczki śledzi.",
-   "Księga leży otwarta na rozdziale o dziedziczeniu mocy. Przy jednym z ustępów ktoś narysował dwa dzwony."
+   "Prawo pocztowe przewiduje osobną taryfę dla roślin z korzeniami. Nasiona, jako mniej kłopotliwe, jadą w zwykłych paczkach.",
+   "Przy przepisach o zapasach miejskich ktoś dopisał na marginesie ilość soli potrzebnej do beczki śledzi.",
+   "Otwarty rozdział dotyczy dziedziczenia magicznej mocy. Przy jednym z ustępów narysowano dwa dzwony."
   ],
   "traces": [
-   "Najjaśniejsze gwiazdy rytownik zaznaczył na mosiężnych obręczach najgłębszymi nacięciami.",
-   "Pod oknem kryształy rozszczepiają światło na barwne smugi. Jedna sięga grzbietów książek.",
-   "Kamień na ramionach róży wiatrów zmatowiał od kroków. W zagłębieniach między nimi zachował dawny połysk."
+   "Rytownik najgłębiej naciął mosiężne obręcze w miejscach odpowiadających najjaśniej świecącym gwiazdom.",
+   "Kryształy pod oknem rzucają paski tęczy, z których jeden sięga grzbietów książek.",
+   "Kamień na ramionach róży wiatrów zmatowiał od kroków; w zagłębieniach między nimi zachował dawny połysk."
   ],
   "near": [
-   "Przy trakcie do Wroniego Brodu kartograf narysował stary dąb i dwóch posłańców odpoczywających w jego cieniu.",
-   "Na jednym arkuszu widać dawne koryto rzeki i zasięg ostatniego wylewu. Całe nabrzeże znalazło się pod wodą.",
-   "Na mapie wzgórza zaznaczono wszystkie miejskie wieże. Przy każdej zapisano, jak daleko niesie się głos jej dzwonu."
+   "Przy drodze do Wroniego Brodu kartograf umieścił stary dąb z parą odpoczywających pod nim posłańców.",
+   "Na jednym arkuszu można dostrzec dawne koryto rzeki i zasięg ostatniego wylewu. Całe nabrzeże znalazło się pod wodą.",
+   "Na mapie wzgórza zaznaczono wszystkie miejskie wieże; przy każdej zapisano, jak daleko niesie się głos jej dzwonu."
   ]
  },
  "62": {
@@ -816,24 +816,24 @@ globalThis.Cards={
   ],
   "order": 17,
   "people": [
-   "Obserwator porównuje liczby na kartce z podziałką na lunecie. Przy ostatnim pomiarze podkreślił godzinę.",
-   "Mechanik stanął na stołku, żeby dosięgnąć koła. Przy każdym obrocie rękaw szaty zahacza mu o ten sam uchwyt.",
-   "Pomocnik przyklęknął na posadzce. Przystawił ucho do obudowy, żeby po dźwięku rozpoznać, kiedy przekładnia zaskoczy."
+   "Obserwator porównuje liczby na kartce z podziałką na lunecie; przy ostatnim pomiarze podkreślił godzinę.",
+   "Mechanik stanął na stołku, by dosięgnąć koła. Przy każdym obrocie rękaw szaty zahacza mu o ten sam uchwyt.",
+   "Pomocnik przyklęknął na posadzce. Przystawił ucho do obudowy, by po dźwięku rozpoznać, kiedy przekładnia zaskoczy."
   ],
   "detail": [
-   "Z tubusu zwisa sznurek po osłonie obiektywu. Z jego końca ptaki wyskubały prawie wszystkie włókna.",
-   "Do lunety przypięto kalendarz faz Księżyca. Z takich kalendarzy korzystają też sternicy, którzy planują nocne rejsy.",
-   "Pierwsze promienie słońca ogrzały już oprawę obiektywu. Reszta tubusu wciąż jest zimna po nocy."
+   "Z tubusu wisi sznurek po osłonie obiektywu. Z jego końca ptaki wyskubały niemal wszystkie włókna.",
+   "Do lunety przypięto kalendarz faz Księżyca; z takich kalendarzy korzystają też sternicy, którzy planują nocne rejsy.",
+   "Pierwsze promienie słońca ogrzały już oprawę obiektywu. Reszta tubusu nadal jest zimna po nocy."
   ],
   "traces": [
-   "Promienie Słońca wycięto z jednej blachy. Dwa wygięły się w miejscu, gdzie zahacza o nie model najbliższej planety.",
-   "Na mosiężny grot wskazujący północ pada cień lunety. Dokładnie pokrywa się z kreską wyrytą na posadzce.",
-   "W wąskiej szyjce klepsydry każde ziarnko ciągnie za sobą drobinę pyłu. Czar ukazuje całą smugę."
+   "Promienie modelowego słońca wycięto z pojedynczego arkusza blachy. Dwa są odgięte, bo zawadza o nie najbliższa planeta.",
+   "Cień lunety pada na grot wskazujący północ. Pokrywa się z linią na posadzce.",
+   "Przez szyjkę klepsydry ziarnka lecą wraz z pyłem, który czar ujawnia jako delikatną smugę."
   ],
   "near": [
-   "Na mapie zaznaczono drogę komety wśród gwiazd. Uczeń naszkicował obok kształt i długość jej warkocza.",
-   "Na marginesie mapy opisano gwiazdy widoczne nad morzem. Żeglarze wyznaczają według nich kurs nocą.",
-   "Ktoś postawił na mapie lampę z gorącym dnem. Przez brązowy krąg prześwituje jeszcze kilka gwiazdozbiorów."
+   "Na mapie wyrysowano orbitę komety. Obok uczeń dorysował jej warkocz, uwzględniając długość i kształt.",
+   "W opisie mapy wymieniono gwiazdy widoczne nad morzem, pomagające żeglarzom ustalić kierunek po zachodzie słońca.",
+   "Po gorącej lampie pozostał na mapie brązowy krąg. Można w nim jeszcze rozpoznać kilka gwiazdozbiorów."
   ]
  },
  "65": {
@@ -871,19 +871,19 @@ globalThis.Cards={
   "order": 18,
   "people": [],
   "detail": [
-   "Spiralny rowek na płycie jest tak wąski, że widać go dopiero pod światło. W tym rowku zapisuje się dźwięk.",
-   "Na krawędzi płyty widnieje data i opis nagrania. Zachowano na niej sygnały, którymi dawniej ostrzegano miasto przed powodzią.",
-   "Igła tkwi w ostatnim rowku. Od tego miejsca w stronę brzegu płyty biegnie pojedyncza rysa."
+   "W szkle wyryto spiralny, niemal niewidoczny rowek. Dopiero pod światło widać, gdzie zapisano dźwięk.",
+   "Przy brzegu płyty widnieją data i opis. Nagrano na niej stare sygnały ostrzegające mieszkańców przed powodzią.",
+   "Igła stanęła w ostatnim rowku. Od jej końca w stronę brzegu szkła odchodzi pojedyncza rysa."
   ],
   "traces": [
-   "Pod każdą struną wyryto drobnymi literami imię maga. Najniższa struna jest grubsza od pozostałych.",
-   "Fotel stoi tak blisko aparatu, że siedzący może dosięgnąć korby bez wstawania.",
-   "Obok zapasowego koła zębatego leży rząd pilników. Najcieńszy mieści się między zębami najmniejszych kół mechanizmu."
+   "Pod każdą struną liry jest drobne nazwisko maga. Najniższa struna różni się od reszty grubością.",
+   "Fotel dosunięto do aparatu, aby dało się kręcić korbą bez wstawania.",
+   "Rząd pilników leży obok zapasowego koła zębatego. Najcieńszy mieści się między zębami najmniejszych kół mechanizmu."
   ],
   "near": [
-   "Pod tubą wisi zapowiedź szkolnej wycieczki. Dzieci mają usłyszeć głosy dawnych mieszkańców Wroniego Brodu.",
-   "Wewnątrz tuby zebrało się trochę kurzu. Przy najniższych dźwiękach układa się w równoległe prążki.",
-   "Tuba jest zwrócona w stronę słuchacza. Na jej węższym końcu widać cieniutką błonę, która drży przy każdym ruchu igły."
+   "Zapowiedź szkolnej wycieczki wisi pod tubą. Dzieci mają usłyszeć głosy dawnych mieszkańców Wroniego Brodu.",
+   "Wewnątrz tuby zebrało się trochę kurzu; przy najniższych dźwiękach układa się w równoległe prążki.",
+   "Tuba jest zwrócona w stronę słuchacza. Na jej węższym końcu można dostrzec cieniutką błonę, która drży przy każdym ruchu igły."
   ]
  },
  "71": {
@@ -950,27 +950,27 @@ globalThis.Cards={
   ],
   "order": 19,
   "people": [
-   "Szlifierz obraca kulę w płytkiej miseczce. Na szkle został mu do wypolerowania matowy półksiężyc.",
-   "Mistrz wyciąga ręce w stronę kryształu. Jeszcze odrobinę w lewo i będzie mógł go chwycić.",
-   "Pomocnica wspięła się na palce. Jedną dłonią podpiera kryształ od dołu, żeby mistrz mógł go dosięgnąć.",
-   "Robotnik odchylił się do tyłu, trzymając napiętą linę. Pod jego butem leży jej luźny koniec.",
-   "Rzemieślnik przybliża lupę do oka. W głębi kamienia widać delikatny wzór przypominający liść paproci.",
-   "Rzemieślniczka dobiera parę kamieni do osadzenia w jednej oprawie. Są równej wielkości, ale różnią się szlifem."
+   "Szlifierz obraca kulę w płytkiej miseczce; na szkle został mu do wypolerowania matowy półksiężyc.",
+   "Mistrz wyciąga ręce w stronę kryształu. Jeszcze trochę w lewo i będzie mógł go chwycić.",
+   "Pomocnica wspięła się na palce. Jedną dłonią podpiera kryształ od dołu, by mistrz mógł go dosięgnąć.",
+   "Robotnik odchylił się do tyłu, trzymając napiętą linę; pod jego butem leży jej luźny koniec.",
+   "Rzemieślnik przybliża lupę do oka. W głębi kamienia można dostrzec delikatny wzór przypominający liść paproci.",
+   "Rzemieślniczka próbuje zestawić dwa kamienie jednakowej wielkości z odmiennymi szlifami w jednej oprawie."
   ],
   "detail": [
-   "W zakrzywionym szkle dzwonu odbija się cała pracownia. Można rozpoznać nawet twarze trójki ludzi przy wyciągu.",
-   "Szeroka metalowa obręcz podtrzymuje szkło od dołu. Jej końce spaja nit grubości kciuka.",
-   "Między okuciami drży ostatnia nuta próby. Pod wpływem zaklęcia na szkle pojawia się cienki krąg światła."
+   "W wypukłym szkle dzwonu odbija się pracownia wraz z wyraźnymi twarzami trojga pracowników przy wyciągu.",
+   "Szeroka obręcz od dołu obejmuje szkło. Na łączeniu spięto ją nitem grubym na kciuk.",
+   "Między okuciami drży ostatnia nuta próby; pod wpływem zaklęcia na szkle pojawia się cienki krąg światła."
   ],
   "traces": [
-   "Drewniany wałek wisi na dwóch łańcuchach. Wystarczy go rozkołysać, żeby uderzył w sam brzeg klosza.",
-   "Na ławie leży kilka kryształów. U podstawy wciąż łączy je bryłka szarej skały.",
-   "Na obręczach wyryto nazwy gwiazd. Przy Gwieździe Północnej palce uczniów wypolerowały mosiądz na wysoki połysk."
+   "Drewniany wałek wisi na dwóch łańcuchach. Wystarczy go rozkołysać, by uderzył w sam brzeg klosza.",
+   "Parę kryształów leży na ławie. U podstawy nadal łączy je bryłka szarej skały.",
+   "Na obręczach umieszczono nazwy gwiazd. Przy Gwieździe Północnej mosiądz wypolerowały dłonie kolejnych studentów."
   ],
   "near": [
-   "Każda ścianka kryształu odbija to samo okno. Na kamiennych płytach u stóp robotnika lśni kilkanaście małych witraży.",
-   "Gruba lina unosi kamień za metalowe uszko. Wokół niego mistrz owinął kilka warstw filcu.",
-   "Czar wydobywa z wnętrza kamienia głęboki ton. Drobne kryształy na ławach odpowiadają o oktawę wyżej."
+   "Każda ścianka kryształu odbija to samo okno; na kamiennych płytach u stóp robotnika lśni kilkanaście małych witraży.",
+   "Gruba lina unosi kamień za metalowe uszko. Wokół niego mistrz owinął parę warstw filcu.",
+   "Głęboki ton wydobyty zaklęciem z kamienia. Kryształy na ławach odpowiadają dokładnie o oktawę wyżej."
   ]
  },
  "74": {
@@ -1042,28 +1042,28 @@ globalThis.Cards={
   ],
   "order": 20,
   "people": [
-   "Mistrz skrzyżował ręce na piersi. Na wszelki wypadek trzyma już w dłoni własną różdżkę.",
-   "Adept zrobił wypad. Z końca jego różdżki płynie smuga światła, która układa się w smoczy ogon.",
-   "Podmuch od smoczych skrzydeł wydął jej płaszcz. Dziewczyna z trudem utrzymuje równowagę.",
-   "Dwaj uczniowie w pierwszym rzędzie pochylają się ku sobie. Jeden szepcze drugiemu słowa zaklęcia.",
-   "Jeden z widzów poderwał się z miejsca. Siedzący obok chłopak złapał go za połę płaszcza.",
-   "Uczniowie przy słupku śledzą wzrokiem czubek różdżki adeptki. Jeden z nich kreśli palcem w powietrzu ten sam znak.",
-   "Ktoś schował się za pulpitem. Przez szparę między deskami widać parę szeroko otwartych oczu."
+   "Mistrz skrzyżował ręce na piersi; na wszelki wypadek trzyma już w dłoni własną różdżkę.",
+   "Adept zrobił wypad; z końca jego różdżki płynie smuga światła, która układa się w smoczy ogon.",
+   "Skrzydła smoka wydęły płaszcz dziewczyny. Z ledwością utrzymuje się na nogach.",
+   "Dwoje uczniów siedzących w pierwszym rzędzie schyla się ku sobie. Jeden podpowiada drugiemu treść zaklęcia.",
+   "Widz zaczął zrywać się z ławy. Kolega obok jeszcze próbuje zatrzymać go za płaszcz.",
+   "Przy słupku uczniowie obserwują różdżkę adeptki. Jeden naśladuje jej gest palcem w powietrzu.",
+   "Ktoś schował się za pulpitem. Przez szparę między deskami można dostrzec parę szeroko otwartych oczu."
   ],
   "detail": [
-   "W krysztale odbijają się płomienie trzech pochodni. Wyglądają jak iskry zamknięte w lodzie.",
-   "Kamień spoczywa w oprawie z brązu. Po stronie areny na metalu widać dziesiątki śladów po niecelnych zaklęciach.",
-   "Od kamienia biegną pod posadzką świetliste nici. Przy krawędzi areny splatają się w ochronny krąg."
+   "W krysztale odbicie trzech płonących pochodni przypomina iskry zatopione w lodzie.",
+   "Kamień spoczywa w oprawie z brązu. Po stronie areny na metalu można dostrzec dziesiątki śladów po niecelnych zaklęciach.",
+   "Od kamienia biegną pod posadzką świetliste nici; przy krawędzi areny splatają się w ochronny krąg."
   ],
   "traces": [
-   "Pomiędzy ramionami gwiazdy ciągną się rysy po obcasach. Widać, w którą stronę adepci najczęściej robią unik.",
-   "W sam środek tarczy trafił dotąd jeden pocisk. Za to lewe ramię kukły cieśla wymieniał już kilka razy.",
-   "Na lewej stronie zapisano zasady pojedynku. Na prawej opisano, jak przywołać i odwołać smoka."
+   "Między ramionami gwiazdy ciągną się rysy po obcasach. Można dostrzec, w którą stronę adepci najczęściej robią unik.",
+   "W sam środek tarczy trafił dotąd jeden pocisk. Za to lewe ramię kukły cieśla wymieniał już parę razy.",
+   "Na lewej stronie zapisano zasady pojedynku; na prawej opisano, jak przywołać i odwołać smoka."
   ],
   "near": [
-   "Smok mieści się jeszcze między dwiema kukłami. Na końcu ogona wciąż przybywa mu łusek.",
-   "Smok ma jeszcze przezroczyste skrzydła. Przez cienką błonę widać stojak z mieczami.",
-   "Dwie smugi czaru spotykają się tuż pod smokiem. Chłopak nadaje mu kształt, dziewczyna utrzymuje go w powietrzu."
+   "Smok mieści się jeszcze między dwiema kukłami. Na końcu ogona nadal przybywa mu łusek.",
+   "Smok ma jeszcze przezroczyste skrzydła. Przez cienką błonę można dostrzec stojak z mieczami.",
+   "Dwie smugi czaru spotykają się zaraz pod smokiem. Chłopak nadaje mu kształt, dziewczyna utrzymuje go w powietrzu."
   ]
  },
  "81": {
@@ -1125,26 +1125,26 @@ globalThis.Cards={
   ],
   "order": 21,
   "people": [
-   "Opiekun pracowni przygryza paznokieć. Płyn w kolbie pieni się i zaraz wykipi.",
-   "Alchemiczka podniosła próbkę pod światło. Nad ciemnym płynem zebrała się cienka warstwa olejku.",
-   "Dmuchacz mocno wydął policzki. Na końcu długiej rurki rośnie bańka rozżarzonego szkła.",
-   "Zielarka podaje koledze słój ze świeżo wykopanym korzeniem. Pod paznokciami ma jeszcze ziemię.",
-   "Porównuje korzeń w słoju z rysunkiem w książce. Przygląda się zwłaszcza drobnym zgrubieniom na końcach."
+   "Opiekun pracowni gryzie paznokieć. W kolbie piana rośnie w tempie wskazującym na bliską katastrofę.",
+   "Alchemiczka podniosła próbkę pod światło; nad ciemnym płynem zebrała się cienka warstwa olejku.",
+   "Dmuchacz mocno wydął policzki; na końcu długiej rurki rośnie bańka rozżarzonego szkła.",
+   "Zielarka podaje koledze słój ze niedawno wykopanym korzeniem. Pod paznokciami ma jeszcze ziemię.",
+   "Porównuje korzeń w słoju z rysunkiem w książce. Przypatruje się zwłaszcza drobnym zgrubieniom na końcach."
   ],
   "detail": [
-   "W bańce wielkiej jak beczka zawisł sznur bąbelków. W każdym odbijają się pęki ziół spod okna.",
-   "Do kolby prowadzą dwie rurki. Na ściankach jednej osiadły białe kryształki, druga jest czysta.",
-   "Na szyjce jarzy się znak chłodu. Woda w kolbie pozostała lodowata, choć tuż obok płonie ogień."
+   "W bańce wielkiej jak beczka zawisł sznur bąbelków; w każdym odbijają się pęki ziół spod okna.",
+   "Do kolby prowadzą dwie rurki; na ściankach jednej osiadły białe kryształki, druga jest czysta.",
+   "Na szyjce jarzy się znak chłodu. Woda w kolbie została lodowata, choć zaraz obok płonie ogień."
   ],
   "traces": [
-   "Pod kotłem żarzy się garść węgli. Płomień liznął już końce świeżych szczap.",
-   "Na miedzianych zwojach osiadły kropelki wody. Im bliżej dolnego końca rurki, tym są większe.",
-   "Na szalce osiadło nasionko mniszka. Waga jest tak czuła, że nawet pod tym ciężarem szalka lekko opadła."
+   "Pod kotłem żarzą się węgle, a ogień zaczyna obejmować końcówki dołożonych szczap.",
+   "Na miedzianych zwojach skropliła się para. Bliżej wylotu każda kropla rośnie coraz większa.",
+   "Zabłąkane nasionko mniszka wystarczyło, aby czuła szalka lekko opadła. To bardzo precyzyjny przyrząd."
   ],
   "near": [
-   "Zielnik otwarto na rozdziale o siewkach. Rysunki pokazują, jak odróżnić podobne gatunki po pierwszej parze liści.",
-   "Do strony z opisem leczniczego korzenia przyszyto zasuszony okaz. Nad nim ktoś dopisał, ile ważył zaraz po wykopaniu.",
-   "W świetle czaru kwiaty na rycinie otwierają kielichy. Na marginesie podano, o jakiej porze zakwita każdy z nich."
+   "Zielnik otwarto przy siewkach. Rysunki objaśniają rozpoznawanie podobnych gatunków po pierwszej parze liści.",
+   "Do strony z opisem leczniczego korzenia przyszyto zasuszony okaz; nad nim ktoś dopisał, ile ważył zaraz po wykopaniu.",
+   "W świetle czaru kwiaty na rycinie otwierają kielichy; na marginesie podano, o jakiej porze zakwita każdy z nich."
   ]
  },
  "97": {
@@ -1191,23 +1191,23 @@ globalThis.Cards={
   ],
   "order": 3,
   "people": [
-   "Mierniczy unosi dzban pod światło. Sprawdza, czy poziom wody pokrywa się z kreską wyrytą na ściance.",
-   "Garncarz śledzi wzrok mierniczego. Jeśli w dzbanie mieści się za mało wody, straci zamówienie na całą partię naczyń."
+   "Mierniczy unosi dzban ku światłu, porównując linię wody z wyrytą na ściance miarą.",
+   "Garncarz nie odwraca oczu od mierniczego. Zbyt mała objętość dzbana kosztowałaby go zamówienie na całą partię."
   ],
   "detail": [
-   "Szalki wiszą równo. Na tej wadze raz w roku sprawdza się wszystkie odważniki Poczty.",
-   "U podstawy wagi widać cztery okrągłe wgłębienia. W każdym została odrobina gliny.",
-   "Na szalce leży płatek sadzy. Języczek wagi ledwie drgnął."
+   "Obie szalki wiszą na tej samej wysokości. Raz do roku Dom Miar sprawdza na tej wadze odważniki Poczty.",
+   "U podstawy cztery okrągłe otwory. W każdym ostała się szczypta gliny.",
+   "Na szalce usiadł płatek sadzy. Języczek wagi zaledwie drgnął."
   ],
   "traces": [
-   "Na końcach łat połyskują mosiężne skuwki. Drewno dawno by się starło od przykładania do kamienia.",
-   "Najcięższy odważnik ma uchwyt na obie dłonie. Najlżejszy jest mniejszy od ziarnka pszenicy.",
-   "W klepsydrze przesypuje się drobno tłuczone szkło. Wysłużone ziarenka mają już gładkie krawędzie."
+   "Na końcach łat lśnią mosiężne skuwki. Drewno dawno by się starło od przykładania do kamienia.",
+   "Największy odważnik wymaga chwytu oburącz; najmniejszy nie dorównuje wielkością ziarnu pszenicy.",
+   "Przez klepsydrę przesypuje się rozdrobnione szkło. Od ciągłego przesypywania drobiny wygładziły się na brzegach."
   ],
   "near": [
-   "W księdze zapisano opłaty za ważenie paczek. Przy przesyłkach na rzecz szkół widnieją same zera.",
-   "Przy spisie zapasów ktoś położył zakładkę. Pod jej końcem widać świeżą pieczęć inspektora.",
-   "Wśród zamówień huty widnieje wzorzec szklanego klosza. Rysownik starannie zaznaczył otwory, którymi dochodzi powietrze."
+   "Rejestr opłat za ważenie paczek. Przy darach dla szkół we wszystkich rubrykach stoją zera.",
+   "Zakładka tkwi w spisie zapasów. Pod nią częściowo widać świeżą pieczęć inspektora.",
+   "W zamówieniach huty znalazł się rysunek klosza. Projektant drobiazgowo oznaczył każdy otwór doprowadzający powietrze."
   ]
  },
  "101": {
@@ -1279,28 +1279,28 @@ globalThis.Cards={
   ],
   "order": 22,
   "people": [
-   "Niosą beczkę wprost od łodzi. Przed progiem obaj zwolnili, żeby przekroczyć go równym krokiem.",
-   "Magazynierka marszczy nos. Spod wieka beczułki w dłoniach dostawcy wydobywa się ostry zapach rybnego sosu.",
-   "Dostawca mocniej zacisnął palce na obręczy. Sos wyciekł spod wieka i śliska beczułka wymyka mu się z rąk.",
-   "Pomocnik opiera dłonie o narożnik podwieszonej skrzyni. Lekkie pchnięcie wystarczy, żeby obrócić ją w stronę przejścia.",
-   "Tragarz uniósł ręce i szeroko rozstawił nogi. Czeka, aż skrzynia przestanie się kołysać.",
-   "Operator wyciągu wypatruje umówionego znaku od tragarzy. Dopiero wtedy będzie mógł bezpiecznie opuścić ładunek.",
-   "Woźnica próbuje skręcić między workami a stertą skrzyń. Koło minie skraj podestu o włos."
+   "Niosą beczkę wprost od łodzi. Przed progiem obaj zwolnili, by przekroczyć go równym krokiem.",
+   "Magazynierka marszczy nos; spod wieka beczułki w dłoniach dostawcy wydobywa się ostry zapach rybnego sosu.",
+   "Dostawca mocniej ściska obręcz beczułki. Spod wieka wylał się sos i beczułka zrobiła się diabelnie śliska.",
+   "Pomocnik opiera dłonie o narożnik podwieszonej skrzyni. Lekkie pchnięcie wystarczy, by obrócić ją w stronę przejścia.",
+   "Tragarz rozstawił nogi i wyciągnął ręce. Nie dotyka skrzyni, dopóki się ona nie uspokoi.",
+   "Operator wyciągu wypatruje sygnału od tragarzy, bez którego nie wolno opuszczać ładunku.",
+   "Woźnica manewruje wózkiem między workami i skrzyniami. Na zakręcie koło minie krawędź podestu niemal na styk."
   ],
   "detail": [
-   "Na wieku widać wypalony znak składu portowego. W rogu zostawiono gładkie miejsce na nazwisko odbiorcy.",
-   "W nacięciach na wieku widać ślady po linach. Takie skrzynie wciąga się na górny pomost za pomocą wyciągu.",
-   "Ze szpary w wieku wystaje zwitek słomy. W porcie przekładają nią szkło na czas podróży."
+   "Na wieku dostrzec można wypalony znak składu portowego. W rogu zostawiono gładkie miejsce na nazwisko odbiorcy.",
+   "W nacięciach na wieku można dostrzec ślady po linach. Takie skrzynie wciąga się na górny pomost za pomocą wyciągu.",
+   "Ze szpary w wieku sterczy zwitek słomy. W porcie przekładają nią szkło na czas podróży."
   ],
   "traces": [
-   "Lina kilka razy opasuje drewniane kółka. Dzięki temu jeden człowiek może unieść skrzynię, którą po ziemi przesuwało trzech.",
-   "Na górnych szczeblach odcisnęły się podeszwy tragarzy. Ktoś wchodził na drabinę prosto z błotnistego brzegu.",
-   "Worki wypełniają cały wózek. Między deskami burty zaklinował się róg ostatniego worka."
+   "Lina parę razy opasuje drewniane kółka. Dzięki temu jeden człowiek może unieść skrzynię, którą po ziemi przesuwało trzech.",
+   "Błoto z podeszw tragarzy odcisnęło się na najwyższych szczeblach. Na drabinę wchodzono prosto z brzegu rzeki.",
+   "Worki wypełniają cały wózek; między deskami burty zaklinował się róg ostatniego worka."
   ],
   "near": [
-   "Z otwartego worka sterczy drewniana miarka. W jej zagłębieniu zostało kilka ziaren jęczmienia.",
-   "Przy samym brzegu ziarno posklejało się w grudki. Od podłogi ciągnie wilgocią nawet tu, na podeście.",
-   "Wśród ziaren widać gałązkę gorzkiego ziela. Portowi tragarze przysięgają, że odstrasza myszy."
+   "Z otwartego worka sterczy drewniana miarka. W jej zagłębieniu zostało parę ziaren jęczmienia.",
+   "Przy samym brzegu ziarno posklejało się w grudki; od podłogi ciągnie wilgocią nawet tu, na podeście.",
+   "Wśród ziaren można dostrzec gałązkę gorzkiego ziela. Portowi tragarze przysięgają, że odstrasza myszy."
   ]
  },
  "113": {
@@ -1367,27 +1367,27 @@ globalThis.Cards={
   ],
   "order": 23,
   "people": [
-   "Kasjer zsuwa po dwie monety do zagłębienia wytartego w blacie. Obok przygotował pokwitowanie na odliczoną kwotę.",
-   "Celnik uniósł wieko. Sprawdza, czy pod wyściółką nie ukryto drugiego dna.",
-   "Szyper czeka z rękami splecionymi za plecami. Obserwuje celnika, który sprawdza jego towar.",
-   "Chłopak ściska pod pachą zwój. Od drzwi do jego butów ciągną się coraz bledsze ślady mokrych podeszew.",
-   "Pisarz podszedł do otwartej księgi. Pióro wciąż ma za uchem, a na policzku smugę atramentu.",
-   "Marynarz układa na posadzce ciężką cumę. Każdy zwój dociska kolanem, żeby lina się nie rozprężyła."
+   "Kasjer zsuwa parami monety do zagłębienia w wytartym blacie. Pokwitowanie na przygotowaną kwotę już czeka.",
+   "Celnik podniósł wieko skrzyni. Sprawdza wyściółkę pod kątem ukrytego drugiego dna.",
+   "Szyper z rękami za plecami obserwuje pracę celnika. Jak długo potrwa kontrola, nie wie jeszcze nikt.",
+   "Chłopak ściska pod pachą zwój; od drzwi do jego butów ciągną się coraz bledsze ślady mokrych podeszew.",
+   "Pisarz podszedł do otwartej księgi. Pióro nadal ma za uchem, a na policzku smugę atramentu.",
+   "Marynarz układa na posadzce ciężką cumę. Każdy zwój dociska kolanem, by lina się nie rozprężyła."
   ],
   "detail": [
-   "W podłużnym pudełku celnik trzyma najmniejsze odważniki. Tymi waży się perły i kamienie szlachetne.",
-   "Na szalce bieleją kryształki soli. Celnik waży tu próbki z każdej beczki solanki zgłoszonej do odprawy.",
-   "Na ramieniu wagi wyryto zaklęcie przeciw podmuchom. Nawet przy otwartych drzwiach szalki wiszą idealnie równo."
+   "Odważniki do ważenia pereł i klejnotów celnik przechowuje w podłużnym pudełeczku.",
+   "Na szalce biała sól. To tu celnik waży próbki z każdej zgłoszonej beczki solanki.",
+   "Na ramieniu wagi wyryto czar tłumiący wiatr. Szalki są nieruchome nawet przy otwartej bramie."
   ],
   "traces": [
-   "Z księgi wystają dwie zakładki. Jedna oznacza spis szyprów, druga wykaz przewozów.",
-   "Na tarczy obok godzin wymalowano małe kotwice. Wyznaczają początek i koniec odpraw w porcie.",
-   "Pod oknem stoi model żaglowca. Na burcie wymalowano nazwę statku i port, z którego wypłynął."
+   "Dwie zakładki w księdze: jedna przy spisie szyprów, druga przy rejestrze wykonanych przewozów.",
+   "Kotwice na tarczy zegara informują, o której rozpoczyna się i kończy odprawianie statków.",
+   "Model żaglowca stoi pod oknem. Na burcie wymalowano nazwę statku i port, z którego wypłynął."
   ],
   "near": [
-   "Na każdym wieku jest miejsce na znak kupca. Sznur biegnie tuż obok, żeby celnik mógł odczytać znaki bez rozwiązywania ładunku.",
-   "Pod sznur wsunięto plik drewnianych tabliczek. W otworach na gwoździe wciąż tkwią wióry po wierceniu.",
-   "Przez splot przeciągnięto pasek skóry. Z jednej strony wyciśnięto w nim kotwicę, herb portu."
+   "Wieka mają miejsce na oznaczenia kupców. Sznur przełożono obok, żeby celnik odczytał znaki bez rozwiązywania paczek.",
+   "W sznur wetknięto plik drewnianych tabliczek. W otworach pod gwoździe zostały jeszcze wióry.",
+   "Przez splot przeciągnięto pasek skóry, na którym odciśnięto herb portu, kotwicę."
   ]
  },
  "117": {
@@ -1444,25 +1444,25 @@ globalThis.Cards={
   ],
   "order": 24,
   "people": [
-   "Szkutnik stoi na wąskiej ławeczce w łodzi. Jedną ręką przytrzymuje listwę, drugą unosi młotek.",
-   "Klęczy przy burcie i wciska pakuły między deski. W wiadrze pod ręką ma jeszcze ciepłą smołę.",
-   "Żaglomistrzyni ściąga brzegi dwóch pasów płótna. Wielką igłę przepycha za pomocą skórzanej nakładki na dłoń.",
-   "Uniósł róg żagla nad stół. Pod światło widać każdy nierówny ścieg."
+   "Szkutnik stanął na małej ławce wewnątrz łodzi. Jedną ręką przyłożył listwę, drugą podnosi młotek.",
+   "Klęczy przy burcie i wciska pakuły między deski; w wiadrze pod ręką ma jeszcze ciepłą smołę.",
+   "Żaglomistrzyni zestawiła brzegi płócien. Wielką igłę przeciska za pomocą skórzanej osłony dłoni.",
+   "Uniósł róg żagla nad stół. Pod światło można dostrzec każdy nierówny ścieg."
   ],
   "detail": [
-   "Na dziobie łodzi widać pierwsze litery nazwy. Na razie szkutnik nakreślił je węglem.",
-   "Od dziobu po rufę widać jeszcze surowe drewno. W pierwszą podróż łódź wyruszy dopiero po wysmołowaniu kadłuba.",
-   "Pod ławeczką szkutnik wyciął w drewnie małą rybkę. Tutejsi żeglarze wierzą, że taka przewodniczka zna drogę przez każdą mieliznę."
+   "Na dziobie łodzi można dostrzec pierwsze litery nazwy. Na razie szkutnik nakreślił je węglem.",
+   "Od dziobu po rufę wciąż można dostrzec surowe drewno. W pierwszą podróż łódź wyruszy dopiero po wysmołowaniu kadłuba.",
+   "Pod ławeczką szkutnik wyciął w drewnie niewielką rybkę. Tutejsi żeglarze wierzą, że taka przewodniczka zna drogę przez każdą mieliznę."
   ],
   "traces": [
-   "Cienki brzeszczot w drewnianej ramie ma ząbki odchylone na przemian w obie strony. Łatwiej tak przeciąć mokrą deskę.",
-   "Wiosła stoją pod ścianą parami. Na obu rękojeściach każdej pary wycięto ten sam znak.",
-   "Z liny na niskiej ławie ktoś wypruł długie pasmo konopi. Takim włóknem szkutnicy uszczelniają szpary między deskami."
+   "Ząbki cienkiej piły odchylono na przemian raz w jedną, raz w drugą stronę, co ułatwia cięcie mokrych desek.",
+   "Wiosła stoją pod ścianą parami; na obu rękojeściach każdej pary wycięto ten sam znak.",
+   "Z liny na ławie wypruto długie włókna konopne, którymi szkutnik będzie zatykać szpary w poszyciu łodzi."
   ],
   "near": [
-   "Na brzegu żagla zachował się skrawek krajki z godłem cechu tkaczy. To jaskółka w locie.",
-   "Żagiel zszyto z szerokich pasów płótna. Mają tę samą szerokość co materiał rozwinięty na sąsiednim stole.",
-   "W podwinięty brzeg płótna wszyto linę. Przy rogach żagla tworzy mocne pętle."
+   "Na brzegu żagla ocalał skrawek krajki z godłem cechu tkaczy. To jaskółka w locie.",
+   "Pasy użyte do zszycia żagla są takiej samej szerokości jak płótno rozłożone na stole obok.",
+   "W podwinięty brzeg płótna wszyto linę; przy rogach żagla tworzy mocne pętle."
   ]
  },
  "124": {
@@ -1529,27 +1529,27 @@ globalThis.Cards={
   ],
   "order": 25,
   "people": [
-   "Tragarz pochyla się nad beczką. Próbuje wsunąć pod nią drugi klin, żeby przestała się toczyć.",
-   "Pracownik trzyma wiadro pod kurkiem beczki. Trunek sięga już niemal po brzeg.",
-   "Przymknął oczy i nabrał w usta odrobinę trunku. Na brodzie zatrzymała mu się kropla.",
-   "Obiema dłońmi ogrzewa mały kieliszek. W cieple łatwiej wyczuć, jakich ziół użył gorzelnik.",
-   "Mężczyzna w czapce próbuje trunku małymi łykami. Za każdym razem porównuje jego smak z próbką z drugiej beczki.",
-   "Przelewa trunek przez lejek do butelki. W kawałku płótna na dnie lejka zebrała się garstka ziół."
+   "Tragarz schyla się nad beczką. Próbuje wsunąć pod nią drugi klin, by przestała się toczyć.",
+   "Wiadro pod kurkiem beczki napełniło się trunkiem prawie po krawędź, a pracownik wciąż je trzyma.",
+   "Przymknął oczy i nabrał w usta trochę trunku. Na brodzie zatrzymała mu się kropla.",
+   "Obiema dłońmi ogrzewa niewielki kieliszek. W cieple łatwiej wyczuć, jakich ziół użył gorzelnik.",
+   "Mężczyzna w czapce próbuje trunku małymi łykami; za każdym razem porównuje jego smak z próbką z drugiej beczki.",
+   "Przelewa trunek przez lejek do butelki; w kawałku płótna na dnie lejka zebrała się garstka ziół."
   ],
   "detail": [
-   "W okrągłym okienku kotła połyskuje gęsty jabłkowy zacier. Zapach dojrzałych owoców dociera aż pod drzwi.",
-   "Przy każdym nicie widać kropelkę cyny. Po ostatnim lutowaniu na bruku pod kotłem zostały srebrzyste kulki.",
-   "Na miedzianym brzuchu alembiku migocze odbicie paleniska. Tuż nad nim ktoś wyrył prosty znak chroniący dłonie przed oparzeniem."
+   "W okrągłym okienku kotła lśni gęsty jabłkowy zacier. Zapach dojrzałych owoców dociera aż pod drzwi.",
+   "Przy każdym nicie można dostrzec kropelkę cyny. Po ostatnim lutowaniu na bruku pod kotłem zostały srebrzyste kulki.",
+   "Na miedzianym brzuchu alembiku pobłyskuje odbicie paleniska. Tuż nad nim ktoś wyrył prosty znak chroniący dłonie przed oparzeniem."
   ],
   "traces": [
-   "W ciasnych zwojach rurki para stygnie. Przy samym wylocie widać już pierwszą kroplę destylatu.",
-   "Obok drzwiczek leży koszyk szczapek. Gorzelnik dokłada po jednej, żeby płomień pod alembikiem nie urósł za bardzo.",
-   "Wiklinowy oplot sięga aż po szyjkę gąsiora. Przez oczka prześwituje szkło koloru miodu."
+   "W ciasnych zwojach rurki para stygnie. Przy samym wylocie można dostrzec już pierwszą kroplę destylatu.",
+   "Koszyk szczapek leży obok drzwiczek. Gorzelnik dokłada po jednej, by płomień pod alembikiem nie urósł za bardzo.",
+   "Wikliną owinięto gąsior aż po samą szyjkę. Miodowe szkło widać przez oczka plecionki."
   ],
   "near": [
-   "Kilka jabłek wytoczyło się z kosza pod stojak z ziołami. Przy ogonkach wciąż mają świeże listki.",
-   "Owoce na wierzchu kosza są jędrne. Te na spodzie pod ciężarem reszty puściły już trochę soku.",
-   "Na jednym jabłku widać jasny ślad w kształcie liścia. W tym miejscu do skórki przez całe lato nie docierało słońce."
+   "Parę jabłek wytoczyło się z kosza pod stojak z ziołami. Przy ogonkach nadal mają świeże listki.",
+   "Górne owoce trzymają jędrność. Te z dna kosza zostały przygniecione do tego stopnia, że puściły sok.",
+   "Na jednym jabłku można dostrzec jasny ślad w kształcie liścia. W tym miejscu do skórki przez całe lato nie docierało słońce."
   ]
  },
  "129": {
@@ -1606,25 +1606,25 @@ globalThis.Cards={
   ],
   "order": 26,
   "people": [
-   "Worek zsuwa się tragarzowi z ramienia. Mężczyzna rozstawił szeroko nogi, żeby nie stracić równowagi.",
-   "Młynarz przechylił beczułkę nad lejem. W powietrzu zawisła szeroka struga pszenicy.",
-   "Rozgarnia ziarno, żeby równo wpadało do otworu na dnie leja. Za mankiet wpadło mu przy tym trochę plew.",
-   "Młynarka podwija brzeg worka i podsuwa go pod zsyp. Ręce aż po łokcie ma białe od mąki."
+   "Worek zsuwa się tragarzowi z ramienia. Mężczyzna rozstawił szeroko nogi, by nie stracić równowagi.",
+   "Młynarz przechylił beczułkę nad lejem; w powietrzu zawisła szeroka struga pszenicy.",
+   "Rozgarnia ziarno, by równo wpadało do otworu na dnie leja. Za mankiet wpadło mu przy tym trochę plew.",
+   "Młynarka podwija worek, dosuwając go do zsypu. Mąką jest oprószona aż po łokcie."
   ],
   "detail": [
-   "Woda przelewa się górą prosto na łopatki koła. W rozprysku przy podłodze zawisła maleńka tęcza.",
-   "Na słupie przy kole, wysoko nad nurtem, widać brunatną smugę. Dotąd sięgała woda podczas ostatniej powodzi.",
-   "Światło z okna wpada między szprychy. Na mokrych deskach pod kołem układa się w drugie, złote koło."
+   "Woda przelewa się górą prosto na łopatki koła; w rozprysku przy podłodze zawisła maleńka tęcza.",
+   "Na słupie przy kole, wysoko nad nurtem, można dostrzec brunatną smugę. Dotąd sięgała woda podczas ostatniej powodzi.",
+   "Światło z okna wpada między szprychy. Na mokrych deskach pod kołem układa się w drugie, złote obok."
   ],
   "traces": [
-   "Drabina prowadzi na pomost przy korycie. Z najwyższego szczebla można zamknąć zastawkę i odciąć dopływ wody.",
-   "W wieńcu ciemnych zębów wyróżnia się jasna wstawka. Na świeżym drewnie zostały jeszcze ślady dłuta.",
-   "Na kamieniu opartym o ścianę widać wachlarz płytkich rowków. Przy mieleniu to nimi mąka wędruje ku krawędzi."
+   "Drabina prowadzi na pomost przy korycie; z najwyższego szczebla można zamknąć zastawkę i odciąć dopływ wody.",
+   "W wieńcu ciemnych zębów wyróżnia się jasna wstawka; na świeżym drewnie zostały jeszcze ślady dłuta.",
+   "Na kamieniu opartym o ścianę można dostrzec wachlarz płytkich rowków. Przy mieleniu to nimi mąka wędruje ku krawędzi."
   ],
   "near": [
-   "Na siatce zostało kilka całych ziaren. Reszta leży już w misie obok, zmielona na delikatną białą mąkę.",
-   "Przy obręczy pękły dwa oczka. Tędy nawet do najdrobniejszej mąki przedostają się otręby.",
-   "Siatkę upleciono z końskiego włosia. Przy drewnianej obręczy widać, jak zręcznie młynarka powiązała końce."
+   "Na siatce zostało parę całych ziaren. Reszta leży już w misie obok, zmielona na delikatną białą mąkę.",
+   "Przy brzegu sita są dwa pęknięte oczka. Tędy otręby przedostają się do drobno mielonej mąki.",
+   "Siatkę upleciono z końskiego włosia. Przy drewnianej obręczy można dostrzec, jak zręcznie młynarka powiązała końce."
   ]
  },
  "140": {
@@ -1681,25 +1681,25 @@ globalThis.Cards={
   ],
   "order": 27,
   "people": [
-   "Robotnik zgarnia ziarno z narożnika ku środkowi zasieku. Kilka ziaren zawisło w powietrzu nad krawędzią łopaty.",
-   "Tragarz cofa się z ciężkim workiem, zerkając przez ramię. Tuż za nim stoi drabina.",
-   "Tragarz unosi swój koniec worka, żeby koledze łatwiej było ominąć drabinę.",
-   "Cieśla właśnie wyciął nową szprychę. Jedną ręką przytrzymuje ją w pionie, w drugiej trzyma drewniany młotek."
+   "Robotnik zgarnia ziarno z narożnika ku środkowi zasieku. Parę ziaren zawisło w powietrzu nad krawędzią łopaty.",
+   "Tragarz wycofuje się pod ciężarem worka, oglądając przez ramię. Zaraz natknie się na drabinę.",
+   "Tragarz unosi swój koniec worka, by koledze łatwiej było ominąć drabinę.",
+   "Cieśla wyciął nową szprychę. Trzyma ją pionowo jedną ręką, przygotowując drewniany młotek w drugiej."
   ],
   "detail": [
-   "Z jednego worka sterczą ości jęczmienia. Tuż obok w drugim widać gładkie, okrągłe ziarna prosa.",
-   "Na workach tuż pod szwem biegnie barwna pręga. Kiedy ziarno sięga do tej linii, w worku jest równy korzec.",
-   "Spomiędzy worków wystaje koniec szarego ogona. Kot zaczaił się przy mysiej norze."
+   "Z jednego worka sterczą ości jęczmienia. Zaraz obok w drugim można dostrzec gładkie, okrągłe ziarna prosa.",
+   "Na workach zaraz pod szwem biegnie barwna pręga. Kiedy ziarno sięga do tej linii, w worku jest równy korzec.",
+   "Spomiędzy worków sterczy koniec szarego ogona. Kot zaczaił się przy mysiej norze."
   ],
   "traces": [
-   "Końce drabiny obito skórą. Można ją oprzeć o każdą przegrodę bez obawy, że ześlizgnie się z gładkich desek.",
-   "Między zębami wideł utkwiła słoma. Na jednym źdźble zachował się pusty kłos.",
-   "W skrzynce cieśli leżą kołki rozmaitej grubości. Najcieńsze powtykał w otworki wywiercone w uchwycie."
+   "Końce drabiny obito skórą, by nie ślizgały się po gładkich ścianach zasieków.",
+   "Między zębami wideł utkwiła słoma. Na jednym źdźble ocalał pusty kłos.",
+   "Kołki rozmaitej grubości leżą w skrzynce cieśli. Najcieńsze powtykał w otworki wywiercone w uchwycie."
   ],
   "near": [
-   "Do burty od środka przymocowano pętlę na trzonek szufli. Narzędzie jest zawsze pod ręką przy rozładunku ziarna.",
-   "Na dnie wózka została cienka warstwa mącznego pyłu. Pośrodku widać wyraźny ślad po ciężkim worku.",
-   "Cieśla wyjął z koła pękniętą szprychę. Przez szparę w piaście widać jeszcze kawałek odłamanego drewna."
+   "Do burty od środka przytwierdzono pętlę na trzonek szufli. Narzędzie jest zawsze pod ręką przy rozładunku ziarna.",
+   "Cienka warstwa mącznego pyłu została na dnie wózka. Pośrodku można dostrzec wyraźny ślad po ciężkim worku.",
+   "Cieśla wyjął z koła pękniętą szprychę. Przez szparę w piaście wciąż można dostrzec kawałek odłamanego drewna."
   ]
  },
  "142": {
@@ -1741,22 +1741,22 @@ globalThis.Cards={
   ],
   "order": 28,
   "people": [
-   "Strażnik przy balustradzie wypatruje żaglowca. W szkle lunety widać już, jak marynarz na dziobie szykuje cumę."
+   "Strażnik przy balustradzie wypatruje żaglowca. W szkle lunety można dostrzec już, jak marynarz na dziobie szykuje cumę."
   ],
   "detail": [
-   "Na płaszczu dzwonu odlano żaglowiec. Pośród fal pod jego kadłubem odlewnik ukrył własne inicjały.",
-   "Od strony rzeki krawędź dzwonu pokryła się zieloną patyną. Przez okno dociera tu wilgotny wiatr znad przystani.",
-   "Żaglowiec odlany w spiżu płynie między dwoma konikami morskimi. Pod kilem ciągnie się wąski pas wygładzonego metalu."
+   "Na spiżowej powierzchni żaglowiec, a pod kadłubem pośród fal maleńkie inicjały odlewnika.",
+   "Od strony okna ku rzece brzeg dzwonu zazielenił się od patyny. Wilgotny wiatr znad wody robi swoje.",
+   "Pomiędzy dwoma konikami morskimi płynie spiżowy żaglowiec. Pod jego kilem ciągnie się wąski gładki pas metalu."
   ],
   "traces": [
-   "Drabina sięga latarni pod stropem. Na najwyższym szczeblu widać okrągłe plamy po naczyniu z oliwą.",
-   "Przez ławę przewieszono gruby płaszcz. Przy kołnierzu lśnią drobne krople mgły.",
-   "Za szkłem stoi model żaglowca z takim samym wysokim dziobem jak statek za oknem. Maszt wieńczy mosiężna chorągiewka."
+   "Drabina sięga latarni pod stropem. Na najwyższym szczeblu można dostrzec okrągłe plamy po naczyniu z oliwą.",
+   "Przez ławę przewieszono gruby płaszcz. Przy kołnierzu lśnią maleńkie krople mgły.",
+   "Model pod szkłem ma ten sam wysoki dziób co statek widoczny przez okno. Na maszcie drobna mosiężna chorągiewka."
   ],
   "near": [
-   "W gruby splot wpleciono jedną barwną nitkę. Po jej przetarciu dzwonnik pozna, że pora wymienić linę.",
-   "Przy posadzce lina jest szorstka i sztywna. Wyżej, w zasięgu dłoni dzwonnika, włókna są już miękkie jak wełna.",
-   "Lina biegnie od serca dzwonu aż do kamiennej posadzki. Pod zwojami sznura widać żelazny uchwyt."
+   "W gruby sznur wpleciono jedną kolorową nitkę. Gdy się przetrze, dzwonnik będzie wiedział, że pora na nową linę.",
+   "Przy ziemi lina jest twarda i szorstka. Na wysokości dłoni dzwonnika zużyte włókna są już miękkie.",
+   "Sznur zwisa od serca dzwonu aż do kamiennej podłogi. Poniżej zwiniętych zwojów widać żelazny uchwyt."
   ]
  },
  "144": {
@@ -1818,26 +1818,26 @@ globalThis.Cards={
   ],
   "order": 29,
   "people": [
-   "Urzędnik odwrócił kartkę i zapisuje wynik ważenia na odwrocie. Przód zajęły już rachunki.",
-   "Przewoźnik wspiera się na długim wiośle. Jego pióro wystaje wysoko ponad głowy zebranych.",
-   "Kapitan przycisnął palec do mapy tak mocno, że pergamin pomarszczył się pod paznokciem.",
-   "Obiema rękami podpiera się o stół. Pod jej mokrym mankietem rozmazała się kreska na mapie.",
-   "Nawigator siedzi tyłem do wejścia. Przechylił głowę, żeby dostrzec, co kapitan zasłonił palcem."
+   "Urzędnik zapisuje wagę na odwróconej kartce, bo po drugiej stronie nie ma już miejsca między rachunkami.",
+   "Przewoźnik wspiera się na długim wiośle. Jego pióro sterczy wysoko ponad głowy zebranych.",
+   "Palec kapitana przygniata pergamin tak mocno, że ten pofałdował się przy paznokciu.",
+   "Żeglarka podparła się obiema dłońmi o stół. Pod mokrym mankietem rozmazała się kreska na mapie.",
+   "Nawigator siedzi tyłem do wejścia. Przechylił głowę, by dostrzec, co kapitan zasłonił palcem."
   ],
   "detail": [
-   "Jeden z odważników ma składany uchwyt. W środku mieści się cały komplet mniejszych ciężarków.",
-   "Na stopie wagi wygrawerowano, ile wolno położyć na szalce. Pełny worek trzeba rozwiązać i ważyć ziarno po trochu.",
-   "Każda szalka wisi na trzech łańcuszkach. Tam, gdzie ogniwa ocierają się o siebie, lśni oliwa."
+   "Jeden z odważników ma składany uchwyt; w środku mieści się cały komplet mniejszych ciężarków.",
+   "Na podstawie wagi wygrawerowano dopuszczalne obciążenie szalki. Pełny worek trzeba rozwiązać i ważyć porcjami.",
+   "Każda szalka zwisa na trzech łańcuchach. W miejscach styku ogniw widać świeżą oliwę."
   ],
   "traces": [
-   "Tarczę z herbem bramy oparto o stojak z włóczniami. Na jej brzegu widać szereg drobnych nacięć.",
-   "Wieko jest wypukłe, żeby na pokładzie spływała po nim woda. Do bocznego uchwytu przywarły źdźbła siana z wozu.",
-   "Na każdej beczce bednarz wypalił ten sam znak. To obręcz z trzema gwoździami."
+   "Tarczę z herbem bramy oparto o stojak z włóczniami. Na jej brzegu można dostrzec szereg drobnych nacięć.",
+   "Wieko jest wypukłe, by na pokładzie spływała po nim woda. Do bocznego uchwytu przywarły źdźbła siana z wozu.",
+   "Wszystkie beczki poznaje się po tym samym wypalonym godle bednarza, obręczy z trzema gwoździami."
   ],
   "near": [
-   "Drogę od przystani do miasta zaznaczono małymi podkowami. Przy ostatniej ktoś dorysował słup, do którego można przywiązać konia.",
-   "Liczby przy brzegu oznaczają głębokość wody. Pozwalają sternikowi ocenić, gdzie załadowana łódź mogłaby osiąść na mieliźnie.",
-   "Od latarni na mapie rozchodzi się wachlarz złotych kresek. Za zakrętem rzeki, w cieniu wieży, żeglarze tracą światło z oczu."
+   "Drogę od przystani do miasta zaznaczono małymi podkowami; przy ostatniej ktoś dorysował słup, do którego można przywiązać konia.",
+   "Liczby przy brzegu wyrażają głębokość wody. Przy ich pomocy sternik unika miejsc, w których obciążona łódź mogłaby siąść na mieliźnie.",
+   "Od latarni na mapie rozchodzi się wachlarz złotych kresek; za zakrętem rzeki, w cieniu wieży, żeglarze tracą światło z oczu."
   ]
  },
  "145": {
@@ -1889,24 +1889,24 @@ globalThis.Cards={
   ],
   "order": 30,
   "people": [
-   "Zbieraczka wspiera kosz na biodrze. Wolną dłonią delikatnie przekręca owoc na gałązce.",
-   "Osoba na drabinie sięga po pomarańcze rosnące w głębi korony. Spomiędzy liści widać tylko plecy i łokieć.",
-   "Przygląda się jasnemu przekrojowi gałązki. Na kciuku ma skórzaną osłonkę z dziesiątkami drobnych nacięć."
+   "Zbieraczka wsparta koszykiem o biodro drugą dłonią ostrożnie odkręca owoc z gałązki.",
+   "Osoba na drabinie sięga po pomarańcze rosnące w głębi korony. Spomiędzy liści dostrzec można jedynie plecy i łokieć.",
+   "Przypatruje się jasnemu przekrojowi gałązki. Na kciuku ma skórzaną osłonkę z dziesiątkami drobnych nacięć."
   ],
   "detail": [
-   "Przy brzegu basenu utknęła pestka pomarańczy. Do łupiny wciąż przylega drobinka miąższu.",
-   "Na kamieniu widać pas ciemnego osadu. Wyznacza poziom, do którego ogrodnicy zwykle napełniają basen.",
-   "Dwie strugi zawisły nad wodą jak szklane łuki. W każdej migocze odwrócony obraz dachu oranżerii."
+   "Przy brzegu basenu utknęła pestka pomarańczy. Do łupiny nadal przylega drobinka miąższu.",
+   "Na kamieniu dostrzec można pas ciemnego osadu. Wyznacza poziom, do którego ogrodnicy zwykle napełniają basen.",
+   "Dwie strugi zawisły nad wodą jak szklane łuki. W każdej pobłyskuje odwrócony obraz dachu oranżerii."
   ],
   "traces": [
-   "Kosz pod drabiną jest pełen pomarańczy. Dno wyścielono liśćmi, żeby dojrzałe owoce nie obtłukły się w drodze na targ.",
-   "Na stole czekają przycięte gałązki i zwój łyka. Ogrodniczka szykuje się do szczepienia młodych drzewek.",
-   "Dzióbek kończy się drobnym sitkiem. W powietrzu tuż pod nim błyszczy jeszcze kilka kropelek."
+   "Kosz pod drabiną jest pełen pomarańczy. Dno wyścielono liśćmi, by dojrzałe owoce nie obtłukły się w drodze na targ.",
+   "Przycięte gałązki i zwitek łyka leżą gotowe do szczepienia młodych drzewek.",
+   "Dzióbek kończy się drobnym sitkiem. W powietrzu zaraz pod nim błyszczy jeszcze parę kropelek."
   ],
   "near": [
-   "Z tej samej gałęzi zwieszają się dojrzałe owoce i białe kwiaty. Pod jednym z nich znieruchomiała pszczoła.",
-   "Na pniu widać zgrubienie po szczepieniu. Poniżej wyrósł ciernisty pęd o zupełnie innych liściach.",
-   "Na donicy namalowano słońce. Dzięki temu ogrodnicy wiedzą, którą stroną drzewko było ostatnio zwrócone do okna."
+   "Z tej samej gałęzi zwieszają się dojrzałe owoce i białe kwiaty; pod jednym z nich znieruchomiała pszczoła.",
+   "Na pniu można dostrzec zgrubienie po szczepieniu. Poniżej wyrósł ciernisty pęd o zupełnie innych liściach.",
+   "Słońce namalowano na donicy jako znak pozwalający pamiętać, która strona rośliny była zwrócona do okna."
   ]
  },
  "158": {
@@ -1973,27 +1973,27 @@ globalThis.Cards={
   ],
   "order": 31,
   "people": [
-   "Mnich pochylił się nad miską, żeby ostudzić gorącą zupę. Na powierzchni rozchodzą się drobne fale.",
-   "Brat pośrodku miesza łyżką w misce. Spod rozmoczonej kromki wypłynął spory kawałek rzepy.",
-   "Przed nim stoją dwie miski. Jedną przysunął do siebie, drugą zostawił przy pustym miejscu na ławie.",
-   "Z chochli kucharza spływa do miski gruba strużka zupy. Obok czekają już dwie puste miseczki.",
-   "Mnich po lewej pochylił się ku współbratu. Rozkłada ręce, żeby pokazać, jak szeroka była rzeka podczas powodzi.",
-   "Mnich z prawej słucha opowieści współbrata o powodzi. Wskazuje w stronę ogrodu, gdzie woda sięgała aż po mur."
+   "Mnich pochylił się nad miską, by ostudzić gorącą zupę. Na powierzchni rozchodzą się drobne fale.",
+   "Brat pośrodku miesza łyżką w misce; spod rozmoczonej kromki wypłynął spory kawałek rzepy.",
+   "Mnich jedną miskę przysunął do siebie, drugą zostawił przed wolnym miejscem na ławie.",
+   "Z chochli kucharza spływa do miski gruba strużka zupy; obok czekają już dwie puste miseczki.",
+   "Mnich po lewej pochylił się ku współbratu. Rozkłada ręce, by pokazać, jak szeroka była rzeka podczas powodzi.",
+   "Mnich po prawej, słuchając opowieści o powodzi, wskazuje ogród. Woda doszła tam kiedyś aż do muru."
   ],
   "detail": [
-   "Za oknem widać ogród. Wzdłuż ścieżki bracia posadzili maliny, z których latem robią sok dla dzieci.",
-   "Na klasztornym murze ciemnieje pas starej wilgoci. Poniżej tej linii bracia uprawiają teraz miętę.",
-   "Szyby w wysokich oknach mają nierówną grubość. Kiedy patrzy się przez nie na ogród, pnie drzew wyginają się jak płomienie świec."
+   "Za oknem można dostrzec ogród. Wzdłuż ścieżki bracia posadzili maliny, z których latem robią sok dla dzieci.",
+   "Na klasztornym murze nabiera ciemnej barwy pas starej wilgoci. Poniżej tej linii bracia uprawiają teraz miętę.",
+   "Szyby w wysokich oknach mają nierówną grubość; kiedy patrzy się przez nie na ogród, pnie drzew wyginają się jak płomienie świec."
   ],
   "traces": [
-   "Nad ogniem wisi kocioł polewki. Na powierzchni zastygły małe oka tłuszczu i gałązka majeranku.",
-   "Pod szpuntem beczki pachnie kwaśnymi jabłkami. Bracia trzymają tu ocet własnego wyrobu.",
-   "Jedno ramię świecznika pękło tuż przy podstawie. Złotnik połączył obie części cienkim paskiem mosiądzu."
+   "Kocioł polewki wisi nad ogniem. Na powierzchni zastygły małe oka tłuszczu i gałązka majeranku.",
+   "Beczka pod szpuntem pachnie kwaśnymi jabłkami. Klasztorny ocet własnej produkcji.",
+   "Pęknięte ramię świecznika łączy u dołu cienka mosiężna łatka założona przez złotnika."
   ],
   "near": [
-   "Dwie bułki na wierzchu koszyka zrosły się w piecu. Tam, gdzie piekarz próbował je rozdzielić, widać biały miękisz.",
-   "Na każdym bochenku piekarz odcisnął krzyż. Według tych linii bracia dzielą chleb na cztery równe porcje.",
-   "Z pęknięcia w skórce unosi się smużka pary. Chleb trafił na stół prosto z pieca."
+   "Dwie bułki na wierzchu koszyka zrosły się w piecu. Tam, gdzie piekarz próbował je rozdzielić, można dostrzec biały miękisz.",
+   "Piekarze na każdym chlebie odciskają krzyż, według którego bracia mogą rozdzielić go na cztery równe części.",
+   "Ze skórki chleba wciąż uchodzi para. Bochen ledwie zdążył trafić z pieca na stół."
   ]
  },
  "160": {
@@ -2045,24 +2045,24 @@ globalThis.Cards={
   ],
   "order": 32,
   "people": [
-   "Dzwonniczka odchyliła głowę. Patrzy prosto w górę, a dłonie zaciska na linie, jedną nad drugą.",
-   "Pod ciężarem worka mężczyzna pochylił się niemal wpół. Przez rozluźniony szew sypie mu się na ramię suszona lawenda.",
-   "Pies zwinął się w kłębek obok stołu. Jedno ucho ma postawione, drugie przygniótł łapą."
+   "Z głową odchyloną do tyłu dzwonniczka patrzy na dzwon, ściskając sznur oburącz, z dłonią nad dłonią.",
+   "Pod ciężarem worka mężczyzna pochylił się niemal wpół; przez rozluźniony szew sypie mu się na ramię suszona lawenda.",
+   "Pies przy stole skulił się w kulkę. Jedno ucho ma na sztorc, drugie przygniecione łapą."
   ],
   "detail": [
-   "Wokół dzwonu biegnie ornament w kształcie dębowej gałęzi. Nad głową dzwonniczki połyskuje złocony żołądź.",
-   "Dzwon wisi na potężnej belce. Tam, gdzie obejmuje ją żelazna klamra, drewno poczerniało od smaru.",
-   "W dębowych liściach połyskuje zielona emalia. Każdy ma nieco inny odcień, od bladej wiosennej zieleni po barwę mchu."
+   "Wokół dzwonu biegnie ornament w kształcie dębowej gałęzi. Nad głową dzwonniczki lśni złocony żołądź.",
+   "Potężna belka dźwiga dzwon. Drewno pod żelaznym jarzmem poczerniało od smaru.",
+   "W dębowych liściach lśni zielona emalia. Każdy ma odrobinę inny odcień, od bladej wiosennej zieleni po barwę mchu."
   ],
   "traces": [
-   "Na ławce przy balustradzie wytarło się miejsce, z którego dzwonniczka widzi drogę do Ogrodów.",
-   "W ciężkiej wazie stoi bukiet róż. Pomiędzy łodygami, tuż nad wodą, pająk rozpiął delikatną sieć.",
-   "Lina sięga dzwonniczce do pasa. Na końcu zawiązano gruby węzeł, żeby sznur nie wymknął się z dłoni."
+   "Przy balustradzie na ławce wytarte siedzisko. To najlepsze miejsce, z którego dzwonniczka widzi drogę do Ogrodów.",
+   "Bukiet róż stoi w ciężkiej wazie. Między łodygami, zaraz nad wodą, pająk rozpiął delikatną sieć.",
+   "Lina sięga dzwonniczce do pasa. Na końcu zawiązano gruby węzeł, by sznur nie wymknął się z dłoni."
   ],
   "near": [
-   "Z górnej misy spływa płatek róży. Kilka innych zebrało się już przy odpływie.",
-   "Kamień pod strugami jest wytarty aż do bieli. W głębszych rowkach zdążył się już przyjąć mech.",
-   "Na dnie widać kilkanaście miedziaków. Przez falującą wodę trudno odczytać stemple na monetach."
+   "Z górnej misy spływa płatek róży. Parę innych zebrało się już przy odpływie.",
+   "Kamień pod strugami jest wytarty aż do bieli; w głębszych rowkach zdążył się już przyjąć mech.",
+   "Na dnie można dostrzec kilkanaście miedziaków. Przez falującą wodę trudno odczytać stemple na monetach."
   ]
  },
  "170": {
@@ -2119,25 +2119,25 @@ globalThis.Cards={
   ],
   "order": 33,
   "people": [
-   "Szlifierz wprawia kamień w ruch, naciskając stopą pedał. Po ostrzu noża spływa woda z korytka.",
-   "Rymarka przytrzymuje skórę przegubem. Przeciąga nić przez nakłucia wzdłuż brzegu.",
-   "Siodlarz naciska kciukami wyściółkę. Pod skórą wyczuł grudkę zbitej wełny, która mogłaby obetrzeć koniowi grzbiet.",
-   "Czeladnik wykrawa z resztek skóry małe łatki. Ostatnią obrócił bokiem, żeby zmieściła się tuż przy krawędzi."
+   "Szlifierz wprawia kamień w ruch, naciskając stopą pedał; po ostrzu noża spływa woda z korytka.",
+   "Rymarka przyciska skórę przegubem, jednocześnie przeciągając nić przez nakłucia na brzegu.",
+   "Siodlarz naciska kciukami wyściółkę; pod skórą wyczuł grudkę zbitej wełny, która mogłaby obetrzeć koniowi grzbiet.",
+   "Czeladnik wykrawa z resztek skóry małe łatki. Ostatnią obrócił bokiem, by zmieściła się tuż przy krawędzi."
   ],
   "detail": [
-   "Do siodła pod oknem doszyto parę pętli. Po obu stronach końskiego grzbietu można na nich zawiesić sakwy.",
-   "Pasy przy strzemionach są nowe. Stare sprzączki zachowały jeszcze ciemne ślady po poprzednich rzemieniach.",
-   "Na przednim łęku rymarka wytłoczyła drobne gwiazdy. W zagłębienia wtarła srebrną farbę."
+   "Do siodła pod oknem doszyto parę pętli; po obu stronach końskiego grzbietu można na nich zawiesić sakwy.",
+   "Strzemiona zawieszono na nowych paskach. Przy starych sprzączkach pozostały ciemne odciski poprzednich rzemieni.",
+   "Na przednim łęku rymarka wytłoczyła drobne gwiazdy; w zagłębienia wtarła srebrną farbę."
   ],
   "traces": [
-   "Kamień obraca się nad płytkim korytkiem. Na mokrej krawędzi lśnią drobiny stali z ostrzonych noży.",
-   "Przy sprzączkach ogłowia widać dwa rzędy drobnych dziurek. Pasek będzie pasował nawet na małego kuca.",
-   "W koszu stoją luźno zwinięte skóry. Z jednej wystaje jeszcze kępka jasnej sierści."
+   "Kamień obraca się nad płytkim korytkiem; na mokrej krawędzi lśnią drobiny stali z ostrzonych noży.",
+   "Przy sprzączkach ogłowia można dostrzec dwa rzędy drobnych dziurek. Pasek będzie pasował nawet na małego kuca.",
+   "Luźno zwinięte skóry stoją w koszu. Z jednej sterczy jeszcze kępka jasnej sierści."
   ],
   "near": [
-   "Na rozwiniętej skórze ktoś obrysował kredą klapę torby. Przy brzegu zostawił zapas na szew.",
-   "Równolegle do krawędzi blatu wycięto podziałkę. Pierwszą kreskę pogłębiano tak często, że mieści się w niej czubek noża.",
-   "Między nożem a szpulką leży krążek pszczelego wosku. Na jego brzegu widać rowki po przeciąganiu nici."
+   "Na rozwiniętej skórze ktoś obrysował kredą klapę torby; przy brzegu zostawił zapas na szew.",
+   "Wzdłuż blatu wycięto miarkę. Pierwszą kreskę pogłębiano tak wiele razy, że pasuje do niej czubek noża.",
+   "Krążek pszczelego wosku leży między nożem a szpulką. Na jego brzegu można dostrzec rowki po przeciąganiu nici."
   ]
  },
  "174": {
@@ -2199,26 +2199,26 @@ globalThis.Cards={
   ],
   "order": 6,
   "people": [
-   "Dyżurna obchodzi wózek z lekami. Niesie miskę z gorącą wodą i czyste płótno do zmiany opatrunku.",
-   "Dziewczynka siedzi na skraju łóżka. Wygładza na kolanach kartkę z rysunkiem, rozdartą przy samym rogu.",
-   "Lekarz wyciągnął rękę po rysunek. Dziewczynka wciąż trzyma kartkę na kolanach.",
-   "Sanitariuszka wsuwa palec pod ostatni zwój bandaża. Sprawdza, czy opaska nie uciska dłoni.",
-   "Pacjentka nadstawia do opatrunku prawą rękę. Na jej palcu widać jasny pasek po zdjętym pierścionku."
+   "Dyżurna omija wózek z lekami, niesie miskę z gorącą wodą i czyste płótno na opatrunek.",
+   "Dziewczynka przy brzegu łóżka wygładza na kolanach rysunek. Papier na jednym rogu jest rozdarty.",
+   "Lekarz wyciągnął rękę po rysunek. Dziewczynka nadal trzyma kartkę na kolanach.",
+   "Sanitariuszka wsuwa palec pod ostatnią warstwę bandaża, by upewnić się, że nie uciska dłoni pacjentki.",
+   "Pacjentka nadstawia do opatrunku prawą rękę. Na jej palcu można dostrzec jasny pasek po zdjętym pierścionku."
   ],
   "detail": [
-   "Słońce pada prosto na poduszkę. Przesunięty na brzeg stolika bukiet osłania twarz chorego.",
-   "Kwiaty w wazonie dopiero co ścięto. Z łodyg pod wodą wciąż unoszą się pęcherzyki powietrza.",
-   "Między poduszką a ścianą widać skórzany mankiet. Materiał przetarł się na zgięciu nadgarstka."
+   "Poduszkę grzeje słońce. Ktoś dosunął bukiet do brzegu stolika, aby kwiaty osłoniły twarz chorego.",
+   "Z dopiero co ściętych łodyg pod wodą wciąż unoszą się pęcherzyki powietrza.",
+   "Między ścianą a poduszką wygląda skórzany mankiet. Na wysokości zgięcia nadgarstka skóra jest przetarta."
   ],
   "traces": [
-   "Wózek ma kółka obciągnięte miękką skórą. Na nocnym obchodzie słychać tylko brzęk szkła.",
-   "Pęki ziół wiszą wysoko, z dala od dziecięcych rąk. Z najbliższego unosi się zapach lawendy.",
-   "Na czystej pościeli leży para malutkich skarpet. Ktoś pocerował obie pięty tą samą błękitną włóczką."
+   "Wózek ma kółka obciągnięte miękką skórą. Na nocnym obchodzie słychać jedynie brzęk szkła.",
+   "Wiązki ziół powieszono wysoko, poza zasięgiem dzieci. Od najbliższej pachnie lawendą.",
+   "Para malutkich skarpet leży na czystej pościeli. Ktoś pocerował obie pięty tą samą błękitną włóczką."
   ],
   "near": [
-   "Na najniższym listku wyhaftowanym na parawanie przysiadła prawdziwa biedronka.",
-   "Od strony łóżek przyczepiono do parawanu list z portu. Litery są tak duże, że da się je odczytać z poduszki.",
-   "Na płótnie widać dwa ślady po zakurzonych przedmiotach. W jednym miejscu o haft zaczepiła się nitka."
+   "Na hafcie liścia przy dole parawanu usiadła żywa biedronka. Najwyraźniej się pomyliła.",
+   "Do parawanu od łóżek przyczepiono list z portu. Ktoś pisał bardzo dużymi literami, żeby pacjent mógł czytać, nie wstając z poduszki.",
+   "W kurzu na płótnie pozostały dwa ślady po przedmiotach. O haft zahaczyła nitka."
   ]
  },
  "177": {
@@ -2315,33 +2315,33 @@ globalThis.Cards={
   ],
   "order": 34,
   "people": [
-   "Kapłanka rozłożyła ręce nad głowami wiernych. Na przegubach widać bransolety ozdobione małymi słońcami.",
-   "Dwoje wiernych przy lutni trzyma dłonie złożone do modlitwy. Jedno z nich wybija kciukiem rytm pieśni.",
-   "Klęcząca dziewczyna odwraca twarz od kadzielnicy. Dym szczypie ją w oczy.",
-   "Tuż przed refrenem lutnista przycisnął dłoń do strun. Teraz w świątyni słychać sam śpiew.",
-   "Trzymają świecę we dwoje. Wosk spływa im po splecionych dłoniach.",
-   "Na lewym końcu ławy ktoś przesunął się odrobinę, żeby najmłodszy z trójki mógł zobaczyć ołtarz.",
-   "W pierwszej ławie po prawej troje wiernych skłoniło głowy. Najmłodsze z nich zerka w stronę lutnisty.",
-   "Na końcu ławy ktoś rozwinął kartkę ze słowami pieśni. Sąsiad przysunął się, żeby też mógł czytać.",
-   "Wierni z tej ławy obrócili się ku przejściu. Czekają, aż podejdzie do nich kobieta z tacą.",
-   "Na tacy leży kilka miedziaków. Kobieta przytrzymuje palcem ten, który potoczył się ku krawędzi.",
-   "Z cienkiej świeczki przenosi ogień na kolejne knoty. Nad ostatnim z nich dopiero pojawiła się iskra.",
-   "Skryba zapisuje datki w księdze. Przy każdej wpłacie notuje, na co darczyńca przeznaczył pieniądze."
+   "Kapłanka rozłożyła ręce nad głowami wiernych. Na przegubach można dostrzec bransolety ozdobione małymi słońcami.",
+   "Dwoje wiernych przy lutni składa dłonie do modlitwy, jeden z nich w ukryciu wybija kciukiem rytm pieśni.",
+   "Dziewczyna na klęczkach odwraca twarz, bo kadzidło szczypie ją w oczy.",
+   "Przed refrenem lutnista uciszył struny dłonią. Zostały już tylko głosy śpiewających.",
+   "Para obejmuje jedną świecę wspólnie. Po ich złączonych dłoniach spływa roztopiony wosk.",
+   "Na lewym końcu ławy ktoś przesunął się trochę, by najmłodszy z trójki mógł zobaczyć ołtarz.",
+   "W pierwszej ławie po prawej troje modlących się pochyla głowy. Najmłodsze jednak zerka jeszcze na lutnistę.",
+   "Na końcu ławy ktoś rozwinął kartkę ze słowami pieśni. Sąsiad przysunął się, by też mógł czytać.",
+   "Ludzie na tej ławie obrócili się ku przejściu, wypatrując kobiety niosącej tacę.",
+   "Parę miedziaków leży na tacy. Kobieta przytrzymuje palcem ten, który potoczył się ku krawędzi.",
+   "Z cienkiej świeczki przenosi ogień na kolejne knoty; nad ostatnim z nich dopiero pojawiła się iskra.",
+   "Skryba zapisuje datki w księdze; przy każdej wpłacie notuje, na co darczyńca przeznaczył pieniądze."
   ],
   "detail": [
-   "Jeden z promieni słońca wskazuje sam środek ołtarza. W południe jego złocony koniec lśni w świetle z okien.",
-   "Na złotej tarczy widać delikatne rysy po polerowaniu. Na takiej wysokości nawet z drabiny trudno dosięgnąć górnych promieni.",
-   "Co drugi promień wygina się jak język ognia. W świetle świec całe słońce zdaje się płonąć."
+   "Jeden z promieni słońca wskazuje sam środek ołtarza; w południe jego złocony koniec lśni w świetle z okien.",
+   "Na złotej tarczy można dostrzec delikatne rysy po polerowaniu. Na takiej wysokości nawet z drabiny trudno dosięgnąć górnych promieni.",
+   "Co drugi promień wygina się jak język ognia; w świetle świec całe słońce zdaje się płonąć."
   ],
   "traces": [
-   "Na ołtarzu leżą dwa bukiety. Między nimi, dokładnie na środku obrusa, pali się mała oliwna lampka.",
-   "Z rozgrzanej żywicy unoszą się smugi dymu. Nad kadzielnicą splatają się w cienki warkocz.",
-   "W samym środku dywanu złote nici przetarły się do osnowy. Tędy od pokoleń przechodzą wszystkie świątynne procesje."
+   "Dwa bukiety leżą na ołtarzu. Między nimi, dokładnie na samym środku obrusa, pali się mała oliwna lampka.",
+   "Z rozgrzanej żywicy wznoszą się smugi dymu. Nad kadzielnicą splatają się w cienki warkocz.",
+   "Dokładnie pośrodku dywanu złote nici przetarły się do osnowy. Tędy od pokoleń przechodzą wszystkie świątynne procesje."
   ],
   "near": [
-   "Wśród datków na szkołę zapisano dwie tabliczki do pisania, zapas kredy i obietnicę naprawy dachu przed zimą.",
-   "Podziękowania za dary dla powodzian zajmują kilka stron. Długi spis otwiera piekarz, który przez tydzień wypiekał chleb za darmo.",
-   "Obok nazwisk zmarłych wpisano, na ile wieczorów wystarczy oliwy do lampek ufundowanych przez rodziny."
+   "Pod dary dla szkoły wpisano dwie tabliczki do pisania, zapas kredy oraz zobowiązanie naprawienia dachu przed zimą.",
+   "Podziękowania za dary dla powodzian zajmują parę stron. Długi spis otwiera piekarz, który przez tydzień wypiekał chleb za darmo.",
+   "Przy nazwiskach zmarłych odnotowano liczbę wieczorów, na które wystarczy oliwa ofiarowana przez ich bliskich."
   ]
  },
  "185": {
@@ -2379,19 +2379,19 @@ globalThis.Cards={
   "order": 35,
   "people": [],
   "detail": [
-   "Wśród zwojów płótna stoi małe naczynie z pokrywką. Wokół unosi się zapach olejku różanego.",
-   "Brzeg tkaniny w skrzyni zbrązowiał od wilgoci. Przy samym dnie drewno spuchło i wypchnęło kilka nitów.",
-   "Ktoś odłożył tu szaty po obrzędzie. Z fałdy materiału wystaje koniec jedwabnej stuły."
+   "Pomiędzy zwojami płótna stoi naczynie z wieczkiem, z którego dochodzi delikatna woń różanego olejku.",
+   "Brzeg tkaniny w skrzyni zbrązowiał od wilgoci. Przy samym dnie drewno spuchło i wypchnęło parę nitów.",
+   "Ktoś odłożył tu szaty po obrzędzie. Z fałdy materiału sterczy koniec jedwabnej stuły."
   ],
   "traces": [
-   "Latarnia wisi na łańcuchu, który ginie wysoko pod sklepieniem. Od spodu widać maleńkie drzwiczki do wymiany świecy.",
-   "Za kryształowym okienkiem spoczywa oprawiony w złoto ząb. Napis na ramce podaje imię świętego, do którego należał.",
-   "Na kamiennej wstędze pod herbem zatarta jest tylko jedna linijka. Dawniej można było tu odczytać imię zmarłego."
+   "Latarnia wisi na łańcuchu, który ginie wysoko pod sklepieniem. Od spodu można dostrzec malutkie drzwiczki do wymiany świecy.",
+   "Oprawiony w złoto ząb spoczywa za kryształowym okienkiem. Napis na ramce podaje imię świętego, do którego należał.",
+   "Na kamiennej wstędze pod herbem zatarta jest jedynie jedna linijka. Dawniej można było tu odczytać imię zmarłego."
   ],
   "near": [
-   "W kamieniu wyrzeźbiono dwie róże wyrastające z jednej łodygi. Na krawędziach płatków zachowały się resztki złocenia.",
-   "Wśród wyrzeźbionych płatków lśnią drobne ziarenka piasku. Zbierają się w miejscach, do których trudno dotrzeć szczotką.",
-   "Na wieku sarkofagu wyrzeźbiono kobietę ze złożonymi dłońmi. Mały palec lewej ręki lśni od dotyku odwiedzających."
+   "W kamieniu wyrzeźbiono dwie róże wyrastające z jednej łodygi. Na krawędziach płatków ocalały resztki złocenia.",
+   "Między płatkami kamiennych róż zostało kilka ziarenek piasku. Szczotka nie dociera do głębokich załamań.",
+   "Na wieku grobowca wyrzeźbiono kobietę ze złożonymi rękami. Od dotyku wiernych mały palec lewej dłoni jest wypolerowany."
   ]
  },
  "188": {
@@ -2443,24 +2443,24 @@ globalThis.Cards={
   ],
   "order": 36,
   "people": [
-   "Wróżka rozłożyła karty wokół kuli. Ostatnią wciąż przytrzymuje palcem, jakby wahała się, czy ją odsłonić.",
-   "Między uniesionymi dłońmi czarodziejki zawisła gwiazda z długim ogonem. Sypią się z niego drobne iskry.",
-   "Kot śpi na poduszce tuż obok ksiąg. Przednią łapkę ma wyciągniętą, jakby we śnie na coś polował."
+   "Wróżka rozłożyła karty wokół kuli. Ostatnią nadal przytrzymuje palcem, jak gdyby wahała się, czy ją odsłonić.",
+   "Między uniesionymi dłońmi czarodziejki zawisła gwiazda z długim ogonem. Sypią się z niego drobinki iskier.",
+   "Kot śpi na poduszce zaraz obok ksiąg. Przednią łapkę ma wysuniętą, jak gdyby we śnie na coś polował."
   ],
   "detail": [
-   "W głębi wiru widać dachy Wroniego Brodu. Z tej wysokości miasto oglądają zwykle tylko ptaki.",
-   "Na skraju bramy widać jeszcze osobne pasma mgły. W samym środku wir jest tak gęsty, że zasłania widok na drugą stronę.",
-   "Wśród smug światła na chwilę rysuje się twarz śpiącego człowieka. Oddech porusza mgłę wokół jego ust."
+   "W głębi wiru można dostrzec dachy Wroniego Brodu. Z tej wysokości miasto oglądają zwykle jedynie ptaki.",
+   "Na skraju bramy wciąż można dostrzec osobne pasma mgły. Dokładnie pośrodku wir jest tak gęsty, że zasłania widok na drugą stronę.",
+   "Wśród smug światła na moment rysuje się twarz śpiącego człowieka. Oddech porusza mgłę wokół jego ust."
   ],
   "traces": [
-   "Każdą obręcz można obracać osobno. Na zewnętrznej srebrny półksiężyc wskazuje godzinę wschodu Księżyca.",
-   "Kryształ rozszczepia światło na barwne smugi. Jedna z nich pada prosto na gwiazdę wyrytą w posadzce.",
-   "Każdy wpis zaczyna się od słów „Śniło mi się”. Dalej atrament blednie, jakby sen już podczas zapisywania zacierał się w pamięci."
+   "Każdą obręcz można obracać osobno; na zewnętrznej srebrny półksiężyc wskazuje godzinę wschodu Księżyca.",
+   "Kryształ rozdziela światło na tęczowe pasy. Jeden trafia dokładnie w gwiazdę wyrytą w posadzce.",
+   "Każdy wpis zaczyna się od słów „Śniło mi się”. Dalej atrament blednie, jak gdyby sen już podczas zapisywania zacierał się w pamięci."
   ],
   "near": [
-   "W górnej bańce zostało trochę złotego piasku. Pojedyncze ziarenka zawisły w wąskim przesmyku między bańkami.",
-   "Przy każdej kresce na oprawie wyryto liczbę. Wróżka odmierza w ten sposób, ile czasu gość spędza po drugiej stronie bramy.",
-   "W szkle odbijają się gwiazdy z sukni czarodziejki. Gdy unosi ręce, ich odbicia przesuwają się po obu bańkach klepsydry."
+   "Trochę złotego piasku wciąż znajduje się w górnej bańce. Ziarenka zawisły między obiema częściami klepsydry.",
+   "Przy każdej kresce na oprawie wyryto liczbę. Wróżka odmierza w ten sposób, ile czasu gość spędza z drugiej strony bramy.",
+   "W szkle odbijają się gwiazdy z sukni czarodziejki; gdy unosi ręce, ich odbicia przesuwają się po obu bańkach klepsydry."
   ]
  },
  "09": {
@@ -2517,25 +2517,25 @@ globalThis.Cards={
   ],
   "order": 2,
   "people": [
-   "Aptekarka słucha klienta. Na kartce obok moździerza zapisała nazwę leku i dawkę na jeden dzień.",
-   "Zielarz osłania szalki przed przeciągiem. Odważa tak małą porcję pyłku, że jeden podmuch mógłby ją zdmuchnąć z wagi.",
-   "Chłopiec kroi korzeń w cienkie talarki. Pierwsze są grube jak monety, ostatnie prześwitują.",
-   "Mężczyzna mówi tak cicho, że aptekarka musiała przerwać ucieranie ziół."
+   "Klient właśnie opowiada aptekarce o swoim nieszczęściu. Przy moździerzu już czeka kartka z nazwą leku i dawką dzienną.",
+   "Zielarz osłania szalki przed przeciągiem. Odważa tak niewielką porcję pyłku, że jeden podmuch mógłby ją zdmuchnąć z wagi.",
+   "Chłopiec kroi korzeń w talarki. Pierwsze przypominają grube monety, ostatnie są już niemal przezroczyste.",
+   "Mężczyzna zniżył głos do szeptu. Aptekarka musiała odstawić tłuczek, żeby go usłyszeć."
   ],
   "detail": [
-   "Aptekarka zapisała przepis na odwrocie rachunku za szkło. Kilka wyrazów zasłania zasuszony listek.",
-   "Lekarz okrętowy zamówił krople na chorobę morską. Aptekarka obliczyła, ile fiolek zabrać w rejs dla całej załogi.",
-   "Lekarz zakreślił na recepcie dawkę dla dziecka. Przy słowie „kropla” postawił wykrzyknik."
+   "Przepis zapisano na odwrocie rachunku za szkło. Suszony listek zasłania parę słów.",
+   "Lekarz okrętowy zażyczył sobie kropli na chorobę morską. Aptekarka przeliczyła potrzebne fiolki na całą załogę.",
+   "Lekarz specjalnie zakreślił dawkę dla dziecka, a przy wyrazie „kropla” postawił wykrzyknik."
   ],
   "traces": [
-   "Na frontach szufladek wyryto nazwy ziół. Najczęściej używane aptekarka trzyma na wysokości ręki.",
-   "Pod obręczą suszą się pęki melisy i majeranku. Każdy związano nicią innej barwy.",
-   "Od pieca bije ciepło. Na brzegu blachy schną skórki gorzkich pomarańczy."
+   "Na szufladkach wypisano nazwy leczniczych roślin. Te używane najczęściej mieszczą się na wysokości ręki aptekarki.",
+   "Pod obręczą wiszą do wysuszenia wiązki majeranku i melisy. Każdą związano nitką innej barwy.",
+   "Od pieca bije ciepło; na brzegu blachy schną skórki gorzkich pomarańczy."
   ],
   "near": [
-   "W rowkach na dnie naczynia zebrał się zielony sok. Pachnie świeżo skoszoną trawą.",
-   "Po sproszkowanych muszlach na tłuczku został perłowy nalot. Takim proszkiem leczy się zgagę.",
-   "Kamień jest chłodny nawet tam, gdzie przed chwilą dotykała go dłoń aptekarki. W moździerzu topnieją resztki lodu."
+   "W rowkach na dnie naczynia zebrał się zielony sok. Pachnie niedawno skoszoną trawą.",
+   "Tłuczek pokryty perłowym nalotem po ucieraniu muszli. Tego proszku używa się przy zgadze.",
+   "Kamień jest chłodny nawet tam, gdzie przed chwilą dotykała go dłoń aptekarki; w moździerzu topnieją resztki lodu."
   ]
  },
  "01": {
@@ -2587,24 +2587,24 @@ globalThis.Cards={
   ],
   "order": 7,
   "people": [
-   "Pomocnik odchyla się do tyłu i napina linę. Na jej drugim końcu zawisło ciężkie koło.",
-   "Mechanik przytrzymuje koło za obręcz i próbuje nasunąć je na oś.",
-   "Zegarmistrz rozłożył na stole części małej przekładni. Śrubki ułożył w kolejności, w jakiej je wykręcał."
+   "Pomocnik odchyla się do tyłu i napina linę. Na jej drugim końcu zawisło ciężkie obok.",
+   "Mechanik przytrzymuje obok za obręcz i próbuje nasunąć je na oś.",
+   "Mała przekładnia leży rozebrana na części, śrubki ułożono w kolejności ich odkręcania."
   ],
   "detail": [
-   "Przez ażurową tarczę widać rynek aż po szklarnię. Na daszku pod oknem leży kilka suchych gałązek.",
-   "W szczelinie między cyframi osiadł jasny pył z młyna. Dziś od rana wiatr wieje znad rzeki.",
-   "Z tyłu tarczy wiszą tabliczki z porami bicia dzwonów. Zimą pierwszy sygnał przypada na długo przed świtem."
+   "Przez ażurową tarczę można dostrzec rynek aż po szklarnię. Na daszku pod oknem leży parę suchych gałązek.",
+   "Wiatr znad rzeki przywiał jasny młynarski pył, który osiadł w szczelinie między cyframi tarczy.",
+   "Za tarczą zawieszono rozpiskę pór dzwonienia. Zimą pierwsze uderzenia przypadają jeszcze przed brzaskiem."
   ],
   "traces": [
-   "Na pękniętym zębie koła lśni nowa mosiężna nakładka. Teraz ząb znów sięga sąsiedniego koła.",
-   "Na arkuszu rozrysowano zegar w przekroju. Czerwoną kredką zaznaczono miejsca, do których trzeba się wspiąć z oliwiarką.",
-   "Czas przesypania się piasku odpowiada jednemu obrotowi koła. Zegarmistrz porównuje w ten sposób tempo pracy mechanizmu."
+   "Nowa mosiężna nakładka lśni na pękniętym zębie koła. Teraz ząb znów sięga sąsiedniego koła.",
+   "Przekrój zegara pokazuje mechanizm, a czerwone znaki miejsca, do których zegarmistrz musi wspiąć się z oliwiarką.",
+   "Piasek w klepsydrze przesypuje się w czasie jednego obrotu koła. Tak sprawdza się, czy mechanizm pracuje w odpowiednim tempie."
   ],
   "near": [
-   "W splotach liny tkwią długie, jasne wióry. Ktoś niedawno heblował tu belkę.",
-   "Na obręczy osiadły kryształki soli. Według kwitu przewozowego koło płynęło barką razem z beczkami solanki.",
-   "Na połowie zębów wciąż widać ciemny nalot po kuciu. Pozostałe mechanik zdążył już wypolerować."
+   "Jasne wióry zaplątały się w liny. Niedawno obrabiano pobliską belkę heblem.",
+   "Na obręczy osiadły kryształki soli. Według kwitu przewozowego obok płynęło barką razem z beczkami solanki.",
+   "Na połowie zębów nadal można dostrzec ciemny nalot po kuciu. Pozostałe mechanik zdążył już wypolerować."
   ]
  },
  "04": {
@@ -2656,24 +2656,24 @@ globalThis.Cards={
   ],
   "order": 8,
   "people": [
-   "Lutnista przyłożył ucho do struny. Drga, choć jej nie dotknął. Odpowiada na dźwięk dzwonu.",
-   "Flecistka gra z pamięci. Lekkim ruchem stopy wybija takt muzykantowi obok.",
-   "Dzwonnik odchylił się pod ciężarem liny. Węzeł, który zwykle zwisa mu przy pasie, sięga już kolan."
+   "Lutnista przysunął ucho do drżącej struny. Drga bez dotyku, odpowiadając na ton dzwonu.",
+   "Flecistka gra bez nut. Stopą podpowiada rytm sąsiedniemu muzykantowi.",
+   "Dzwonnik odchylił się pod ciężarem liny. Węzeł, który zwykle wisi mu przy pasie, sięga już kolan."
   ],
   "detail": [
-   "Wśród nazwisk fundatorów dzwonu widnieje znak cechu piekarzy. Ten sam bochenek wyrzeźbiono na małym dzwonku.",
-   "Od strony rzeki na dzwonie widać pas zielonego nalotu. Tutaj przy każdym deszczu zacina przez otwarte arkady.",
-   "Ten dzwon brzmi o cały ton wyżej od Dzwonu Mgły. Gdy biją razem, na mostach słychać oba równie dobrze."
+   "Wśród nazwisk fundatorów dzwonu jest znak cechu piekarzy. Ten sam bochenek wyrzeźbiono na małym dzwonku.",
+   "Od strony rzeki na dzwonie można dostrzec pas zielonego nalotu. Tutaj przy każdym deszczu zacina przez otwarte arkady.",
+   "Ten dzwon brzmi o cały ton wyżej od Dzwonu Mgły; gdy biją razem, na mostach słychać oba równie dobrze."
   ],
   "traces": [
-   "Skórzaną pętlę na końcu liny można skrócić lub wydłużyć. Na sprzączce widać, z których otworów korzystają dzwonnik i jego uczeń.",
-   "Tuż nad kamienną rozetą zawisły drobiny pyłu. Gdy dzwon zabrzmiał, drgnęła cała posadzka.",
-   "Księgę otwarto na spisie świąt cechowych. Piekarze zastrzegli sobie bicie dzwonu tuż po pierwszym wypieku."
+   "Skórzaną pętlę na końcu liny można skrócić lub wydłużyć. Na sprzączce można dostrzec, z których otworów korzystają dzwonnik i jego uczeń.",
+   "Tuż nad kamienną rozetą zawisły drobiny pyłu; gdy dzwon zabrzmiał, drgnęła cała posadzka.",
+   "Kalendarz świąt cechowych jest otwarty. Piekarzom przysługuje prawo zadzwonienia tuż po pierwszym wypieku danego dnia."
   ],
   "near": [
-   "Na rączce małego dzwonka wyrzeźbiono bochenek. Tym dzwonkiem mistrz piekarzy otwiera targ.",
-   "Dwa małe dzwonki mają na uchwytach zaschnięty muł. Przy wysokiej wodzie strażnicy zabierają je na wały.",
-   "Każdy z dzwonków wydaje inny ton. Nuty zapisano na półce, tuż pod miejscem, w którym zwykle stoi dzwonek."
+   "Na uchwycie dzwonka wyrzeźbiono bochen chleba. Mistrz cechu piekarzy ogłasza tym dzwonkiem początek targu.",
+   "Dwa małe dzwonki mają na uchwytach zaschnięty muł; przy wysokiej wodzie strażnicy zabierają je na wały.",
+   "Każdy z dzwonków wydaje inny ton. Nuty zapisano na półce, zaraz pod miejscem, w którym zwykle stoi dzwonek."
   ]
  },
  "05": {
@@ -2740,27 +2740,27 @@ globalThis.Cards={
   ],
   "order": 9,
   "people": [
-   "Burmistrz oparł brodę na dłoni. Kciukiem przyciska brzeg pisma, które właśnie odczytano radnym.",
-   "Radna odwraca się do sąsiada. Palcem wciąż wskazuje na planie miejsce, o którym mowa.",
-   "Radny nabiera powietrza, żeby zabrać głos. Przed sobą ma ten sam plan z własnymi poprawkami.",
-   "W otwartej księdze radny podkreślił ołówkiem dwa słowa. Teraz podsuwa ją bliżej sąsiadki.",
-   "Radny siedzi po przeciwnej stronie stołu. Obrócił głowę, żeby odczytać nazwę ulicy na planie.",
-   "Goniec biegnie ze zwojem w ręce. Nie zdążył nawet zdjąć płaszcza podróżnego."
+   "Burmistrz oparł brodę na dłoni. Kciukiem dociska brzeg pisma, które właśnie odczytano radnym.",
+   "Radna odwraca się do sąsiada. Palcem nadal wskazuje na planie miejsce, o którym mowa.",
+   "Radny nabiera powietrza, by zabrać głos. Przed sobą ma ten sam plan z własnymi poprawkami.",
+   "Radny podkreślił dwa słowa w otwartej księdze i teraz przesuwa ją przed sąsiadkę.",
+   "Radny siedzi po przeciwnej stronie stołu. Obrócił głowę, by odczytać nazwę ulicy na planie.",
+   "Goniec biegnie ze zwojem, mając na sobie jeszcze podróżny płaszcz."
   ],
   "detail": [
-   "Ołówkiem zakreślono szkolne podwórze. Przy południowym murze dzieci narysowały drzewo, a pod nim ławkę.",
-   "Cienka linia wyznacza skraj ostatniej powodzi. Radni sprzeczają się o to, którą ulicą w razie potrzeby dowieźć żywność.",
-   "Przy każdej latarni na planie widnieje mała kropka. Dozorca skreśla je po kolei, gdy dostarczy oliwę."
+   "Ołówkiem zakreślono szkolne podwórze; przy południowym murze dzieci narysowały drzewo, a pod nim ławkę.",
+   "Cienka linia wyznacza skraj obszaru ostatniego zalania. Radni próbują rozstrzygnąć, którędy dowozić żywność podczas następnej powodzi.",
+   "Przy każdej latarni na planie jest mała kropka. Dozorca skreśla je po kolei, gdy dostarczy oliwę."
   ],
   "traces": [
-   "Złotnik, który odnowił dziób gryfa, wyrył swoje inicjały pod jego skrzydłem.",
-   "Na globusie zaznaczono szlaki handlowe. U ujścia rzeki zbiegają się trzy z nich.",
-   "Rysy twarzy na popiersiu zatarł czas. Na cokole wciąż można odczytać nazwisko burmistrza i datę otwarcia szkoły."
+   "Pod skrzydłami gryfa podpis złotnika, któremu zlecono odnowienie dzioba.",
+   "Na globusie rozrysowano drogi handlowe, z których trzy spotykają się u ujścia rzeki.",
+   "Rysy twarzy na popiersiu zatarł czas. Na cokole nadal da się odczytać nazwisko burmistrza i datę otwarcia szkoły."
   ],
   "near": [
-   "Służba pokroiła gruszki dla radnych. Obok misy leżą ogryzki i rozsypane pestki.",
-   "W misie leżą pomarszczone jabłka z jesiennych zbiorów. Największe ktoś obrócił obitą stroną do dołu.",
-   "Z owoców ubyło zaledwie kilka śliwek, ale dzban z wodą jest pusty. W sali obrad od rana grzeją dwa wielkie piece."
+   "Służba pokroiła gruszki dla radnych; obok misy leżą ogryzki i rozsypane pestki.",
+   "Pomarszczone jabłka z jesiennych zbiorów leżą w misie. Największe ktoś obrócił obitą stroną do dołu.",
+   "Z owoców ubyło zaledwie parę śliwek, ale dzban z wodą jest pusty. W sali obrad od rana grzeją dwa wielkie piece."
   ]
  }
 };

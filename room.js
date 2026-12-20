@@ -2,9 +2,9 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const edition='0420',key='chrono-city-hybrid-420',legacyKey='chrono-city-hybrid-310';
- const earlier=['0410','0400','0390','0380','0370'];
- // 0.37 through 0.42 use the same evidence and role IDs. Old storage is
+ const edition='0430',key='chrono-city-hybrid-430',legacyKey='chrono-city-hybrid-310';
+ const earlier=['0420','0410','0400','0390','0380','0370'];
+ // 0.37 through 0.43 use the same evidence and role IDs. Old storage is
  // left intact. New online sessions always require matching map editions.
  function migrate(state){
    state.edition=edition;
@@ -37,12 +37,20 @@ const Room=(()=>{
      const then=card&&open==='false'?{...state,evidence:[]}:state;
      entry.text=Case.observation(then,id,action,spot);
    });
+   // Refresh the log while preserving the original order, players and votes.
+   if(state.ending)state.ending=story.ending;
+   const messages=Case.reportMessages;
    for(const entry of state.history){
-     if(entry.title==='Raport przyjęty')entry.text='Rada czeka jeszcze na ustalenia pozostałych magów.';
-     if(entry.title==='Raporty się różnią'){entry.title='Rozbieżne zeznania';entry.text='W raportach pojawiły się różne odpowiedzi. Porównajcie je z wpisami w Kronice.';}
-     if(entry.title==='Rada prosi o wyjaśnienia')entry.text='W raporcie coś się nie zgadza. Po porównaniu odpowiedzi z Kroniką możesz złożyć go ponownie.';
+     if(!entry)continue;
+     if(entry.title==='Raport przyjęty')entry.text=messages.waiting;
+     if(entry.title==='Raporty się różnią'||entry.title==='Rozbieżne zeznania'){
+       entry.title='Rozbieżne zeznania';entry.text=messages.different;
+     }
+     if(entry.title==='Rada prosi o wyjaśnienia')entry.text=messages.wrong;
+     if(state.ending&&entry.title==='Sprawa rozwiązana'){
+       entry.title=messages.complete;entry.text=state.ending;
+     }
    }
-   if(state.ending){state.ending=story.ending;for(const e of state.history)if(e.title==='Sprawa rozwiązana')e.text=state.ending;}
    return state;
  }
  function read(slot=key){

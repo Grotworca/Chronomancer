@@ -1,14 +1,23 @@
-# Chrono Detective 0.42.0 | Gildia Czasu
+# Chrono Detective 0.43.0 | Gildia Czasu
 
 ## Uruchomienie
 
-Rozpakuj ZIP. Wgraj całą zawartość do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu. Otwórz adres HTTPS w przeglądarce. Na wszystkich telefonach sprawdź numer 0.42.0. Jeśli wyświetla się starsza wersja, połącz się z internetem, odśwież stronę i otwórz ją ponownie po aktualizacji.
+Jeśli aktualizujesz wersję 0.42.0, rozpakuj małe archiwum aktualizacji i zastąp wszystkie 14 plików w katalogu publikowanym przez GitHub Pages. Pozostałe pliki zostaw na miejscu.
 
-Jeśli grasz na wydrukach z wydania 0.39.0, 0.40.0 lub 0.41.0, zachowaj cały zestaw. W wydaniu 0.42.0 zmieniły się rozpoznawanie rysunków, treść trzech spraw i układ Notatnika. Nie musisz drukować niczego ponownie.
+Jeśli instalujesz grę od początku albo masz inną wersję, rozpakuj pełną paczkę i wgraj całą zawartość do katalogu publikowanego przez GitHub Pages. Plik index.html powinien leżeć bezpośrednio w tym katalogu.
 
-Jeśli masz już wydanie 0.37.0 lub 0.38.0, wymień cztery arkusze mapy. Zachowaj 36 kart wnętrz, Pracownię i żetony. W pełnym PDF mapa zajmuje strony 1-4, Pracownia i żetony strony 5-6, a wnętrza strony 7-12.
+Otwórz adres HTTPS w przeglądarce. Na wszystkich telefonach sprawdź numer 0.43.0. Jeśli wyświetla się starsza wersja, połącz się z internetem, odśwież stronę i otwórz ją ponownie po aktualizacji.
 
-Wybierz „Nowa gra”. Ukończenie „Przesyłki za pokwitowaniem” odblokowuje „Cenę świeżości” i „Pogrzeb pana Erazma”. W tym samym profilu przeglądarki pod tym samym adresem dostęp do odblokowanych spraw pozostaje zachowany. „Kontynuuj” wznawia także śledztwa z 0.37.0, 0.38.0, 0.39.0, 0.40.0 i 0.41.0. Zapis z wcześniejszych wydań wymaga rozpoczęcia sprawy od nowa. Wyczyszczenie danych strony usuwa zapis i odblokowania.
+## Zmiany w wydaniu 0.43.0
+
+- Do trzech spraw wprowadzono redakcję z dokumentu autora. Obejmuje ona 130 etapów, 13 zagadek z wyborem odpowiedzi, wskazówki, wpisy w Kronice, komunikaty, raporty i zakończenia.
+- Nowe opisy i myśli dotyczą 380 celów na mapie i 335 szczegółów na 36 kartach wnętrz. Przy ponownym badaniu tego samego rysunku odpowiedź nadal zależy od sprawy i odkrytych dowodów.
+- Pod tym samym adresem i w tej samej przeglądarce „Kontynuuj” wczytuje postęp z 0.42.0 i odświeża teksty w historii. Nie usuwaj danych strony. W grze online gospodarz wznawia sprawę i udostępnia nowe kody QR po aktualizacji wszystkich telefonów.
+- Jeśli masz wydruki z wersji 0.39.0, 0.40.0, 0.41.0 lub 0.42.0, zachowaj cały zestaw. Mapa, wnętrza, Pracownia i żetony pozostają bez zmian.
+
+Jeśli masz już wydanie 0.37.0 lub 0.38.0, wymień cztery arkusze mapy. Zachowaj 36 kart wnętrz, Pracownię i żetony.
+
+Wybierz „Nowa gra”. Ukończenie „Przesyłki za pokwitowaniem” odblokowuje „Cenę świeżości” i „Pogrzeb pana Erazma”. W tym samym profilu przeglądarki pod tym samym adresem dostęp do odblokowanych spraw pozostaje zachowany. „Kontynuuj” wznawia także śledztwa z 0.37.0, 0.38.0, 0.39.0, 0.40.0, 0.41.0 i 0.42.0. Zapis z wcześniejszych wydań wymaga rozpoczęcia sprawy od nowa. Wyczyszczenie danych strony usuwa zapis i odblokowania.
 
 ## Przygotowanie stołu
 
@@ -23,7 +32,7 @@ Wydrukuj assets/wnetrza.pdf w skali 100% na A4 w poziomie. Na każdej stronie s�
 - Kiedy w wyniku odkrycia pojawi się nazwa karty, odłóż tę kartę obok mapy. Dostęp jest wspólny dla całej drużyny. Kronika zachowuje nazwę karty.
 - Rozpoznanie na mapie bada tylko to, co widać z ulicy. We wnętrzu skieruj aparat na wyciętą kartę. Trzymaj telefon równolegle do karty. Wystarczy charakterystyczny fragment ilustracji. Nazwa i brzegi karty mogą pozostać poza kadrem. Naprowadź krąg na interesujący Cię szczegół. Gdy pojawi się właściwa nazwa, dotknij ekranu. W grupie celuj w środek sylwetki. Jeśli cel zmieni się między dotknięciem a oderwaniem palca, czar nie zostanie rzucony.
 - Cele na mapie i kartach, składniki na stole oraz odpowiedzi w raporcie rozpoznaje aparat. Na ekranie pod Księgą czarów znajdziesz Notatnik. Dotknięcie pytania rozwija zapisaną poszlakę.
-- Wgraj całą zawartość ZIP razem z katalogiem assets. Pliki ar-data.js, features.js i pictures.js zawierają współrzędne, wzory rozpoznawania i ilustracje 160 postaci oraz 220 pozostałych celów na mapie. Wszystkie osoby w drużynie muszą korzystać z wersji 0.42.0.
+- Wgraj całą zawartość ZIP razem z katalogiem assets. Pliki ar-data.js, features.js i pictures.js zawierają współrzędne, wzory rozpoznawania i ilustracje 160 postaci oraz 220 pozostałych celów na mapie. Wszystkie osoby w drużynie muszą korzystać z wersji 0.43.0.
 
 ## Pierwsze śledztwo
 
@@ -62,9 +71,9 @@ W katalogu z plikiem index.html polecenie node test-city.cjs sprawdza każdą sp
 
 ## Szybki test z wydrukiem
 
-1. Na każdym telefonie sprawdź numer 0.42.0 i pozwól stronie używać aparatu.
+1. Na każdym telefonie sprawdź numer 0.43.0 i pozwól stronie używać aparatu.
 2. Przygotuj arkusz A i wyciętą kartę Poczty. Rozpocznij „Przesyłkę za pokwitowaniem”. W grze drużynowej połącz pozostałe telefony przed rozpoczęciem.
-3. Na rynku znajdź szachownicę. Skieruj Rozpoznanie na stojącego przy niej kupca. Następnie przesuń celownik na siedzącego szachistę. Upewnij się, że obie nazwy i wyniki są różne. Po każdej czynności sprawdź wpis w Kronice drugiej osoby.
+3. W Notatniku rozdział „Kwit bez przesyłki” zaczyna się od zdania „Hilary umówił się z kurierem przy szachownicy na Starym Rynku”. Na rynku znajdź szachownicę. Skieruj Rozpoznanie na stojącego przy niej kupca. Następnie przesuń celownik na siedzącego szachistę. Pytanie o paczkę Hilarego powinno prowadzić do listu ogrodnika, a pytanie o wizytę kuriera do zeznania szachisty. Po każdej czynności sprawdź wpis w Kronice drugiej osoby.
 4. Zbadaj skrzynkę pocztową przy Poczcie. Gdy pojawi się nazwa karty, przenieś telefon nad jej ilustrację. Zbadaj pisarza na prawym końcu lady, wózek przy worku i kopertę na ladzie.
 5. Sprawdź złoty krąg przy lekkim drżeniu ręki i częściowo widocznej sylwetce. Zasłoń obiektyw. Wybór powinien zniknąć. Ponownie wyceluj, przytrzymaj palec na ekranie, zmień cel i puść. Liczba dowodów powinna pozostać bez zmian.
 6. Wróć do ekranu tytułowego i wznów zapis. Jeśli gracie w drużynie, połączcie się nowymi kodami. Porównajcie Kronikę oraz dostęp do Poczty.

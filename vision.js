@@ -126,5 +126,13 @@ function art(k,spot){
  const d=Cards[k];
  return '<div class="detail21"><img alt="'+d.name+'" src="'+(globalThis.Pictures?.['room'+k]||'assets/rooms/'+k+'.jpg')+'">'+d.spots.map(([x,y,n],i)=>spot!=null&&i!==spot?'':'<span class="'+(spot!=null?'found27 '+(i>=3&&i<d.spots.length-2?'actor32':'item32'):'')+'" data-spot="'+i+'" style="left:'+(x/.7)+'%;top:'+(y/1.2)+'%">'+String.fromCharCode(65+i)+'</span>').join('')+'</div>'
 }
-return {scene,art}
+// Use identical paragraph boundaries in the lens, Notebook and Chronicle.
+function prose(value){
+ const escape=text=>text.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(value??'').trim().split(/\n\s*\n/).filter(Boolean).map(line=>{
+  const style=line.startsWith('„')?' voice40':line.startsWith('Karta wnętrza · ')?' slip40':line.endsWith(':')?' source41':'';
+  return '<p class="page40'+style+'">'+escape(line.replace(/(^|\s)([aiouwz]) /gi,'$1$2\u00a0'))+'</p>';
+ }).join('');
+}
+return {scene,art,prose}
 })();
