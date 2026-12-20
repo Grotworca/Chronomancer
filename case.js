@@ -123,9 +123,10 @@ function selectable(s,kind,target){
  return kind==='connect'&&active(s).some(x=>x.a==='connect'&&x.t.split('+').includes(k));
 }
 function matches(s,x,a,v,e){
- if(power(s,x.a)!==a||x.t!==v||!ready(s,x))return false;
- if(e.spot==null)return x.card==null;
- return a==='eye'&&Number.isInteger(e.spot)&&access(s,v)&&(x.card===e.spot||!!x.also?.includes(e.spot));
+ if(power(s,x.a)!==a||!ready(s,x))return false;
+ // An exterior can identify the office but cannot stand in for a card scan.
+ if(e.spot==null)return x.card==null&&(x.t===v||a==='eye'&&x.mapAlternatives?.includes(v)===true);
+ return x.t===v&&a==='eye'&&Number.isInteger(e.spot)&&access(s,v)&&(x.card===e.spot||!!x.also?.includes(e.spot));
 }
 // The same target filter is called by camera lock, touch confirmation and host.
 function accepts(s,a,t,e={}){
@@ -139,6 +140,13 @@ function accepts(s,a,t,e={}){
   if(e.item!==(s.mission==='02'?'elixir':'antidote')||!s.items.includes(e.item))return false;
  }else if(!Object.hasOwn(powers,a))return false;
  return story(s).steps.some(x=>matches(s,x,a,v,e));
+}
+function postOffice(s){
+ if(s?.mission!=='01'||!knows(s,'mail')||knows(s,'paper')||s.ending)return null;
+ const steps=story(s).steps.filter(x=>x.t==='28'&&x.card!=null);
+ const found=steps.filter(x=>knows(s,x.id));
+ const remaining=steps.filter(x=>ready(s,x));
+ return {steps,found,remaining,complete:found.length===steps.length};
 }
 const sealReady=s=>s.evidence.includes('learned')&&!s.evidence.includes('sealed');
 const title=(s,a)=>powers[a]?.[0]||({deduce:'Wniosek',connect:'Połącz tropy',learnRune:'Księga run',draw:'Rysuj znak',use:'Użyj mikstury',brew:'Warzenie',workshop:'Stół badawczy'})[a]||skills[a]||a;
@@ -175,7 +183,8 @@ const attempts=Object.freeze({
 function evidenceText(state,s,x){
  const st=story(s),c=chapter(s),next=st.chapters?.[c];
  const granted=st.steps.find(t=>t.card!=null&&!access(state,t.t)&&access(s,t.t)&&t.need.includes(x.id));
- const extra=granted?'\n\nKarta wnętrza · '+interiors[granted.t].name:'';
+ const extra=granted?'\n\nKarta wnętrza · '+interiors[granted.t].name+
+    (s.mission==='01'&&x.id==='mail'?'\nDalsze ślady zbadasz Rozpoznaniem na karcie „Poczta”.':''):'';
  const message=next&&c!==x.chapter&&next[4]?'\n\n'+next[4]:'';
  return x.text+extra+message+(x.after?'\n\n'+x.after:'');
 }
@@ -253,6 +262,8 @@ function apply(state,p,a,t='',e={}){
  if(a==='learnRune')s.runes=['seal'];
  if(a==='timeline')s.timeline=e.order.slice();
  if(['empty','water','herbs','crystal','essence'].includes(x.id))s.items.push(x.id);
+ // Preserve a single clue and its illustration when either view was used.
+ if(x.mapAlternatives?.includes(v))v=x.t;
  const cost=x.id==='sealed'?2:skill[x.a]?1:0;
  if(s.pools[p]<cost)return fail('Ten czar wymaga więcej many. Możesz ją odzyskać podczas rytuału odnowy.','Brak many');
  s.pools[p]-=cost;s.evidence.push(x.id);
@@ -270,6 +281,6 @@ function apply(state,p,a,t='',e={}){
  if(x.a==='timeline')done.result.sequence=st.order;
  if(x.id==='delivery')done.result.nextChapter=true;return done;
 }
-root.Case={reportMessages,attempts,evidenceText,accepts,selectable,ready,active,frontier,finished,contacts,topics,witnessFor,asked,requirements,pendingTalks,migrateDialogues,interiors,access,unlocked,chapter,deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
+root.Case={postOffice,reportMessages,attempts,evidenceText,accepts,selectable,ready,active,frontier,finished,contacts,topics,witnessFor,asked,requirements,pendingTalks,migrateDialogues,interiors,access,unlocked,chapter,deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
 if(typeof module!=='undefined')module.exports=root.Case;
 })(globalThis);

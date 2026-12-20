@@ -45,7 +45,7 @@ globalThis.Stories={
     "a": "eye",
     "q": "Czy o 11.47 przy szachownicy pojawił się kurier?",
     "note": "Zapytajcie człowieka siedzącego naprzeciwko Hilarego. To on może potwierdzić, czy kurier się pojawił.",
-    "text": "„Od wpół do dwunastej siedzę tu z Hilarym. Nikt do nas nie podchodził. Kwit? Sam go odwiązałem gołębiowi od nogi”.\n\nW miejscu podpisu widnieją trzy kreski rozchodzące się jak wachlarz. W rogu kwitu ktoś odcisnął pieczęć w kształcie liścia.",
+    "text": "„Od wpół do dwunastej siedzę tu z Hilarym. Nikt do nas nie podchodził. Kwit? Sam go odwiązałem gołębiowi od nogi”.\n\nW miejscu podpisu widać trzy kreski. W rogu kwitu ktoś odcisnął pieczęć z wyszczerbionym liściem. Takie samo godło widnieje na skrzynce przed Pocztą.",
     "need": [
      "merchant"
     ],
@@ -61,10 +61,13 @@ globalThis.Stories={
      "rook"
     ],
     "group": "Kwit bez przesyłki",
-    "q": "Który urząd wystawił ten kwit?",
-    "note": "Porównajcie pieczęć z godłem na skrzynce przed Pocztą, obok gołębników.",
-    "text": "Liść ma charakterystyczny wyszczerbiony brzeg. Taki sam na skrzynce jak na kwicie. Pokwitowanie rzeczywiście wyszło z miejscowej Poczty.\n\nJest na nim numer przesyłki. Pokażcie go w sortowni, a urzędnik będzie musiał udostępnić wam księgi.",
-    "chapter": 0
+    "q": "Czy kwit Hilarego rzeczywiście pochodzi z Poczty?",
+    "note": "Między wieżą a budynkiem z napisem POCZTA stoi skrzynka na listy. Rozpoznanie zadziała zarówno na skrzynkę, jak i na budynek Poczty.",
+    "text": "Liść na skrzynce ma takie samo wyszczerbienie jak ten na pieczęci. Kwit wystawiła tutejsza Poczta.\n\nKto podpisał go za Hilarego? W środku, po prawej stronie lady, siedzi pisarz z piórem. To on prowadzi księgę doręczeń.",
+    "chapter": 0,
+    "mapAlternatives": [
+     "28"
+    ]
    },
    {
     "id": "dispatch",
@@ -74,25 +77,27 @@ globalThis.Stories={
      "mail"
     ],
     "group": "Kwit bez przesyłki",
-    "q": "Kto wpisał trzy kreski w rubryce podpisu?",
-    "note": "W sortowni zajrzyjcie do pisarza po prawej stronie lady. Ma przed sobą księgę doręczeń.",
-    "text": "Pisarz nie zdążył nawet przyłożyć pióra do papieru, a w księdze już pojawiają się trzy kreski. Takie jak na kwicie.\n\n„Magia pocztowa”, wyjaśnia urzędnik bez entuzjazmu. „Regulamin leży na ladzie. Ja tylko siedzę”.",
+    "q": "Skąd wzięły się trzy kreski w miejscu podpisu?",
+    "note": "Na karcie Poczty za prawym końcem lady siedzi pisarz. W ręku trzyma długie pióro.",
+    "text": "W księdze pojawiają się trzy kreski, choć stalówka nadal wisi nad papierem.\n\n„Wpisy robi zaklęcie. Ja tylko tłumaczę ludziom, co znaczą. Ostatnio spisałem zasady na odwrocie koperty. Leży na ladzie, obok dzwonka”.",
     "card": 6,
-    "chapter": 0
+    "chapter": 0,
+    "subject": "Pisarz z piórem"
    },
    {
     "id": "sack",
     "t": "28",
     "a": "eye",
     "q": "Który kurier odebrał szkatułkę od ogrodnika?",
-    "note": "Sprawdźcie rejestr zawieszony pod uchwytem wózka przy otwartym worku.",
-    "text": "Numer się zgadza. Pod nim widnieje podpis Leona, kuriera, który przyjął od ogrodnika szkatułkę ze złotolistem. Przynajmniej ten podpis jest ludzki.",
+    "note": "Na dole karty Poczty, między otwartym workiem a tragarzem, stoi wózek z paczkami. Z tego wózka kurierzy odbierali dziś przesyłki.",
+    "text": "Nad wózkiem na chwilę ukazuje się poranny wpis z rejestru wydań. Numer przesyłki zgadza się z numerem na kwicie Hilarego.\n\nOdbiór szkatułki od ogrodnika pokwitował kurier Leon. Podpisał się pełnym imieniem.",
     "need": [
      "mail"
     ],
     "group": "Kwit bez przesyłki",
     "card": 2,
-    "chapter": 0
+    "chapter": 0,
+    "subject": "Wózek z paczkami"
    },
    {
     "id": "post",
@@ -102,11 +107,12 @@ globalThis.Stories={
      "dispatch"
     ],
     "group": "Kwit bez przesyłki",
-    "q": "Co właściwie uruchamia pocztowe zaklęcie?",
-    "note": "Przeczytajcie regulamin na kopercie leżącej przy dzwonku na ladzie.",
-    "text": "Z regulaminu Poczty:\n\n„Chwilą odbioru jest chwila, w której zawartość opuszcza szkatułkę. Księga zapisuje godzinę, nazwisko z etykiety, a w rubryce podpisu odwzorowuje odcisk z brzegu szkatułki”. Tożsamości osoby odbierającej czar nie weryfikuje.",
+    "q": "Kiedy Poczta uznaje przesyłkę za doręczoną?",
+    "note": "Na środku lady, tuż na lewo od dzwonka, leży duża koperta. Pisarz zapisał na odwrocie zasady doręczeń.",
+    "text": "Na odwrocie koperty pisarz zanotował trzy zasady.\n\n„Gdy zawartość opuszcza szkatułkę, księga zapisuje godzinę. Nazwisko odbiorcy przepisuje z etykiety. W miejscu podpisu odbija ślad po tym, co w tej chwili dotyka brzegu szkatułki”.",
     "card": 9,
-    "chapter": 0
+    "chapter": 0,
+    "subject": "Koperta na ladzie"
    },
    {
     "id": "paper",
@@ -117,9 +123,9 @@ globalThis.Stories={
      "sack"
     ],
     "group": "Kwit bez przesyłki",
-    "q": "Co kwit rzeczywiście udowadnia?",
-    "note": "Wróćcie do regulaminu. Co musi opuścić szkatułkę, żeby czar zadziałał? Czy pyta kogokolwiek o nazwisko?",
-    "text": "O 11.47 nasiono znalazło się poza szkatułką. Hilary figuruje na kwicie wyłącznie dlatego, że jego nazwisko było na etykiecie. Nie wiemy, czyj jest odcisk.\n\nŚledztwo zaczyna się więc od ostatniego pewnego posiadacza paczki: kuriera Leona.",
+    "q": "Co wiemy na pewno z kwitu wystawionego o 11.47?",
+    "note": "Przypomnijcie sobie zapis na odwrocie koperty. Co uruchamia czar? Skąd księga bierze nazwisko?",
+    "text": "O 11.47 nasiono znalazło się poza szkatułką. Nazwisko Hilarego księga przepisała z etykiety. Wciąż nie wiemy, kto zostawił trzy kreski.\n\nZa to wiemy, komu ogrodnik powierzył paczkę. Kurier Leon wbiegł do miasta przez bramę z dwiema chorągwiami.",
     "correct": 1,
     "options": [
      [
@@ -128,7 +134,7 @@ globalThis.Stories={
      ],
      [
       "Nasiono znalazło się poza szkatułką o 11.47.",
-      "Właśnie tę chwilę, nie osobę odbiorcy, poświadcza kwit."
+      "Księga zanotowała chwilę, w której nasiono opuściło szkatułkę."
      ],
      [
       "Leon otworzył szkatułkę o 11.47.",

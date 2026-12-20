@@ -2,24 +2,28 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const edition='0440',key='chrono-city-hybrid-440',legacyKey='chrono-city-hybrid-310';
- const earlier=['0430','0420','0410','0400','0390','0380','0370'];
- // 0.37 through 0.44 use the same evidence and role IDs. Old storage is
+ const edition='0450',key='chrono-city-hybrid-450',legacyKey='chrono-city-hybrid-310';
+ const earlier=['0440','0430','0420','0410','0400','0390','0380','0370'];
+ // 0.37 through 0.45 use the same evidence and role IDs. Old storage is
  // left intact. New online sessions always require matching map editions.
  function migrate(state){
+   const withDialogue=state.edition==='0440';
    state.edition=edition;
    const story=Stories[state.mission];
    if(!story||!Array.isArray(state.evidence)||!Array.isArray(state.history))return state;
    state.rev??=0;
-   // Only the old evidence entries used a question as title. Remove
-   // default map observations, including in saves with no evidence yet.
-   state.seen={};
-   state.history=state.history.filter(entry=>entry&&typeof entry.title==='string'&&
-     (!entry.target||entry.title.trimEnd().endsWith('?')));
-   const results=state.history.slice().reverse().filter(e=>e.title.trimEnd().endsWith('?'));
+   // Before 0.44 only evidence entries had a question for a title.
+   // Those saves may also have unrelated observations from the open map.
+   if(!withDialogue){
+     state.seen={};
+     state.history=state.history.filter(entry=>entry&&typeof entry.title==='string'&&
+       (!entry.target||entry.title.trimEnd().endsWith('?')));
+   }
+   const results=state.history.slice().reverse().filter(e=>withDialogue?e?.step:e.title.trimEnd().endsWith('?'));
    const steps=new Map(story.steps.map(x=>[x.id,x]));
-   if(results.length===state.evidence.length){
-     results.forEach((entry,i)=>{
+   if(withDialogue||results.length===state.evidence.length){
+     results.forEach((entry,index)=>{
+       const i=withDialogue?state.evidence.indexOf(entry.step):index;
        const x=steps.get(state.evidence[i]);
        if(!x)return;
        entry.step=x.id;
@@ -32,6 +36,12 @@ const Room=(()=>{
    const messages=Case.reportMessages;
    for(const entry of state.history){
      if(!entry)continue;
+     if(withDialogue&&entry.speaker){
+       const person=Dialogues[state.mission].find(n=>n.id===entry.speaker);
+       const reply=person?.questions.find(q=>q.id===entry.question);
+       if(reply){entry.title=person.name;entry.text=reply.a}
+       continue;
+     }
      if(entry.title==='Raport przyjęty')entry.text=messages.waiting;
      if(entry.title==='Raporty się różnią'||entry.title==='Rozbieżne zeznania'){
        entry.title='Rozbieżne zeznania';entry.text=messages.different;
@@ -41,7 +51,9 @@ const Room=(()=>{
        entry.title=messages.complete;entry.text=state.ending;
      }
    }
-   Case.migrateDialogues(state);
+   // A saved interview includes optional questions as well as mandatory ones.
+   // Only reconstruct missing flags for saves predating interviews.
+   if(!withDialogue||!Array.isArray(state.asked))Case.migrateDialogues(state);
    return state;
  }
  function read(slot=key){
@@ -270,7 +282,7 @@ const Room=(()=>{
   try{
    if(a==='count')choose(i);
    if(a==='hide')box.hidden=true;
-   if(a==='exit')location.reload();
+   if(a==='exit'){Link.stop();globalThis.CameraSession?.end();location.reload()}
    if(['local','host','manual','resume','guest'].includes(a)){
     const old=read();if(a!=='resume'&&old?.turn&&!old.ending&&!confirm('Zastąpić poprzedni zapis drużyny?'))return;
     if(a==='resume'||a==='guest'){
@@ -295,8 +307,8 @@ const Room=(()=>{
     pairing=true;seat=i;panel('<h2>Przygotowanie zaproszenia…</h2>'+button('roster','Wróć'));
     // Some browsers expose local ICE candidates only after media permission.
     try{
-     const media=await navigator.mediaDevices.getUserMedia({video:true});
-     media.getTracks().forEach(t=>t.stop());
+     const lease=await CameraSession.acquire();
+     lease.release();
     }catch{}
     if(!pairing||seat!==i||id!==attempt)return;
     try{

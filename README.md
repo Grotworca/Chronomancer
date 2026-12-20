@@ -1,11 +1,27 @@
-# Chrono Detective 0.44.0 | Gildia Czasu
+# Chrono Detective 0.45.0 | Gildia Czasu
 
 ## Instalacja na GitHub Pages
 
-- Masz wersję 0.43.0? Rozpakuj Chrono_Detective_0430_do_0440.zip. Wgraj wszystkie 17 plików do katalogu z grą, zastępując starsze pliki o tych samych nazwach. Dwa nowe pliki to dialogues.js i test-dialogues.cjs. Pozostałe pliki gry zostaw na miejscu.
-- Przy pierwszej instalacji lub zmianie z innej wersji rozpakuj Chrono_Detective_0440.zip. Wgraj całą zawartość razem z katalogiem assets. Plik index.html powinien leżeć bezpośrednio w katalogu publikowanym przez GitHub Pages.
-- Otwórz adres gry przez HTTPS. Sprawdź, czy pod menu na każdym telefonie widnieje 0.44.0. Jeśli widzisz starszy numer, odśwież stronę z dostępem do internetu. Po pobraniu aktualizacji zamknij poprzednie karty z grą i otwórz ją ponownie.
-- Wydruki z wersji od 0.39.0 do 0.43.0 pasują w całości. W zestawach 0.37.0 i 0.38.0 wymień tylko cztery arkusze mapy.
+- Masz wersję 0.44.0? Rozpakuj Chrono_Detective_0440_do_0450.zip. Wgraj wszystkie 15 plików do katalogu z grą, zastępując starsze pliki o tych samych nazwach. Dołącz trzy nowe pliki camera.js, test-camera.cjs i test-post-office.cjs. Pozostałe pliki gry zostaw na miejscu.
+- Przy pierwszej instalacji lub zmianie z innej wersji rozpakuj Chrono_Detective_0450.zip. Wgraj całą zawartość razem z katalogiem assets. Plik index.html powinien leżeć bezpośrednio w katalogu publikowanym przez GitHub Pages.
+- Otwórz adres gry przez HTTPS. Sprawdź, czy pod menu na każdym telefonie widnieje 0.45.0. Jeśli widzisz starszy numer, odśwież stronę z dostępem do internetu. Po pobraniu aktualizacji zamknij poprzednie karty z grą i otwórz ją ponownie.
+- Wydruki z wersji od 0.39.0 do 0.44.0 pasują w całości. W zestawach 0.37.0 i 0.38.0 wymień tylko cztery arkusze mapy.
+
+## Poczta w samouczku
+
+Pieczęć z liściem pozwala ustalić, skąd pochodzi kwit. Nie trzeba jej nikomu pokazywać ani szukać w Torbie.
+
+1. Po zbadaniu szachisty rzuć Rozpoznanie na budynek Poczty lub skrzynkę między Pocztą a wieżą. Oba prowadzą do tego samego odkrycia.
+2. Połóż na stole kartę wnętrza „Poczta”. Od tej chwili śladów szukaj na karcie. Notatnik pokazuje, które miejsca są już zbadane.
+3. Na karcie użyj Rozpoznania na pisarzu z piórem po prawej stronie lady i na wózku z paczkami obok worka. Po zbadaniu pisarza sprawdź też kopertę na ladzie, na lewo od dzwonka. Możesz do niej zajrzeć przed zbadaniem wózka lub później.
+4. Po trzecim odkryciu dotknij „Przejdź do wniosku”. Jeśli wznawiasz zapis z tego momentu, pytanie pojawi się od razu w Notatniku i w Aktach. Połącz ustalenia i wybierz jedną z trzech odpowiedzi. Jeśli się pomylisz, przeczytaj uzasadnienie i spróbuj ponownie.
+5. Po poprawnym wniosku Rozpoznanie znów działa na mapie. Ślad kuriera prowadzi do bramy z dwiema chorągwiami.
+
+## Jedna sesja aparatu
+
+Przy pierwszym skanie zezwól grze na dostęp do aparatu. Skaner QR, czary i Pracownia korzystają z jednego połączenia z tylną kamerą w obrębie otwartej strony. Między skanami i po ukryciu strony aplikacja wyłącza obraz. W ustawieniach gry można wybrać „Rozłącz aparat”. Po zakończeniu sprawy lub opuszczeniu strony gra zwalnia kamerę.
+
+Przeglądarka i telefon decydują o czasie obowiązywania zgody. Po odświeżeniu strony, cofnięciu uprawnienia lub przerwaniu sesji przez system może pojawić się ponowna prośba. Jeżeli link otworzył się wewnątrz komunikatora, warto przed rozpoczęciem nowej rozgrywki otworzyć go bezpośrednio w Safari lub Chrome. Zapis jest przypisany do przeglądarki.
 
 ## Pierwsze śledztwo
 
@@ -62,6 +78,8 @@ Jeśli obraz jest rozmyty albo obok siebie są podobne szczegóły, odsuń nieco
 
 Uruchom w katalogu gry polecenia Node.js.
 
+- `node test-post-office.cjs` sprawdza 24 przejścia Poczty w symulacji interfejsu. Obejmuje oba cele na mapie, kolejność badań na karcie, wniosek w obu zakładkach i powrót do Rozpoznania.
+- `node test-camera.cjs` symuluje kamerę, skan QR, kolejne otwarcia soczewki, utratę uprawnień, ukrycie strony i ponowne połączenie.
 - `node test-dialogues.cjs` sprawdza pytania, ich warunki, postęp i blokady dla 1-4 graczy.
 - `node test-city.cjs` sprawdza przebieg spraw z rozmowami, przedmioty, ilustracje i Oś czasu.
 - `node test-scenes.cjs` sprawdza położenia celownika na mapie i odrzucanie nieaktywnych akcji.

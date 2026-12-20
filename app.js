@@ -31,12 +31,12 @@ Room.refresh=()=>{
  app.querySelectorAll('details').forEach(x=>{if(opened.includes(x.querySelector('summary')?.textContent.split(' · ')[0]))x.open=true});
 };
 function dossier(){
- const tracks=Case.tracks(s),names=Case.roles[s.count],p=Room.me;
- const row=([,a,q,note])=>`<details class="lead"><summary>${esc(q)}</summary><small>${esc(actionLabel(a))}</small><p>${esc(note)}</p></details>`;
- return `<section class="panel dossier"><h2>${esc(Case.story(s).title)}</h2>${guild()}${talkList()}
+ const tracks=Case.tracks(s),names=Case.roles[s.count],p=Room.me,office=Case.postOffice(s);
+ const row=([,a,q,note])=>a==='deduce'?'':`<details class="lead"><summary>${esc(q)}</summary><small>${esc(actionLabel(a))}</small><p>${esc(note)}</p></details>`;
+ return `<section class="panel dossier"><h2>${esc(Case.story(s).title)}</h2>${decisionCards(Case.active(s))}${guild()}${postProgress()}${talkList()}
  ${s.count>1?`<details class="thread" ${Room.local?'open':''}><summary>Drużyna · ${s.count}</summary>${names.map(([n],i)=>`<article><b>${n} · ${s.pools[i]} ◆ ${i===p?' · Ty':''}</b>${Room.local&&i!==p?btn('Przekaż telefon','seat:'+i,'wide'):''}</article>`).join('')}</details>`:''}
  ${!Room.local?btn(Room.host?'Połączenia · '+Room.online()+'/'+s.count:Link.connected(0)?'Połączono':'Połącz ponownie','network','wide'):''}
- ${tracks.filter(x=>x.total!==x.left||x.todo.length).map(x=>`<details class="thread" ${x.todo.length?"open":""}><summary>${x.name} · ${x.left?x.total-x.left+'/'+x.total:'✓'}</summary>${x.todo.map(row).join('')||(x.left?'Do tego wątku wrócicie po zebraniu kolejnych dowodów.':'Wątek rozwiązany.')}</details>`).join('')}
+ ${tracks.filter(x=>!office&&(x.total!==x.left||x.todo.length)&&(!x.todo.length||x.todo.some(t=>t[1]!=='deduce'))).map(x=>`<details class="thread" ${x.todo.length?"open":""}><summary>${x.name} · ${x.left?x.total-x.left+'/'+x.total:'✓'}</summary>${x.todo.map(row).join('')||(x.left?'Do tego wątku wrócicie po zebraniu kolejnych dowodów.':'Wątek rozwiązany.')}</details>`).join('')}
 
  ${tracks.every(x=>!x.left)?btn('Raport dla Rady','nav:report','primary wide'):''}
  </section>`;
@@ -160,12 +160,39 @@ function past40(){
  if(!groups.length)return '';
  return '<details class="log40"><summary>Wpisy z Notatnika</summary>'+groups.map(row=>'<article class="entry"><b>'+esc(row.name)+'</b>'+prose40(passage40(st,row.name))+'</article>').join('')+'</details>';
 }
+function decisionCards(tasks){
+ return tasks.filter(x=>x.a==='deduce').map(x=>{
+  const post=s.mission==='01'&&x.id==='paper';
+  const notice=post?'<p class="return45">Wszystkie ślady na karcie są zbadane. Wybierz wniosek, by wrócić do Rozpoznania na mapie.</p>':'';
+  return '<article class="guild decision decision45"><small>'+(post?'Poczta · 3/3 · Wniosek':'Wniosek')+'</small>'+notice+
+   '<b>'+esc(x.q)+'</b>'+x.options.map(([o],i)=>btn(esc(o),'reason:'+x.id+'-'+i,'wide')).join('')+
+   '<details class="tip44"><summary>Podpowiedź</summary><p>'+esc(x.note)+'</p></details></article>';
+ }).join('');
+}
+function postProgress(){
+ const info=Case.postOffice(s);
+ if(!info||info.complete)return '';
+ const rows=info.steps.map(x=>{
+  const done=info.found.includes(x),available=info.remaining.includes(x);
+  if(available)return '<li class="active"><details><summary>'+esc(x.subject)+'</summary><b>'+esc(x.q)+'</b><p>'+esc(x.note)+'</p></details></li>';
+  return '<li class="'+(done?'done':'later')+'"><span aria-hidden="true">'+(done?'✓':'·')+'</span>'+
+   '<span>'+esc(x.subject)+(done?' · zbadano':' · po zbadaniu pisarza')+'</span></li>';
+ }).join('');
+ return '<section class="post45"><header><b>Karta wnętrza · Poczta</b><span>'+info.found.length+'/'+info.steps.length+
+  '</span></header><ul>'+rows+'</ul></section>';
+}
+function goToConclusion(){
+ if(!s.ending&&Case.active(s).some(x=>x.a==='deduce')){
+  tab='spells';modal=null;render();
+  window.scrollTo(0,0);
+ }
+}
 function grimoire(){
- const deck=Case.deck(s,Room.me),ready=Case.sealReady(s),tools=[];
+ const deck=Case.deck(s,Room.me),ready=Case.sealReady(s),tools=[],office=Case.postOffice(s);
  const tiles=deck.map(k=>{
   const [name,what,symbol]=Case.powers[k],seal=ready&&['weave','thread'].includes(k);
   const cost=k==='eye'||k==='spark'?0:seal?2:1,low=s.mana<cost;
-  return btn(icon(symbol)+'<b>'+name.replace(' + ','<span class="duo">+</span>')+'</b><small>'+(low?'Odnów manę':seal?'Pieczęć · 2 ◆':what+(cost?' · 1 ◆':''))+'</small>',low?'rest':'power:'+k,'charm '+(k==='eye'?'eye':''));
+  return btn(icon(symbol)+'<b>'+name.replace(' + ','<span class="duo">+</span>')+'</b><small>'+(low?'Odnów manę':office&&k==='eye'?'Karta Poczta':seal?'Pieczęć · 2 ◆':what+(cost?' · 1 ◆':''))+'</small>',low?'rest':'power:'+k,'charm '+(k==='eye'?'eye':''));
  }).join('');
  const add=(text,action)=>tools.push(btn(text,action,'tool'));
  if(can('workshop')||can('brew'))add('Pracownia','nav:workshop');
@@ -176,8 +203,8 @@ function grimoire(){
  if(can('connect'))add('Połącz tropy','nav:connect');
  if(can('report'))add('Raport dla Rady','nav:report');
  const tasks=Case.active(s);
- const decisions=tasks.filter(x=>x.a==='deduce').map(x=>'<article class="guild decision"><small>Wniosek</small><b>'+esc(x.q)+'</b>'+x.options.map(([o],i)=>btn(esc(o),'reason:'+x.id+'-'+i,'wide')).join('')+'<details class="tip44"><summary>Podpowiedź</summary><p>'+esc(x.note)+'</p></details></article>').join('');
- const leads=tasks.filter(x=>x.a!=='deduce').map(x=>{
+ const decisions=decisionCards(tasks);
+ const leads=tasks.filter(x=>x.a!=='deduce'&&!office?.steps.includes(x)).map(x=>{
   const a=Case.power(s,x.a);
   const label=actionLabel(a)+(x.card==null?'':' · Karta '+Cards[x.t].name);
   return '<details class="clue30 active44"><summary>'+esc(x.q)+'<small>'+esc(label)+'</small></summary><p>'+esc(x.note)+'</p></details>';
@@ -187,7 +214,8 @@ function grimoire(){
  return '<section class="magic codex">'+
   (tiles?'<h2 class="rubric">Księga czarów</h2><div class="charms">'+tiles+'</div>':'')+
   (tools.length?'<div class="tools">'+tools.join('')+'</div>':'')+
-  '<section class="notes"><h2 class="rubric">Notatnik</h2>'+guild()+team+talkList()+decisions+leads+'</section></section>';
+  '<section class="notes"><h2 class="rubric">Notatnik</h2>'+decisions+postProgress()+guild()+team+
+   (Case.pendingTalks(s).length?talkList()+leads:leads+talkList())+'</section></section>';
 }
 function crewReport(){
  if(Case.tracks(s).some(x=>x.left))return '<section class="panel"><h2>Raport dla Rady</h2><p>'+esc(Case.reportMessages.incomplete)+'</p>'+btn('Akta','nav:case','wide')+'</section>';
@@ -207,7 +235,7 @@ async function execute(a,t='',extra={}){
  if(a!=='talk'||s.ending)render();return response;
 }
 
-function camera(opt){if(!can(opt.action||opt.spell||({hunt:'arEcho',token:'use'})[opt.mode]))return;ARMode.open({getState:()=>s,perform:(a,t,e)=>execute(a,t,e)},{...opt,onTalk:openTalk});}
+function camera(opt){if(!can(opt.action||opt.spell||({hunt:'arEcho',token:'use'})[opt.mode]))return;ARMode.open({getState:()=>s,perform:(a,t,e)=>execute(a,t,e)},{...opt,onTalk:openTalk,onConclusion:goToConclusion});}
 function ritual(){if(can('rest'))ManaGame.open(async()=>{let r=await execute('rest','',{ritualWon:true});if(!r.ok)Room.notify(r.text)});}
 let selecting=false,editionNotice=false;
 Room.newEdition=()=>{
@@ -216,7 +244,7 @@ Room.newEdition=()=>{
 function missionPage(){
  const save=selecting?null:Room.latest();
  if(!selecting)return `<section class="mission-home title30">${sealFace()}<div class="overline">Gildia Czasu</div><h1>Chrono Detective</h1>
- <div class="choices30">${btn('Kontynuuj','continue',save?'primary':'',save?'':'disabled')}${btn('Nowa gra','new',save?'':'primary')}${btn('Dołącz do drużyny','join')}</div><small>0.44.0</small></section>`;
+ <div class="choices30">${btn('Kontynuuj','continue',save?'primary':'',save?'':'disabled')}${btn('Nowa gra','new',save?'':'primary')}${btn('Dołącz do drużyny','join')}</div><small>0.45.0</small></section>`;
  const unlocked=Room.unlocked();
  const note=editionNotice?'<aside role="status" class="edition37"><b>Nowe wydanie gry</b><p>Ten zapis pochodzi z wersji sprzed 0.37.0. Zmieniły się sprawy i zagadki, więc śledztwo trzeba zacząć od początku.'+(unlocked?' Odblokowane sprawy są nadal dostępne.':'')+'</p></aside>':'';
  const cases=Object.entries(Stories).sort().filter(([id])=>id==='01'||unlocked)
@@ -265,12 +293,12 @@ function modalHTML(){
  if(!modal)return '';
  const settings=modal==='settings';
  return `<div class="sheet-back" data-do="dismiss"><section class="sheet" role="dialog" aria-modal="true"><div class="sheet-top"><span class="overline">${settings?'DRUŻYNA':'WYNIK'}</span>${btn('×','dismiss','tiny','aria-label="Zamknij"')}</div>
- ${settings?`<h2>${esc(Case.story(s).title)}</h2>${btn('Akta i role','mission','wide')}${btn('Opuść sesję','missions','wide')}`:result?`<h2>${esc(result.title)}</h2>${Vision.scene(result,result.target)}<div class="story-result">${prose40(result.text)}</div>${btn('DALEJ','dismiss','primary wide')}`:''}</section></div>`;
+ ${settings?`<h2>${esc(Case.story(s).title)}</h2>${btn('Akta i role','mission','wide')}${globalThis.CameraSession?.connected()?btn('Rozłącz aparat','cameraOff','wide'):''}${btn('Opuść sesję','missions','wide')}`:result?`<h2>${esc(result.title)}</h2>${Vision.scene(result,result.target)}<div class="story-result">${prose40(result.text)}</div>${btn('DALEJ','dismiss','primary wide')}`:''}</section></div>`;
 }
 const sealFace=(running=true)=>'<div aria-hidden="true" class="orb '+(running?'flow':'held')+'"><img src="assets/chronos.svg" alt=""><i></i></div>';
 function render(){
  if(!started){app.innerHTML=missionPage();return;}
- if(s.ending)modal=null;
+ if(s.ending){modal=null;globalThis.CameraSession?.end()}
  if(modal==='talk'&&currentContact()){app.innerHTML=conversation();return;}
  if(!navCan(tab))tab='spells';
  const nav=crew()?[['spells','✦','Czary'],['case','☷','Akta'],['journal','▤','Kronika'],['items','◇','Torba']]:[['spells','✦','Czary'],['journal','▤','Kronika'],['items','◇','Torba'],['workshop','⚗','Pracownia'],['book','ᚱ','Księgi'],['time','◷','Czas'],['report','✓','Raport']];const pages={case:dossier,spells:spellPage,journal,items,workshop:work,book,time:timeline,report:crew()?crewReport:report,draw:drawPage,connect:connectionPage};app.innerHTML=`<div class="game-shell"><header class="game-top">${btn('‹','back','icon-button','aria-label="Wróć"')}<div class="top-title"><b>${crew()?Room.name(Room.me):'Chrono Detective'}</b><small>${crew()?(Room.local?'Wroni Bród · '+s.count+' os.':Room.host?'Drużyna · '+Room.online()+'/'+s.count:Link.connected(0)?'Połączono':'Rozłączono'):'Wroni Bród'}</small></div>${crew()?'':btn('☷','mission','icon-button mission-button','aria-label="Treść misji"')}${btn('⚙','settings','icon-button','aria-label="Ustawienia"')}</header><div class="compact-status"><div class="mana-count"><span>◆</span><b>${s.testMana?'∞':s.mana+'/8'}</b><div class="mana-dots">${Array.from({length:8},(_,i)=>`<i class="${s.testMana||i<s.mana?'lit':''}"></i>`).join('')}</div></div>${can('rest')&&s.mana<8?btn('✧ +5','rest','ritual-button','aria-label="Rytuał odnowy"'):''}<div class="chapter-count">${crew()?'Wątki '+Case.tracks(s).filter(x=>!x.left).length+'/'+Case.tracks(s).length:(0+1)+'/'+[].length}</div></div><div class="chapter-line">${(crew()?Case.tracks(s):[]).map((_,i)=>`<i class="${(crew()?!_.left:i<=0)?'lit':''}"></i>`).join('')}</div>${s.ending?`<section class="panel ending">${sealFace(false)}<div class="overline">RAPORT PRZYJĘTY</div><h2>${esc(Case.reportMessages.complete)}</h2>${Vision.scene({ok:true,step:s.reward?"reward":"report"})}${s.reward?'<b>10 srebrników · Pochwała Gildii</b>':""}${prose40(s.ending)}<p>${s.turn} działań · ${s.rests} odnowień many</p>${btn('Menu główne','missions','primary wide')}</section>`:`<div class="page-enter">${pages[tab]()}</div>`}</div><nav class="nav new-nav">${nav.filter(([k])=>navCan(k)).map(([k,i,l])=>btn(`<span>${i}</span><small>${l}</small>`,'nav:'+k,(tab===k||k==='spells'&&!['journal','items','case','spells'].includes(tab))?'active':'' )).join('')}</nav>${modalHTML()}`;if(tab==='draw'&&!s.ending)bindDrawing();}
@@ -295,17 +323,18 @@ if(crew()){
  }
  if(cmd==='power'&&Case.deck(s,Room.me).includes(v)){
  
- ARMode.open({getState:()=>s,perform:(a,t,e)=>execute(v,t,e)},{mode:'spell',action:v,label:Case.powers[v][0],onTalk:openTalk});
+ ARMode.open({getState:()=>s,perform:(a,t,e)=>execute(v,t,e)},{mode:'spell',action:v,label:Case.powers[v][0],onTalk:openTalk,onConclusion:goToConclusion});
  return;
  }
  if(cmd==='seat'&&Room.local){Room.me=Number(v);slots={};order=[];drawEdges=[];runes=[];tab='spells';sync();render();window.scrollTo(0,0);return}
  if(cmd==='network'){if(Room.host||!Link.connected(0))Room.roster();else Room.notify('Połączono · zapis '+s.rev);return}
  if(cmd==='mission'){tab='case';modal=null;render();window.scrollTo(0,0);return}
  if(cmd==='settings'){modal='settings';render();return}
- if(cmd==='missions'){if(s.ending||confirm('Wrócić do menu? Śledztwo można później wznowić.'))location.reload();return}
+ if(cmd==='cameraOff'){globalThis.CameraSession?.end();modal=null;render();Room.notify('Aparat rozłączony. Kolejny skan ponownie go włączy.');return}
+ if(cmd==='missions'){if(s.ending||confirm('Wrócić do menu? Śledztwo można później wznowić.')){globalThis.CameraSession?.end();location.reload()}return}
  if(['toggle-mana','reset'].includes(cmd))return;
 }
-if(cmd==='back')back();else if(cmd==='dismiss'){modal=null;render();}else if(cmd==='rest')ritual();else if(cmd==='nav'){if(navCan(v)||(['draw','connect'].includes(v)&&can(v))){if(v==='connect'){delete slots.left;delete slots.right}if(v==='draw'){drawId=Case.active(s).find(x=>x.a==='draw').t;drawEdges=[];}tab=v;modal=null;render();window.scrollTo(0,0)}}else if(cmd==='recipe'){recipeChoice=v;virt=false;tab='workshop';render();}else if(cmd==='drawselect'){drawId=v;drawEdges=[];render();}else if(cmd==='drawclear'){drawEdges=[];render();}else if(cmd==='drawsubmit'){await execute('draw','',{pattern:drawId,edges:[...drawEdges]});modal='result';render();}else if(cmd==='cast')camera({mode:'spell',spell:v});else if(cmd==='token')camera({mode:'token'});else if(cmd==='hunt')camera({mode:'hunt'});else if(cmd==='runecast'){let r=G.runeSpells[v];camera({mode:'spell',action:'rune',label:r.name,extra:{sequence:r.sequence}})}else if(cmd==='workscan')camera({mode:'workshop',action:'workshop',extra:{}});else if(cmd==='brewscan')camera({mode:'workshop',action:'brew',extra:{recipe:recipeChoice,virtual:G.recipes[recipeChoice].virtual.length&&virt?['essence']:[],temp,stir,power}});else if(cmd==='pick'){if(runes.length===3)runes=[];runes.push(v);render()}else if(cmd==='slot'){runes.splice(Number(v),1);render()}else if(cmd==='learn'){await execute('learnRune','',{sequence:runes});modal='result';render()}else if(cmd==='up'||cmd==='down'){const i=Number(v),j=i+(cmd==='up'?-1:1);if(j>=0&&j<order.length){[order[i],order[j]]=[order[j],order[i]];render();}}else if(cmd==='timeline'){await execute('timeline','',{order:[...order]});modal='result';render();}});app.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='connectionform'){const parts=[slots.left,slots.right];if(parts.every(Boolean)&&parts[0]!==parts[1]){delete slots.left;delete slots.right;await execute('connect','',{numbers:parts});modal='result';render();}return;}if(e.target.id==='reportform'){if(!Case.fields.every(k=>slots[k]))return;const a=Object.fromEntries(Case.fields.map(k=>[k,slots[k]]));await execute('report','',{answers:a});modal=s.ending?null:'result';render();}});
+if(cmd==='back')back();else if(cmd==='dismiss'){modal=null;render();if(result?.action==='deduce'&&result.ok)window.scrollTo(0,0)}else if(cmd==='rest')ritual();else if(cmd==='nav'){if(navCan(v)||(['draw','connect'].includes(v)&&can(v))){if(v==='connect'){delete slots.left;delete slots.right}if(v==='draw'){drawId=Case.active(s).find(x=>x.a==='draw').t;drawEdges=[];}tab=v;modal=null;render();window.scrollTo(0,0)}}else if(cmd==='recipe'){recipeChoice=v;virt=false;tab='workshop';render();}else if(cmd==='drawselect'){drawId=v;drawEdges=[];render();}else if(cmd==='drawclear'){drawEdges=[];render();}else if(cmd==='drawsubmit'){await execute('draw','',{pattern:drawId,edges:[...drawEdges]});modal='result';render();}else if(cmd==='cast')camera({mode:'spell',spell:v});else if(cmd==='token')camera({mode:'token'});else if(cmd==='hunt')camera({mode:'hunt'});else if(cmd==='runecast'){let r=G.runeSpells[v];camera({mode:'spell',action:'rune',label:r.name,extra:{sequence:r.sequence}})}else if(cmd==='workscan')camera({mode:'workshop',action:'workshop',extra:{}});else if(cmd==='brewscan')camera({mode:'workshop',action:'brew',extra:{recipe:recipeChoice,virtual:G.recipes[recipeChoice].virtual.length&&virt?['essence']:[],temp,stir,power}});else if(cmd==='pick'){if(runes.length===3)runes=[];runes.push(v);render()}else if(cmd==='slot'){runes.splice(Number(v),1);render()}else if(cmd==='learn'){await execute('learnRune','',{sequence:runes});modal='result';render()}else if(cmd==='up'||cmd==='down'){const i=Number(v),j=i+(cmd==='up'?-1:1);if(j>=0&&j<order.length){[order[i],order[j]]=[order[j],order[i]];render();}}else if(cmd==='timeline'){await execute('timeline','',{order:[...order]});modal='result';render();}});app.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='connectionform'){const parts=[slots.left,slots.right];if(parts.every(Boolean)&&parts[0]!==parts[1]){delete slots.left;delete slots.right;await execute('connect','',{numbers:parts});modal='result';render();}return;}if(e.target.id==='reportform'){if(!Case.fields.every(k=>slots[k]))return;const a=Object.fromEntries(Case.fields.map(k=>[k,slots[k]]));await execute('report','',{answers:a});modal=s.ending?null:'result';render();}});
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal==='talk')leaveTalk()});
 function guard(){if(history.state?.chronoGuard!==true){history.replaceState({chronoBase:true},'',location.href);history.pushState({chronoGuard:true},'',location.href)}}guard();window.addEventListener('popstate',()=>{back();history.pushState({chronoGuard:true},'',location.href)});render();Room.restore();if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 })();

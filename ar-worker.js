@@ -1,6 +1,6 @@
 /* All vision CPU work runs here, never on the UI thread. One frame in flight. */
 'use strict';
-importScripts('card-features.js?v=44.0','cards.js?v=44.0','ar-data.js?v=44.0','ar-tracker.js?v=44.0','natural-tracker.js?v=44.0','features.js?v=44.0');
+importScripts('card-features.js?v=45.0','cards.js?v=45.0','ar-data.js?v=45.0','ar-tracker.js?v=45.0','natural-tracker.js?v=45.0','features.js?v=45.0');
 const D=self.ARData,T=self.ARTracker;
 const N=self.NaturalTracker;
 const dense=N.indexReference(self.MapFeatures);

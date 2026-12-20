@@ -2,7 +2,7 @@
 // Each seat has a separate RTC connection. Only the host commits actions.
 const Link=(()=>{
 const peers=new Map(),waiting=new Map();
-let stream,scanID=0,seq=0;
+let qrLease=null,qrVideo=null,scanID=0,seq=0;
 function send(dc,msg){
  const str=JSON.stringify(msg);
  for(let i=0;i<str.length;i+=12000)dc.send((i+12000>=str.length?'!':'+')+str.slice(i,i+12000));
@@ -74,7 +74,7 @@ async function decode(str){
 }
 async function pair(i,code,online=false){
  const incoming=code?await decode(code.trim()):null;
- if(incoming&&incoming.edition!=='0440')throw Error('Różne wersje gry. Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.');
+ if(incoming&&incoming.edition!=='0450')throw Error('Różne wersje gry. Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.');
  if(incoming?.type==='answer'){
   const v=peers.get(i);
   if(!Room.host||!v||incoming.key!==v.key||!!incoming.online!==v.online)throw Error('To odpowiedź na inne zaproszenie.');
@@ -100,19 +100,36 @@ async function pair(i,code,online=false){
  if(peers.get(i)?.pc!==pc)throw Error('Próba anulowana.');
  const {type,sdp}=pc.localDescription;
  if(!sdp.includes('a=candidate:'))throw Error('Brak lokalnego adresu. Zezwól na kamerę i dostęp do sieci lokalnej, potem ponów próbę.');
- return encode({type,sdp,key,online,seat:incoming?.seat||i,edition:'0440'});
+ return encode({type,sdp,key,online,seat:incoming?.seat||i,edition:'0450'});
 }
-function stop(){scanID++;stream?.getTracks().forEach(t=>t.stop());stream=null}
+function stop(){
+ scanID++;
+ if(qrVideo)qrVideo.srcObject=null;
+ qrVideo=null;qrLease?.release();qrLease=null;
+}
+globalThis.addEventListener?.('pagehide',stop);
 async function scan(video,cb){
  stop();const id=scanID;
- const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}}});
- if(id!==scanID){media.getTracks().forEach(t=>t.stop());return}
- stream=media;video.srcObject=media;await video.play();
+ const media=await CameraSession.acquire(()=>{
+  if(id!==scanID)return;
+  stop();
+  Room.notify('Aparat odłączony. Wybierz ponownie skanowanie kodu.');
+ });
+ if(id!==scanID){media.release();return}
+ qrLease=media;qrVideo=video;video.muted=true;video.playsInline=true;
+ video.srcObject=media.media;
+ try{await video.play()}catch(err){
+  if(id!==scanID)return;
+  stop();throw err;
+ }
+ if(id!==scanID)return;
  const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
- c.width=c.height=Math.min(900,video.videoWidth,video.videoHeight);
  function frame(){
   if(id!==scanID)return;
   const d=Math.min(video.videoWidth,video.videoHeight);
+  if(document.hidden||!d||video.readyState<2){setTimeout(frame,200);return}
+  const side=Math.min(900,d);
+  if(c.width!==side||c.height!==side)c.width=c.height=side;
   ctx.drawImage(video,(video.videoWidth-d)/2,(video.videoHeight-d)/2,d,d,0,0,c.width,c.height);
   const x=jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});
   if(x&&(x.data.startsWith('CD1.')||x.data.includes('#join='))){stop();cb(x.data)}else setTimeout(frame,200);

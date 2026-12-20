@@ -62,7 +62,7 @@ globalThis.Dialogues={
     {
      "id": "seal",
      "q": "Poznaje pan pieczęć w rogu?",
-     "a": "Ten liść z wyszczerbionym brzegiem? Widuję taki na skrzynce przy gołębnikach. Zawsze mi się zdaje, że jakaś gąsienica dobrała się do pocztowego godła."
+     "a": "Ten liść z wyszczerbionym brzegiem? To godło Poczty. Codziennie mijam tam skrzynkę na listy, tuż przy wieży. Za każdym razem mam ochotę sprawdzić, czy na liściu nie siedzi gąsienica."
     },
     {
      "id": "strokes",
@@ -78,17 +78,17 @@ globalThis.Dialogues={
    "id": "scribe",
    "name": "Pisarz pocztowy",
    "meet": "dispatch",
-   "greeting": "Odpowiadam tylko za to, co piszę własną ręką. Za resztę odpowiada zaklęcie.",
+   "greeting": "Kwit Hilarego? Pamiętam. Trzy kreski zamiast podpisu. Sam bym go nie przyjął, ale księga ma w tej sprawie własne zdanie.",
    "questions": [
     {
      "id": "rules",
-     "q": "Skąd pan wie, co dokładnie zapisuje czar?",
-     "a": "Mam zasady pod ręką. Wypisałem je na odwrocie koperty, tej przy dzwonku. Ludzie pytają o to częściej, niż bym sobie życzył."
+     "q": "Gdzie możemy przeczytać, jak działa zaklęcie?",
+     "a": "Na odwrocie tej dużej koperty na ladzie, na lewo od dzwonka. Przepisałem tam cały przepis z regulaminu. Łatwiej odwrócić kopertę, niż zdejmować z półki trzy tomy."
     },
     {
      "id": "register",
-     "q": "Gdzie zapisuje pan, kto wziął paczkę w drogę?",
-     "a": "Każdemu kurierowi daję do podpisu rejestr. Wieszam go pod uchwytem wózka, żeby żaden nie wyniósł go razem z pocztą."
+     "q": "Jak ustalić, komu powierzono szkatułkę?",
+     "a": "Widzicie ten wózek z paczkami przy otwartym worku? Każdy, kto bierze z niego przesyłkę, podpisuje się w rejestrze. Wózek pamięta wszystkie wpisy z dzisiejszego poranka."
     },
     {
      "id": "two",
