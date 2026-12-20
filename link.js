@@ -57,11 +57,18 @@ function attach(i,pc,dc){
 function broadcast(note){for(const [i,v] of peers)if(connected(i))dispatch(i,v.dc,{state:Room.state,seat:i,note})}
 function ask(a,t,e){
  return new Promise(resolve=>{
-  const id=++seq,fail=()=>{waiting.delete(id);resolve(unconfirmed())};
-  if(!connected(0)||!Room.state?.started)return fail();
-  const timer=setTimeout(fail,9000);waiting.set(id,r=>{clearTimeout(timer);resolve(r)});
+  if(!connected(0)||!Room.state?.started)return resolve(unconfirmed());
+  const id=++seq,dc=peers.get(0).dc;
+  const timer=setTimeout(()=>{
+   if(!waiting.delete(id))return;
+   // A sleeping phone can leave a channel apparently open. Make reconnect
+   // available instead of continuing to send every action into that channel.
+   if(peers.get(0)?.dc===dc){drop(0);Room.disconnected(0)}
+   resolve(unconfirmed());
+  },9000);
+  waiting.set(id,r=>{clearTimeout(timer);resolve(r)});
   const {edition,mission,rev}=Room.state;
-  dispatch(0,peers.get(0).dc,{id,a,t,e,edition,mission,rev});
+  dispatch(0,dc,{id,a,t,e,edition,mission,rev});
  });
 }
 async function encode(obj){
@@ -74,7 +81,7 @@ async function decode(str){
 }
 async function pair(i,code,online=false){
  const incoming=code?await decode(code.trim()):null;
- if(incoming&&incoming.edition!=='0450')throw Error('Różne wersje gry. Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.');
+ if(incoming&&incoming.edition!=='0460')throw Error('Różne wersje gry. Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.');
  if(incoming?.type==='answer'){
   const v=peers.get(i);
   if(!Room.host||!v||incoming.key!==v.key||!!incoming.online!==v.online)throw Error('To odpowiedź na inne zaproszenie.');
@@ -100,7 +107,7 @@ async function pair(i,code,online=false){
  if(peers.get(i)?.pc!==pc)throw Error('Próba anulowana.');
  const {type,sdp}=pc.localDescription;
  if(!sdp.includes('a=candidate:'))throw Error('Brak lokalnego adresu. Zezwól na kamerę i dostęp do sieci lokalnej, potem ponów próbę.');
- return encode({type,sdp,key,online,seat:incoming?.seat||i,edition:'0450'});
+ return encode({type,sdp,key,online,seat:incoming?.seat||i,edition:'0460'});
 }
 function stop(){
  scanID++;

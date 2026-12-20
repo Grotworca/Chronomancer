@@ -15,12 +15,34 @@ function permitted(c,state=callbacks.getState()){
  if(options.pick)return c.action==='select'&&c.extra?.spot==null&&applicable(state)&&!!options.allow(c.target);
  return Case.accepts(state,c.action,c.target,c.extra||{});
 }
-function currentOffice(){
- return mode==='spell'&&options.action==='eye'&&!options.pick&&Case.postOffice?.(callbacks.getState());
+let roomCache=null;
+function activeRooms(){
+ if(mode!=='spell'||options.action!=='eye'||options.pick||!Case.activeCards)return [];
+ const s=callbacks.getState();
+ if(roomCache?.state!==s||roomCache.rev!==s.rev)roomCache={state:s,rev:s.rev,cards:Case.activeCards(s)};
+ return roomCache.cards;
 }
-function officeHint(){
- const current=currentOffice();
- return current&&!current.complete?'Karta Poczta · '+current.remaining.map(x=>x.subject).join(' / '):'';
+function scanHint(){
+ if(options.instruction)return 'Mapa · '+options.instruction;
+ const s=callbacks.getState();
+ if(mode==='token'){
+  const name=s.mission==='01'?'gniazdo':s.mission==='02'?'rejestr':'Teo';
+  return 'Środek żetonu 2-4 cm od celu. Wyceluj w '+name+'.';
+ }
+ if(mode!=='spell'||options.pick||!Case.active||!Case.power)return '';
+ const tasks=Case.active(s).filter(x=>Case.power(s,x.a)===options.action);
+ const labels=[...new Set(tasks.map(x=>Case.locationOf(x)))].filter(Boolean);
+ const place=labels.length<3?labels.join(' / '):[tasks.some(x=>x.card==null)?'Mapa':'',tasks.some(x=>x.card!=null)?'Karty wnętrz':''].filter(Boolean).join(' / ');
+ return [place,'Złoty krąg · dotknij ekranu'].filter(Boolean).join(' · ');
+}
+function updateHint(){
+ const note=scanHint();
+ if(note)$('#ar-instructions').textContent=note;
+}
+function workshopHelp(marks){
+ const brew=options.action==='brew';
+ if(!marks.some(m=>m.id===(brew?5:4)))return 'Pokaż pole KAMERA · '+(brew?'Butla':'Stół');
+ return 'Pokaż oba żetony na środku pól.';
 }
 function skipTarget(message){
  resetCandidate();
@@ -33,7 +55,7 @@ function reconcile(){
  // Changes in the team notebook can invalidate an open camera mid-tap.
  if(!applicable(state)){close();return false}
  activeRevision=state.rev;
- updateMana();if(officeHint())$('#ar-instructions').textContent=officeHint();
+ updateMana();updateHint();
  if(candidate&&!permitted(candidate,state))skipTarget();
  return true;
 }
@@ -57,7 +79,7 @@ function prepare(){
  if(retire)clearTimeout(retire);
  retire=0;
  if(warm)return warm;
- const w=new Worker('ar-worker.js?v=45.0');
+ const w=new Worker('ar-worker.js?v=46.0');
  const item=warm={worker:w,ready:false,failed:false};
  w.onmessage=e=>{
   if(item!==warm)return;
@@ -96,7 +118,7 @@ $('#ar-cast').addEventListener('pointercancel',()=>{pressedTarget='';tapFreeze=0
 $('#ar-cast').addEventListener('pointerdown',e=>{pressedTarget=key(candidate);tapFreeze=performance.now()+650;try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}});$('#ar-select').onchange=e=>{if(effect)return;spell=e.target.value;options.label=null;clearEffect();};overlay.querySelectorAll('[data-armode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.armode));
 canvas.addEventListener('pointerdown',()=>{pendingTap=null;pressedTarget=key(candidate)});
 canvas.addEventListener('pointercancel',()=>{pendingTap=null;pressedTarget=''});
-canvas.addEventListener('click',tapCamera);selectMode(opt.mode||null);if(opt.mode==='token'){$('#ar-startbox p').textContent='Żeton i cel muszą być widoczne jednocześnie.';}if(opt.mode==='workshop'){mode='workshop';$('.ar-modes').hidden=true;$('#ar-spell').hidden=true;$('#ar-instructions').textContent=opt.action==='brew'?'Baza u góry, dodatek na dole. Pokaż też pole KAMERA.':'Próbka u góry, narzędzie na dole. Pokaż też pole KAMERA.';$('#ar-startbox p').textContent='W kadrze powinny się zmieścić oba żetony i oznaczenie stanowiska.';}else if(opt.mode==='spell'){spell=opt.spell||null;$('#ar-select').value=spell;if(opt.action==='rune'||opt.action==='use'){$('#ar-spell').hidden=true;$('.ar-modes').hidden=true;$('#ar-instructions').textContent='Dotknij złotego kręgu · '+opt.label;}}$('.ar-modes').hidden=true;$('#ar-spell').hidden=true;updateMana();if(officeHint())$('#ar-instructions').textContent=officeHint();window.addEventListener('pagehide',close);document.addEventListener('visibilitychange',onHidden);resizeObserver=new ResizeObserver(layout);resizeObserver.observe($('.ar-view'));start();}
+canvas.addEventListener('click',tapCamera);selectMode(opt.mode||null);if(opt.mode==='token'){$('#ar-startbox p').textContent='Żeton i cel muszą być widoczne jednocześnie.';}if(opt.mode==='workshop'){mode='workshop';$('.ar-modes').hidden=true;$('#ar-spell').hidden=true;$('#ar-instructions').textContent=opt.action==='brew'?'Baza u góry, dodatek na dole. Pokaż też pole KAMERA.':'Próbka u góry, narzędzie na dole. Pokaż też pole KAMERA.';$('#ar-startbox p').textContent='W kadrze powinny się zmieścić oba żetony i oznaczenie stanowiska.';}else if(opt.mode==='spell'){spell=opt.spell||null;$('#ar-select').value=spell;if(opt.action==='rune'||opt.action==='use'){$('#ar-spell').hidden=true;$('.ar-modes').hidden=true;$('#ar-instructions').textContent='Dotknij złotego kręgu · '+opt.label;}}$('.ar-modes').hidden=true;$('#ar-spell').hidden=true;updateMana();updateHint();window.addEventListener('pagehide',close);document.addEventListener('visibilitychange',onHidden);resizeObserver=new ResizeObserver(layout);resizeObserver.observe($('.ar-view'));start();}
 function onHidden(){if(document.hidden&&!effect&&!cameraStarting)close();}
 function detachCamera(){
  if(video)video.srcObject=null;
@@ -131,7 +153,7 @@ function tapCamera(){
  pendingTap=null;cast();
 }
 function updateMana(){if(overlay)$('#ar-mana').textContent=`◆ ${callbacks.getState().testMana?'∞':callbacks.getState().mana+'/8'}`;}
-function close(){session++;epoch++;pendingTap=null;pressedTarget=null;activeRevision=-1;activeMission=null;cancelAnimationFrame(raf);release();worker=null;busy=false;ready=false;resizeObserver?.disconnect();resizeObserver=null;detachCamera();document.removeEventListener('visibilitychange',onHidden);window.removeEventListener('pagehide',close);overlay?.remove();overlay=null;document.body.classList.remove('ar-open');H=null;candidate=null;effect=null;cameraStarting=false;}
+function close(){roomCache=null;session++;epoch++;pendingTap=null;pressedTarget=null;activeRevision=-1;activeMission=null;cancelAnimationFrame(raf);release();worker=null;busy=false;ready=false;resizeObserver?.disconnect();resizeObserver=null;detachCamera();document.removeEventListener('visibilitychange',onHidden);window.removeEventListener('pagehide',close);overlay?.remove();overlay=null;document.body.classList.remove('ar-open');H=null;candidate=null;effect=null;cameraStarting=false;}
 function layout(){if(!overlay||!video?.videoWidth)return;const view=$('.ar-view'),f=$('#ar-frame'),scale=Math.min(view.clientWidth/video.videoWidth,view.clientHeight/video.videoHeight);const w=Math.round(video.videoWidth*scale),h=Math.round(video.videoHeight*scale);if(w<1||h<1)return;f.style.width=w+'px';f.style.height=h+'px';const dpr=Math.min(1.5,devicePixelRatio||1),cw=Math.round(w*dpr),ch=Math.round(h*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}}
 async function start(){if(cameraStarting||!overlay)return;const my=session;cameraStarting=true;const btn=$('#ar-start');btn.disabled=true;$('#ar-error').textContent='';status('Uruchamianie kamery…');try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Aparat działa po otwarciu strony przez HTTPS.');if(!window.Worker)throw new Error('Ta przeglądarka nie obsługuje rozpoznawania obrazu.');const item=prepare();
  const lease=await CameraSession.acquire(()=>cameraLost(my));
@@ -166,7 +188,7 @@ function choosePotion(h,marks){
  const tokens=marks.filter(m=>D.tokens[m.id]&&root.Game.physicalItems.includes(D.tokens[m.id][2]));
  if(tokens.length!==1)return null;
  const center=h.toMap(tokens[0].center),point=D.targets[h.target];
- if(!center||!point||!center.every(Number.isFinite)||Math.hypot(center[0]-point[0],center[1]-point[1])>=145)return null;
+ if(!center||!point||!center.every(Number.isFinite)||Math.hypot(center[0]-point[0],center[1]-point[1])>=250)return null;
  const [label,,item]=D.tokens[tokens[0].id];
  return {action:'use',target:h.target,label,token:item,extra:{item},point};
 }
@@ -178,7 +200,7 @@ if(!effect&&mode==='spell'&&!m.pose){
  if(candidate&&!m.lost&&!m.ambiguous&&lastResultTime-lastSeen<=SPELL_LOCK_MS&&permitted(candidate))return;
  resetCandidate();H=null;
  if(m.ambiguous)guideUntil=lastResultTime+1150;
- status(lastResultTime<guideUntil?(currentOffice()?'Pokaż więcej karty':'Pokaż też fragment ulicy'):lastResultTime-seekingSince>1800?'Odsuń trochę telefon i ustaw ostrość':'Skieruj krąg na cel');return;
+ status(lastResultTime<guideUntil?(activeRooms().some(r=>r.remaining.length)?'Pokaż więcej karty':'Pokaż też fragment ulicy'):lastResultTime-seekingSince>1800?'Odsuń trochę telefon i ustaw ostrość':'Skieruj krąg na cel');return;
 }
 if(!effect&&mode==='token'&&m.lost){resetCandidate();H=null;status('Pokaż żeton obok celu');return}
 // Do not retarget an open result to a different object or replace its status.
@@ -186,13 +208,17 @@ if(effect&&(mode==='workshop'||!m.pose||m.pose.source!==H?.source||(effect.targe
 if(mode==='workshop'){
  markers=m.markers;
  const c=chooseWorkshop(markers);
- if(c&&!permitted(c))return skipTarget('Sprawdź żetony i ich kolejność.');
+ if(c&&!permitted(c)){
+  if(options.action==='brew')return skipTarget('U góry baza, na dole dodatek z receptury.');
+  if(c.extra.items[1]!=='crystal')return skipTarget('Pryzmat umieść na dolnym polu.');
+  return skipTarget('Wybierz próbkę oznaczoną „do zbadania”.');
+ }
  if(candidate){
   const known=markers.filter(m=>D.tokens[m.id]).map(m=>D.tokens[m.id][2]);
   if(c?key(c)!==key(candidate):known.length>=2||known.some(item=>!candidate.extra.items.includes(item)))resetCandidate();
  }
  setCandidate(c,lastResultTime);
- status(candidate?'Przedmioty rozpoznane':'Pokaż znacznik i żetony.');
+ status(candidate?'Przedmioty rozpoznane':workshopHelp(markers));
  return;
 }
 if(m.pose?.source==='card'){
@@ -207,13 +233,13 @@ if(m.pose?.source==='card'){
  const token=d.name+' · '+d.spots[spot][2];
  const c={action:'eye',target,label:token,token,extra:{spot},point:d.spots[spot].slice(0,2)};
  if(!permitted(c)){
-  const info=currentOffice();
-  if(target==='28'&&info){
-   if(info.found.some(x=>x.card===spot))return skipTarget('Ten ślad jest już w Kronice.');
-   if(spot===9&&!info.found.some(x=>x.id==='dispatch'))return skipTarget('Najpierw odszukaj pisarza z piórem.');
-   return skipTarget('Sprawdź pozostałe ślady na karcie.');
-  }
-  return skipTarget();
+  const info=Case.cardState?.(callbacks.getState(),target);
+  if(info?.found.some(x=>x.card===spot))return skipTarget('Ten ślad jest już w Kronice.');
+  if(info?.waiting.some(x=>x.card===spot))return skipTarget('Najpierw rozmowa oznaczona „Ważny trop”.');
+  if(target==='28'&&info&&spot===9&&!info.found.some(x=>x.id==='dispatch'))return skipTarget('Najpierw odszukaj pisarza z piórem.');
+  if(info?.complete)return skipTarget('Ta karta jest już zbadana.');
+  if(info&&!info.remaining.length)return skipTarget('Do tej karty wrócisz po kolejnych odkryciach.');
+  return skipTarget('Sprawdź pozostałe ślady na karcie.');
  }
  H={toScreen:p=>T.project(f,p),source:'card'};lastPose=lastResultTime;
  if(key(candidate)!==key(c)){resetCandidate();acquiredAt=lastResultTime}
@@ -223,7 +249,17 @@ if(m.pose?.source==='card'){
 if(m.pose){const {H:f,inv,source,target,aimed}=m.pose;H={toScreen:p=>T.project(f,[p[0]/D.width,p[1]/D.height]),toMap:p=>{const q=T.project(inv,p);return q&&[q[0]*D.width,q[1]*D.height];},source,target,aimed};lastPose=lastResultTime;markers=m.markers;
 if(mode==='spell'){if(effect)return;const c=target&&aimed&&(options.action||spell)?{action:options.action||spell,target,label:options.label||labels[spell],extra:options.extra||{},point:D.targets[target]}:null;
 if(c&&!permitted(c)){
- if(currentOffice()&&['28','301'].includes(c.target))return skipTarget('Teraz badaj kartę „Poczta”.');
+ if(options.pick&&options.kind==='connect'){
+  if(Case.selectable(callbacks.getState(),'connect',c.target))return skipTarget('Ten trop jest już wybrany. Wskaż drugi.');
+  if(c.target==='06')return skipTarget('Przy wozie okucia już nie widać. Gdzie Leon był wcześniej?');
+  return skipTarget('Szukaj dwóch śladów tego samego wzoru.');
+ }
+ const room=activeRooms().find(r=>r.id===c.target||r.id==='28'&&c.target==='301');
+ if(room)return skipTarget(room.remaining.length?'Teraz badaj kartę „'+room.name+'”.':'Najpierw rozmowa oznaczona „Ważny trop”.');
+ if(!options.pick){
+  const state=callbacks.getState(),x=Case.active?.(state).find(x=>x.card==null&&x.t===c.target);
+  if(x&&Case.title&&Case.power)return skipTarget('Tutaj · '+Case.title(state,Case.power(state,x.a)));
+ }
  return skipTarget();
 }
 if(c){if(key(c)!==key(candidate)){resetCandidate();acquiredAt=lastResultTime;displayPoint=null;}candidate=c;lastSeen=lastResultTime;refreshButton();status(D.places[c.target][0]);}else{
@@ -237,7 +273,7 @@ if(c){if(key(c)!==key(candidate)){resetCandidate();acquiredAt=lastResultTime;dis
 }return;}
 if(effect)return;
 const c=choosePotion(H,markers);
-if(c&&!permitted(c))return skipTarget('Sprawdź żeton i cel mikstury.');
+if(c&&!permitted(c))return skipTarget(c.token!==(callbacks.getState().mission==='02'?'elixir':'antidote')?'Sprawdź żeton mikstury.':'Skieruj krąg na cel mikstury.');
 if(c){
  if(key(c)!==key(candidate)){resetCandidate();acquiredAt=lastResultTime}
  candidate=c;lastSeen=lastResultTime;refreshButton();
@@ -245,7 +281,9 @@ if(c){
 }else{
  // A different token or a newly recognised target cancels the last lock.
  if(candidate&&(target!==candidate.target||markers.some(m=>D.tokens[m.id])))resetCandidate();
- setCandidate(null,lastResultTime);status(candidate?'Cel rozpoznany':'Pokaż żeton obok celu');
+ setCandidate(null,lastResultTime);
+ const count=markers.filter(m=>D.tokens[m.id]&&root.Game.physicalItems.includes(D.tokens[m.id][2])).length;
+ status(candidate?'Cel rozpoznany':count>1?'Zostaw tylko żeton mikstury.':count===1&&aimed?'Przysuń żeton do celu.':'Pokaż żeton i cel w jednym kadrze.');
 }
 }else if(!effect){
  if(mode==='spell'||m.lost||m.ambiguous||candidate&&m.markers?.some(q=>D.tokens[q.id]&&D.tokens[q.id][2]!==candidate.extra.item))resetCandidate();
@@ -261,29 +299,33 @@ let sending=-1;async function cast(){if(sending===session||!candidate||effect||p
  }catch(err){
   console.error(err);
   result={ok:false,title:'Brak potwierdzenia',text:'Połączenie mogło się urwać. Jeśli w Kronice nie ma nowego wpisu, spróbuj jeszcze raz.'}
- }finally{if(sending===id)sending=-1}if(session!==id||!overlay)return;effect={...c,result,start:performance.now()};if(!displayPoint)displayPoint=[...reticle];epoch++;updateMana();refreshButton();status('Wynik działania');const r=$('#ar-result');r.classList.toggle('cast31',!!result.ok&&!result.cached&&mode==='spell');r.hidden=false;r.scrollTop=0;r.classList?.toggle('has-scene',true);$('#ar-close').disabled=true;$('#ar-select').disabled=true;overlay.querySelectorAll('[data-armode]').forEach(b=>b.disabled=true);const person=result.ok&&result.step&&typeof options.onTalk==='function'&&Case.witnessFor(callbacks.getState(),result.step);
+ }finally{if(sending===id)sending=-1}if(session!==id||!overlay)return;effect={...c,result,start:performance.now()};if(!displayPoint)displayPoint=[...reticle];epoch++;updateMana();refreshButton();status('Wynik działania');const r=$('#ar-result');r.classList.toggle('cast31',!!result.ok&&!result.cached&&mode==='spell');r.hidden=false;r.scrollTop=0;r.classList?.toggle('has-scene',true);$('#ar-close').disabled=true;$('#ar-select').disabled=true;overlay.querySelectorAll('[data-armode]').forEach(b=>b.disabled=true);const direct=result.ok&&result.step&&typeof options.onTalk==='function'&&Case.witnessFor(callbacks.getState(),result.step);
+ const revisit=!direct&&result.ok&&result.step&&typeof options.onTalk==='function'&&Case.nextConversation?.(callbacks.getState(),result.step);
+ const person=direct||revisit;
  const nextDecision=result.ok&&result.step&&typeof options.onConclusion==='function'&&
    Case.active?.(callbacks.getState()).some(x=>x.a==='deduce'&&x.need.includes(result.step));
+ const hint=result.ok&&result.step&&Case.nextMove?.(callbacks.getState(),result.step);
  const actions=person?
-   '<div class="ar-dialog-actions"><button id="ar-next" class="primary">Porozmawiaj</button><button id="ar-later">Później</button></div>':
+   '<div class="ar-dialog-actions"><button id="ar-next" class="primary">'+(revisit?'Wróć do rozmowy':'Porozmawiaj')+'</button><button id="ar-later">Później</button></div>':
    '<button id="ar-next" class="primary wide">'+(nextDecision?'Przejdź do wniosku':'Dalej')+'</button>';
- r.innerHTML=`<div class="ar-result-content"><div class="eyebrow">${!result.ok?'Przerwana próba':person?safe(person.name):'Trop'}</div><h3>${safe(result.title)}</h3>${resultScene(c,result)}<div class="echo40">${Vision.prose(result.text)}</div>${(result.clues||[]).map(k=>`<span class="tag">+ ${safe(k)}</span>`).join(' ')}</div>${actions}`;
+ r.innerHTML=`<div class="ar-result-content"><div class="eyebrow">${!result.ok?'Przerwana próba':direct?safe(direct.name):'Trop'}</div><h3>${safe(result.title)}</h3>${resultScene(c,result)}<div class="echo40">${Vision.prose(result.text)}</div>${hint&&!nextDecision?'<p class="wait46">'+safe(hint)+'</p>':''}${(result.clues||[]).map(k=>`<span class="tag">+ ${safe(k)}</span>`).join(' ')}</div>${actions}`;
  if(person){
   const talk=options.onTalk;
   $('#ar-next').onclick=()=>{
    if(session!==id||!overlay)return;
    const state=callbacks.getState();
    close();
-   if(!state.ending&&Case.witnessFor(state,result.step)?.id===person.id)talk(person.id);
+   const available=revisit?Case.nextConversation(state,result.step):Case.witnessFor(state,result.step);
+   if(!state.ending&&available?.id===person.id)talk(person.id);
   };
-  $('#ar-later').onclick=close;
+  $('#ar-later').onclick=()=>{if(session===id&&overlay){close();if(nextDecision)options.onConclusion();else options.onReturn?.()}};
  }else{
   // Returning to the sheet also lets an alchemist correct a failed recipe.
   const proceed=nextDecision&&options.onConclusion;
   $('#ar-next').onclick=()=>{
    if(session!==id||!overlay)return;
    close();
-   if(proceed)proceed();
+   if(proceed)proceed();else if(result.ok)options.onReturn?.();
   };
  }
  r.querySelector('.ar-result-content').scrollTop=0;

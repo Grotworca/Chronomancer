@@ -408,3 +408,22 @@ button.close44{min-width:44px;min-height:44px;background:transparent;color:#dae6
 .post45 .active+.active{border-top:1px solid #385366}
 .post45 details b{font-size:15px;line-height:1.45;color:#efdfbb}
 .post45 details p{margin:5px 0 10px;font-size:15px;line-height:1.45;color:#dce7f0}
+
+/* Prowadzenie sprawy, przypomnienia w narzędziach i korekta raportu */
+.wait46,.compare46,.proof46{margin:12px 0;padding:12px 14px;border:1px solid #3b5069;border-radius:12px;background:#172b40;color:#e4edf7;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.wait46,.compare46{border-inline-start:3px solid #c8a667}
+.proof46 summary,.post45>small,.proof46 b,.compare46 b,.find46{color:#ebdab7}
+.proof46 summary{cursor:pointer;min-height:36px;padding:6px 0;font-weight:650}
+.proof46 article{border-top:1px solid #35495e;padding:12px 0 0;margin-top:8px}
+.proof46 p,.compare46 p,.bridge44 small:last-child{margin:6px 0;font-size:15px;line-height:1.45}
+.find46,.sub46,.rooms46 li small{display:block;color:#b9ccdf;line-height:1.45;font-size:14px}
+.retry46{display:block;color:#ffdc9b;margin:-5px 0 10px}
+.teamWarn46{border-color:#e4c28b;color:#ffdfa9;margin-bottom:12px}
+.rooms46{padding:0;list-style:none}
+.rooms46 li{padding:9px 0;border-bottom:1px solid #334056}
+.samples37 li.done{color:#a5e3cd}
+.samples37 li.later{color:#b4c3d6}
+.samples37 li.active{color:#ffe7b0}
+.post45>small{display:block;margin-top:6px}
+.notes .clue30 small,.post45 header b,.teamWarn46{overflow-wrap:anywhere}
+#ar-instructions{white-space:normal;overflow-wrap:anywhere;line-height:1.35}

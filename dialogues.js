@@ -4,12 +4,12 @@ globalThis.Dialogues={
    "id": "hilary",
    "name": "Kupiec Hilary",
    "meet": "merchant",
-   "greeting": "Spójrzcie na ten kwit. O 11.47 podobno odebrałem przesyłkę. Chętnie bym się dowiedział, gdzie ją potem podziałem.",
+   "greeting": "Na kwicie jest moje nazwisko i numer mojej przesyłki. Tylko ten podpis… Nigdy w życiu tak się nie podpisałem.",
    "questions": [
     {
      "id": "witness",
      "q": "Kto był z panem o 11.47?",
-     "a": "Mój przeciwnik. Siedzi naprzeciwko mnie, twarzą do drogi od bramy. Ja musiałbym się obejrzeć, żeby zobaczyć kuriera. On miałby go przed nosem.",
+     "a": "Mój przeciwnik. Siedzi po drugiej stronie szachownicy, twarzą do drogi od bramy. Kuriera zobaczyłby pierwszy.",
      "opens": [
       "rook"
      ]
@@ -30,7 +30,7 @@ globalThis.Dialogues={
     {
      "id": "dust",
      "q": "Na aksamicie znaleźliśmy złoty pył. Po co go tam nasypano?",
-     "a": "O tym też mam w liście. Ogrodnik tak sprawdza, czy do środka nie dostała się woda. Gdzie spadnie choćby kropla, pył ciemnieje. Pod nasionem powinien zostać jasny ślad.",
+     "a": "Ogrodnik napisał, że pył pamięta pierwsze zetknięcie z wodą. Tam, gdzie spadną krople, ciemnieje. Miejsca osłonięte w tej pierwszej chwili zostają jasne, choćby potem wrzucić szkatułkę do rzeki.",
      "need": [
       "box"
      ],
@@ -62,7 +62,7 @@ globalThis.Dialogues={
     {
      "id": "seal",
      "q": "Poznaje pan pieczęć w rogu?",
-     "a": "Ten liść z wyszczerbionym brzegiem? To godło Poczty. Codziennie mijam tam skrzynkę na listy, tuż przy wieży. Za każdym razem mam ochotę sprawdzić, czy na liściu nie siedzi gąsienica."
+     "a": "Ten liść z wyszczerbionym brzegiem? Taki sam jest na skrzynce między Pocztą a wieżą. Codziennie wrzucam tam list do córki."
     },
     {
      "id": "strokes",
@@ -88,12 +88,12 @@ globalThis.Dialogues={
     {
      "id": "register",
      "q": "Jak ustalić, komu powierzono szkatułkę?",
-     "a": "Widzicie ten wózek z paczkami przy otwartym worku? Każdy, kto bierze z niego przesyłkę, podpisuje się w rejestrze. Wózek pamięta wszystkie wpisy z dzisiejszego poranka."
+     "a": "Na dole, przy otwartym worku, stoi wózek z paczkami. Rano kurierzy kwitowali przy nim odbiór przesyłek przed bramą. Wózek pamięta każdy podpis."
     },
     {
      "id": "two",
      "q": "Dlaczego podpis Leona wygląda inaczej niż ten na kwicie?",
-     "a": "W rejestrze wymagam podpisu własną ręką. W księdze doręczeń czar odbija to, co dotknęło brzegu szkatułki. Widzę różnicę. Regulamin najwyraźniej jej nie widzi.",
+     "a": "Przy wózku kurier kwituje odbiór własną ręką. Przy doręczeniu wszystko załatwia czar. Żeby wziąć od kogoś podpis, wystarczy mu, że ten ktoś dotyka brzegu szkatułki.",
      "need": [
       "post",
       "sack"
@@ -139,7 +139,7 @@ globalThis.Dialogues={
     {
      "id": "route",
      "q": "Dlaczego po wypadku pobiegł pan do krawca?",
-     "a": "Papier był rozdarty. Bałem się, że zanim dojdę do szachownicy, wysypię po drodze całą kredę. A do warsztatu za Drukarnią miałem parę kroków.",
+     "a": "Papier był rozdarty. Bałem się, że zanim dojdę do szachownicy, wysypię po drodze całą kredę. A do warsztatu przy Drukarni miałem parę kroków.",
      "need": [
       "choice"
      ],
@@ -157,8 +157,8 @@ globalThis.Dialogues={
    "questions": [
     {
      "id": "chalk",
-     "q": "Skąd te białe kręgi na plecach Leona?",
-     "a": "Ode mnie. Nacieram dłonie kredą, żeby mi się piłki nie ślizgały. Kiedy na siebie wpadliśmy, próbowałem go złapać. Jak widać, z kurierami kreda radzi sobie gorzej."
+     "q": "Skąd białe ślady na plecach Leona?",
+     "a": "Od moich dłoni. Nacieram je kredą, żeby mi się piłki nie ślizgały. Próbowałem go złapać. Jak widać, z kurierami kreda radzi sobie gorzej."
     },
     {
      "id": "view",
@@ -187,7 +187,7 @@ globalThis.Dialogues={
     {
      "id": "beat",
      "q": "Co tak huknęło za twoimi plecami?",
-     "a": "Bęben! Ten obok lutni i nut. Obejrzałem się, bo myślałem, że już grają. A tam nikogo. Obie pałeczki leżały obok.",
+     "a": "Bęben! Ten przy lutni i nutach. Myślałem, że już grają. Odwracam się, a tam nikogo. Obie pałeczki leżą na bębnie.",
      "opens": [
       "drum"
      ]
@@ -195,7 +195,7 @@ globalThis.Dialogues={
     {
      "id": "paper",
      "q": "Co się stało z rozdartym papierem?",
-     "a": "Kurier zawinął w niego kredę, ale kawałek został pod obręczą. Chciałem mu go oddać, tylko że wiatr pognał go w stronę studni."
+     "a": "Kurier zawinął kredę, ale kawałek papieru utknął pod obręczą. Ledwie ją podniosłem, wiatr porwał go w stronę studni."
     },
     {
      "id": "sweep",
@@ -219,22 +219,22 @@ globalThis.Dialogues={
    "id": "jan",
    "name": "Jan z koszem pieczywa",
    "meet": "walk",
-   "greeting": "Chciałem oddać zgubę, a teraz sam jej szukam. I to między bułkami.",
+   "greeting": "Usłyszałem, jak coś wpadło mi do kosza. Przejrzałem już prawie wszystkie bułki i nic.",
    "questions": [
     {
      "id": "water",
      "q": "Po co zatrzymał się pan przy fontannie?",
-     "a": "Wosk z pieczęci oblepił mi palce. Chciałem je umyć, zanim zaniosę szkatułkę do strażnicy. Postawiłem ją na brzegu dolnej misy, tuż przy koszu."
+     "a": "Chciałem zmyć z palców wosk, zanim wrócę ze zgubą na Pocztę. Postawiłem szkatułkę na brzegu dolnej misy tuż przy koszu."
     },
     {
      "id": "bread",
      "q": "Czego szuka pan w koszu?",
-     "a": "Coś mi stuknęło o wiklinę. Kiedy się obejrzałem, na bułkach błyszczał złoty pył. Przekładam je po jednej i wciąż nie wiem, co tak stuknęło."
+     "a": "Sam chciałbym wiedzieć. Coś stuknęło o wiklinę, a na bułkach został złoty pył. Rano, kiedy wyjmowałem je z pieca, na pewno go tam nie było."
     },
     {
      "id": "lid",
      "q": "Kiedy zauważył pan, że zamek jest uszkodzony?",
-     "a": "Już za skrzypkiem, gdy podnosiłem szkatułkę. Wieczko latało luźno. Aż do fontanny trzymałem je kciukiem. Puściłem dopiero na kamieniu.",
+     "a": "Już przy skrzypku. Wieczko latało luźno, więc przytrzymywałem je kciukiem. Puściłem dopiero przy fontannie, gdy postawiłem szkatułkę na kamieniu.",
      "need": [
       "box"
      ],
@@ -245,7 +245,7 @@ globalThis.Dialogues={
     {
      "id": "bird",
      "q": "Widział pan, czy sroka zajrzała do kosza?",
-     "a": "Schyliłem się po szkatułkę, bo już nabierała wody. Gdy się wyprostowałem, ptak siedział na latarni nad rzeką. Z tej odległości widziałem tylko, że coś trzyma w dziobie.",
+     "a": "Schyliłem się po szkatułkę, bo już nabierała wody. Gdy się wyprostowałem, sroka siedziała na latarni nad rzeką. Widziałem tylko, że coś trzyma w dziobie.",
      "need": [
       "thought"
      ]
@@ -261,7 +261,7 @@ globalThis.Dialogues={
     {
      "id": "formula",
      "q": "Gdzie znajdziemy przepis na Nalewkę świtu?",
-     "a": "Zapisałam go na odwrocie rachunku za szkło. Leży na brzegu stołu, po prawej stronie rozsypanego ziela. W rogu dopisałam A01.",
+     "a": "Zapisałam go na odwrocie rachunku za szkło. Widzicie tę kartkę na przednim brzegu stołu, na prawo od rozsypanego ziela? W rogu dopisałam A01.",
      "opens": [
       "recipe"
      ]
@@ -317,7 +317,7 @@ globalThis.Dialogues={
     {
      "id": "count",
      "q": "Co się nie zgadzało w rachunkach?",
-     "a": "Właśnie że wszystko się zgadzało. Cztery skrzynie wywieziono, cztery przyjęto. Dopiero gdy zobaczyłam te ogonki, dotarło do mnie, że liczę wciąż te same skrzynie."
+     "a": "Z liczbami wszystko było w porządku. Co roku skreślałam cztery stare skrzynie i dopisywałam cztery nowe. Dopiero wczoraj zobaczyłam z bliska ich plomby."
     },
     {
      "id": "seal",
@@ -329,14 +329,14 @@ globalThis.Dialogues={
     },
     {
      "id": "book",
-     "q": "Plomby pękły na wadze. Gdzie zapisano, kto miał przejąć ich czas?",
+     "q": "Gdzie zapisano, kto miał przejąć czas z pękniętych plomb?",
      "need": [
       "scale"
      ],
      "opens": [
       "debt"
      ],
-     "a": "W księdze zapasów. Leży na biurku za wagą w Domu Miar. Ta większa, z zakładką. Sama zaznaczyłam Iwowi stronę. Miał tam sprawdzić, co zatwierdza swoją pieczęcią."
+     "a": "W księdze zapasów. Leży otwarta na biurku za wagą w Domu Miar, między piórem a drugim, zamkniętym tomem. Sama znalazłam Iwowi stronę z warunkami umowy."
     },
     {
      "id": "ink",
@@ -382,14 +382,14 @@ globalThis.Dialogues={
     },
     {
      "id": "warning",
-     "q": "Czy przy zmianie ustawienia można było nie wiedzieć, ile lat dostanie Iwo?",
+     "q": "Czy człowiek z kluczem wiedział, ile lat dostanie Iwo?",
      "need": [
       "alibi"
      ],
      "opens": [
       "runes"
      ],
-     "a": "Dwa razy trzeba obrócić klucz. Co widać między jednym obrotem a drugim, kazałam wykuć w kamieniu dla każdego, kto zechce się tłumaczyć pomyłką. Głaz stoi na prawo od wielkiej wagi przed Domem Miar. Odsuńcie bluszcz, napis wciąż tam jest."
+     "a": "Klucz trzeba obrócić dwa razy. Co widać po pierwszym obrocie, kazałam wykuć w kamieniu. Na wypadek gdyby ktoś kiedyś tłumaczył się pomyłką. Głaz z runami stoi na prawo od wielkiej wagi przed Domem Miar. Poznacie go po bluszczu."
     }
    ]
   },
@@ -426,7 +426,7 @@ globalThis.Dialogues={
      "opens": [
       "ledger"
      ],
-     "a": "W otwartej księdze naprzeciwko mnie, po lewej stronie sali. Są tam dwie zakładki. Przy pierwszej macie spis szyprów, przy drugiej ładunki. Szukajcie dziewiętnastki przy drugiej."
+     "a": "W otwartej księdze na biurku po lewej stronie sali, trochę bliżej wejścia niż mój stół. Są tam dwie zakładki. Przy pierwszej jest spis szyprów, przy drugiej ładunki."
     }
    ]
   },
@@ -444,7 +444,7 @@ globalThis.Dialogues={
     {
      "id": "boat",
      "q": "Jak poznamy twoją łódź?",
-     "a": "Ta z jednym wiosłem, między pomostami na zachód od szerokiego mostu. Wynająłem ją tylko na wczoraj. Dziś miała iść pod młotek."
+     "a": "To ta z jednym wiosłem, zaraz za śluzą, na lewo od pomostu. Wynająłem ją tylko na wczoraj. Dziś miała iść pod młotek."
     },
     {
      "id": "pocket",
@@ -504,18 +504,18 @@ globalThis.Dialogues={
     {
      "id": "canvas",
      "q": "Widziałeś, co było pod płótnem na dziobie?",
-     "a": "Z góry widziałem tyle co wy. Płótno. Mogę wam przysiąc, że było szare. Co do śledzi, wolałbym się z przysięgą wstrzymać."
+     "a": "Z góry widziałem samo płótno. Mogę wam przysiąc, że było szare. Co do śledzi, wolałbym się z przysięgą wstrzymać. Ale da się sprawdzić, jak ciężki był ładunek."
     },
     {
      "id": "draft",
-     "q": "Da się ustalić, ile ważył ładunek, choć łódź jest już pusta?",
+     "q": "Jak ustalić ciężar ładunku, skoro łódź jest już pusta?",
      "after": [
       "canvas"
      ],
      "opens": [
       "draught"
      ],
-     "a": "Pewnie. Na burcie jest kreska. Kiedy w łodzi siedzi wioślarz i wiezie dwieście funtów, woda dochodzi do kreski. Wczoraj w śluzie było pełno mułu. Poszukajcie na burcie śladu po wodzie."
+     "a": "Na burcie jest kreska. Gdy wioślarz wiezie dwieście funtów, woda dochodzi do kreski. Wczoraj w śluzie było pełno mułu. Powinien zostać ślad. Łódź z jednym wiosłem cumuje zaraz za śluzą, na lewo od pomostu."
     },
     {
      "id": "limit",
@@ -540,8 +540,8 @@ globalThis.Dialogues={
     },
     {
      "id": "map",
-     "q": "Dlaczego twój przepis jest u kartografa?",
-     "a": "Po powodzi ratowaliśmy plany miasta. Kartograf odnalazł dzięki mnie trzy ulice i własny dom. Od tamtej pory trzyma receptę pod mapą rzeki, na stole przy klepsydrze."
+     "q": "Dlaczego przepis jest u kartografa?",
+     "a": "Po powodzi ratowaliśmy plany miasta. Kartograf odnalazł dzięki mnie trzy ulice i własny dom. Od tamtej pory trzyma przepis pod mapą rzeki na stole przy klepsydrze. Prawy brzeg mapy ciągle mu się zwija."
     },
     {
      "id": "limits",
@@ -593,7 +593,7 @@ globalThis.Dialogues={
     {
      "id": "twice",
      "q": "Dlaczego przybiłeś stempel na dwóch kwitach z tym samym numerem?",
-     "a": "Jeden kwit dotyczy prania, drugi ryb. Widzę, że potraficie czytać. Jeśli chcecie ustalić, co naprawdę było w łodzi, pytajcie przy śluzie. Ja siedziałem w Komorze."
+     "a": "Jeden kwit dotyczy prania, drugi ryb. Oba dostałem do podpisu. Cały dzień spędziłem w Komorze. Z mojego biurka nie widać, co przewożą łodzie."
     },
     {
      "id": "pay",
@@ -605,7 +605,7 @@ globalThis.Dialogues={
     },
     {
      "id": "earlier",
-     "q": "Licytacja zaczęła się o 8.14. A gdzie byłeś z kluczem przed ósmą?",
+     "q": "Licytacja zaczęła się o 08:14. Gdzie byłeś z kluczem przed ósmą?",
      "need": [
       "fountain",
       "key"
@@ -620,25 +620,25 @@ globalThis.Dialogues={
    "id": "erazm",
    "name": "Mistrz Erazm",
    "meet": "master",
-   "greeting": "Dobrze, że jesteście. W południe mam pogrzeb. Wolałbym do tego czasu wyjaśnić sprawę.",
+   "greeting": "Dobrze, że jesteście. W południe mam pogrzeb. Wolałbym wyjaśnić sprawę, zanim zejdą się goście.",
    "questions": [
     {
      "id": "silver",
-     "q": "Skąd na dłoniach to srebro?",
-     "a": "Sam chciałbym wiedzieć. Kiedy umilkł dzwon, coś mnie ukłuło w palce. Strzepnąłem te okruszki wprost pod miotłę tej dziewczyny. Jeszcze błyszczą między witkami. Da się chyba ustalić, od czego odpadły?",
+     "q": "Kiedy na palcach pojawiło się srebro?",
+     "a": "Przy trzecim uderzeniu dzwonu poczułem ukłucie. Strzepnąłem okruszki wprost pod miotłę dziewczyny obok. Jeszcze błyszczą między witkami. Może uda wam się poznać, od czego odpadły?",
      "opens": [
       "dust"
      ]
     },
     {
      "id": "chimes",
-     "q": "Co dokładnie usłyszeliście o siódmej?",
-     "a": "Trzy uderzenia Dzwonu Mgły. Głęboki, niski ton, aż mi w szybach zadudniło. Przy pierwszym płomień w mojej dłoni jeszcze się palił. Przy trzecim zgasł."
+     "q": "Jesteście pewni, że to był Dzwon Mgły?",
+     "a": "Ten niski ton rozpoznałbym wszędzie. Aż mi szyby zadrżały. Przy pierwszym uderzeniu trzymałem w dłoni płomień. Po trzecim została mi garść srebra."
     },
     {
      "id": "sound",
-     "q": "Z Gabinetu widać portową dzwonnicę?",
-     "a": "Z mojego okna? Widzę dachy, kawałek rzeki i komin, o który od lat procesuję się z sąsiadem. Dzwon poznałem po głosie.",
+     "q": "Widzieliście z okna portową dzwonnicę?",
+     "a": "Widzę dachy, kawałek rzeki i komin sąsiada. Samej wieży stąd nie widać. Jeśli pytacie, czy widziałem dzwonnika, to nie.",
      "after": [
       "chimes"
      ]
@@ -646,15 +646,15 @@ globalThis.Dialogues={
     {
      "id": "gift",
      "q": "Dlaczego zapisaliście ogień właśnie Lecznicy?",
-     "a": "Raz zimą zabrakło im drewna. Przez trzy noce siedziałem na sali i grzałem piec zaklęciem. Pomyślałem wtedy, że dobrze by było, gdyby piec grzał i po mojej śmierci. Zastrzegłem sobie tylko, że najpierw umrę.",
+     "a": "Kiedyś w środku zimy zabrakło im drewna. Przez trzy noce grzałem piec zaklęciem. Pomyślałem, że dobrze by było, gdyby grzał i po mojej śmierci. Zakładałem tylko, że najpierw umrę.",
      "need": [
       "reader"
      ]
     },
     {
      "id": "revoke",
-     "q": "Teo jest bezpieczny. Jak cofnąć dar?",
-     "a": "Chłopiec już bezpieczny? Dzięki wam. Kiedy spisywałem testament, kazano mi przeczytać ustęp o cofnięciu daru. W Księdze darowizn, przy Krypcie. Leży obok świecy. Tam będzie dokładna formuła.",
+     "q": "Teo jest bezpieczny. Jak możecie cofnąć dar?",
+     "a": "Udało się? Dzięki wam. Pamiętam, że zanim podpisałem testament, musiałem przeczytać ustęp o cofnięciu daru. W Księdze darowizn. Leży otwarta przy świecy, obok Krypty w Ogrodach. Tam znajdziecie formułę.",
      "need": [
       "saved"
      ],
@@ -668,30 +668,30 @@ globalThis.Dialogues={
    "id": "ina",
    "name": "Ina, uczennica Erazma",
    "meet": "staff",
-   "greeting": "Mistrz kazał mi pilnować kryształu. Kiedy usłyszałam dzwon, pobiegłam tam, ile sił w nogach.",
+   "greeting": "Mistrz prosił, żebym sprawdziła pieczęć. Kiedy zadzwoniło po raz trzeci, zobaczyłam błysk srebra i pobiegłam do kryształu.",
    "questions": [
     {
      "id": "staff",
      "q": "Czy dotykałaś pieczęci laską?",
-     "a": "Tak. Chciałam zajrzeć pod spód. Możecie sprawdzić, kiedy to było. W szkle tej klepsydry z gwiazdą widziałam nawet własne palce na rękojeści."
+     "a": "Tak. Podważyłam kawałek, żeby zajrzeć pod spód. Nie musicie wierzyć mi na słowo. W klepsydrze z gwiazdą odbijało się wszystko, aż po moje palce na lasce."
     },
     {
      "id": "watch",
-     "q": "Co miało się stać z kryształem?",
-     "a": "Miałam sprawdzić, czy srebrna pieczęć jest cała. Tego ranka ledwo zdążyłam usłyszeć trzecie uderzenie, a już zobaczyłam srebrny błysk."
+     "q": "Czego obawiał się mistrz?",
+     "a": "Wczoraj poprosił mnie, żebym co rano sprawdzała, czy pieczęć jest cała. Gdyby pękła za jego życia, straciłby moc."
     },
     {
      "id": "underside",
      "q": "Czego szukałaś pod pieczęcią?",
-     "a": "Znaku urzędu, który przyjął wiadomość o zgonie. Tam go wybijają. Gdybym wiedziała, kto przyjął zgłoszenie, mogłabym sprowadzić mistrza i pokazać im go żywego.",
+     "a": "Znaku urzędu, który przyjął zgłoszenie o śmierci. Chciałam tam pójść z mistrzem. Trudno się upierać, że człowiek nie żyje, kiedy stoi przed wami i ma sporo do powiedzenia.",
      "after": [
       "staff"
      ]
     },
     {
      "id": "request",
-     "q": "Dlaczego nie dopisałaś poprawki sama?",
-     "a": "Nie mam takiego prawa. Poprosiłam o odpis, przepisałam podejrzany ustęp i zaniosłam go prawniczce. Liczyłam, że uda się zebrać podpisy jeszcze w tym tygodniu.",
+     "q": "Dlaczego nie mogłaś sama zmienić testamentu?",
+     "a": "Tylko mistrz ma do tego prawo. Zaniosłam prawniczce odpis i list z propozycją zmiany. Liczyłam, że Erazm podpisze poprawkę jeszcze w tym tygodniu.",
      "need": [
       "reader"
      ]
@@ -702,22 +702,22 @@ globalThis.Dialogues={
    "id": "neri",
    "name": "Profesor Neri",
    "meet": "scholar",
-   "greeting": "Mam dobrą pamięć do nazwisk. A zwłaszcza do nazwisk ludzi, z którymi rozmawiałem w przeddzień ich rzekomej śmierci.",
+   "greeting": "To ja prowadziłem wczoraj rejestr odpisów. Oba nazwiska pamiętam doskonale.",
    "questions": [
     {
      "id": "face",
-     "q": "Widział pan, kto przyniósł nekrolog?",
-     "a": "Zobaczyłem rękę, gdy kartka wsunęła się pod dzwonek. Zanim obszedłem stojak, człowiek zniknął. Miał na rękawicy trzy nity. Proszę mnie nie pytać, jaki miał nos."
+     "q": "Widział pan twarz osoby, która przyniosła nekrolog?",
+     "a": "Tylko rękę w skórzanej rękawicy. Akurat na wysokości moich oczu. Pamiętam trzy mosiężne nity przy kciuku. Zanim obszedłem stojak, człowiek zniknął."
     },
     {
      "id": "register",
-     "q": "Co wolno wpisać do rejestru odpisów?",
-     "a": "Nazwisko, datę, cel wydania odpisu. Ina poprosiła o więcej miejsca przy tej ostatniej rubryce. Widziałem, że zapisała nazwisko osoby, do której się wybierała."
+     "q": "Co Ina wpisała do rejestru?",
+     "a": "Widziałem, że w rubryce na cel wydania odpisu napisała, do kogo się wybiera. Mój pomocnik zabrał księgę i poszedł w stronę fontanny tu na Wzgórzu."
     },
     {
      "id": "access",
-     "q": "Czy tylko osoby z rejestru mogły poznać treść testamentu?",
-     "a": "Zaświadczę, komu wydałem pełny odpis. Tylko tyle. Kolegium rozsyła też wyciągi do ludzi, którzy mają wykonać poszczególne zlecenia. Tych ja nie wpisuję.",
+     "q": "Ile można się dowiedzieć z wyciągu dla wykonawcy?",
+     "a": "Zależy od zlecenia. Jeśli ktoś ma dbać o przedmiot wskazany w testamencie, dostaje cały ustęp o tym przedmiocie. Czasem wystarczy jedno zdanie, by poznać warunki daru.",
      "after": [
       "register"
      ],
@@ -731,22 +731,22 @@ globalThis.Dialogues={
    "id": "prawniczka",
    "name": "Prawniczka w Bibliotece",
    "meet": "reader",
-   "greeting": "Pytacie o list Iny? Zaznaczyłam w nim jedno słowo. „Dopiero”. Od tego słowa bardzo wiele zależy.",
+   "greeting": "Ina poprosiła mnie, żebym sprawdziła, co właściwie chroni ogień jej mistrza. Słusznie się niepokoiła.",
    "questions": [
     {
      "id": "amendment",
      "q": "Czy poprawka Iny już obowiązuje?",
-     "a": "Nie. Dopóki Erazm jej nie podpisze, to tylko propozycja. W mojej księdze na pulpicie znajdziecie przepis, który obowiązywał dziś rano."
+     "a": "Wciąż czekam na podpis Erazma. Na pulpicie pod wysokim oknem zostawiłam otwartą księgę. Znajdziecie tam przepis, który obowiązywał dziś rano."
     },
     {
      "id": "signature",
-     "q": "Kto miałby potwierdzić śmierć mistrza?",
-     "a": "Lekarz. Ina chciała, żeby pieczęć czekała na jego podpis. Właśnie o to „dopiero” jej chodziło. Pokazała mi nawet, gdzie wstawiłaby to słowo."
+     "q": "Co zmieniłaby poprawka Iny?",
+     "a": "Dziś podpis lekarza sprawdza dzwonnik. Ina chciała, żeby sprawdzała go również sama pieczęć. Wtedy nawet przez pomyłkę nikt nie zdołałby pożegnać żywego człowieka trzema uderzeniami dzwonu i pozbawić go mocy."
     },
     {
      "id": "notice",
      "q": "Co w takim razie daje sam nekrolog?",
-     "a": "Wskazuje, czyj testament ma czekać na sygnał z portu. Gdyby nekrolog wystarczał do przejęcia spadku, drukarze byliby najbogatszym cechem w mieście.",
+     "a": "Budzi pieczęć na właściwym testamencie. Dopiero wtedy zaczyna ona nasłuchiwać dzwonu. Gdyby sam nekrolog wystarczał do przejęcia spadku, drukarze byliby najbogatszym cechem w mieście.",
      "need": [
       "rules"
      ],
@@ -756,8 +756,8 @@ globalThis.Dialogues={
     },
     {
      "id": "lyre",
-     "q": "Dzwon odtworzono z płyty. Gdzie usłyszymy dokładne słowa Erazma?",
-     "a": "W Domu Echa, na lirze nad stołem. Byłam przy tym, kiedy Erazm powierzył swoją ostatnią wolę najniższej strunie. Gdy pieczęć pęka, struna powtarza słowa darczyńcy. Zanotujcie je co do słowa, zwłaszcza te o miejscu przekazania daru.",
+     "q": "Czy można usłyszeć dokładne słowa testamentu Erazma?",
+     "a": "Tak. Pamiętacie wielką tubę w Domu Echa? Wysoko za nią wisi lira w wieńcu z liści. Byłam przy tym, jak Erazm powierzył swoją wolę najniższej strunie. Powtórzy ją słowo w słowo. Posłuchajcie zwłaszcza, gdzie ma trafić dar.",
      "need": [
       "voice"
      ],
@@ -771,30 +771,30 @@ globalThis.Dialogues={
    "id": "dyzurna",
    "name": "Dyżurna w Lecznicy",
    "meet": "nurse",
-   "greeting": "Właśnie niosłam wodę do zmiany opatrunków. Przez całą salę musiałam omijać człowieka z drabiną.",
+   "greeting": "Od rana krążyłam po sali z miską wody. Najpierw musiałam omijać drabinę, a potem nagle wszyscy rzucili się do drzwi.",
    "questions": [
     {
      "id": "glove",
-     "q": "W jakiej chwili zdjął rękawicę?",
-     "a": "Kiedy zabrał się do wymiany knota nad łóżkiem. Gołymi palcami łatwiej mu było przewlec sznurek. Rękawica zsunęła się za poduszkę, tuż przy wazonie."
+     "q": "Kiedy ten człowiek zdjął rękawicę?",
+     "a": "Zaraz przed wymianą knota nad łóżkiem. Gołymi palcami łatwiej mu było przewlec sznurek. Rękawica zsunęła się za poduszkę, tuż przy wazonie."
     },
     {
      "id": "door",
-     "q": "Co było widać od drzwi?",
-     "a": "Kobietę z bukietem i Teo. Ona już przy nim klęczała, gdy otworzyłam drzwi. Kto przedtem stał przy lampionie, tego z sali nie widziałam."
+     "q": "Kogo zobaczyłaś po otwarciu drzwi?",
+     "a": "Teo i kobietę z kwiatami. Pochylała się nad nim. Kto przedtem stał przy lampionie, z głębi sali nie widziałam."
     },
     {
      "id": "view",
-     "q": "Czy ktoś z sali mógł zobaczyć, kto pomógł Teo?",
-     "a": "Jego siostra. Z łóżka widzi stołek pod lampionem. Całe dnie rysuje, co się dzieje za oknem. Proszę jej tylko nie zmęczyć.",
+     "q": "Kto z sali mógł zobaczyć, co się stało?",
+     "a": "Siostra Teo, ta przy środkowym łóżku. Ma okno wprost na stołek brata. Całe dnie rysuje, co się dzieje na ulicy.",
      "after": [
       "door"
      ]
     },
     {
      "id": "screen",
-     "q": "Na mankiecie rękawicy jest jasny pył. Skąd mógł się wziąć?",
-     "a": "Z parawanu, założyłabym się o tygodniowy dyżur. Rano posypałam haft kredą, żeby wywabić tłustą plamę. Ten człowiek przesunął po nim rękawem, a potem oparł tam drabinę. Spójrzcie na płótno po prawej stronie wózka.",
+     "q": "Skąd tyle jasnego pyłu na mankiecie rękawicy?",
+     "a": "To kreda! Rano posypałam nią haft na parawanie, żeby wywabić tłustą plamę. Ten człowiek otarł się o płótno rękawem, a potem oparł o nie drabinę. Parawan stoi na prawo od wózka z lekami.",
      "need": [
       "bed"
      ],
@@ -813,12 +813,12 @@ globalThis.Dialogues={
     {
      "id": "mask",
      "q": "Po czym poznałaś doktora Kosa?",
-     "a": "Po dziobie. Jak się nade mną pochyla, to zawsze stuka nim w ramę łóżka. Dziś też stuknął, jak się zerwał na krzyk Teo."
+     "a": "Po dziobie. Jak się nade mną pochyla, zawsze stuka nim w ramę łóżka. Dziś też stuknął, kiedy zerwał się na krzyk Teo."
     },
     {
      "id": "time",
      "q": "Kiedy zaczęłaś rysować?",
-     "a": "Dopiero jak doktor trzymał Teo za rękę. Wcześniej próbowałam otworzyć okno. Chciałam zawołać brata, ale chyba mnie nie słyszał."
+     "a": "Kiedy doktor trzymał Teo za rękę. Wcześniej próbowałam otworzyć okno. Chciałam zawołać brata, ale chyba mnie nie słyszał."
     },
     {
      "id": "hand",
@@ -848,8 +848,8 @@ globalThis.Dialogues={
     },
     {
      "id": "glove",
-     "q": "Zauważyłeś wtedy coś szczególnego na jego rękawicach?",
-     "a": "Na jednej miał mosiężne nity. Zahaczył nimi o len, musiałem mu wyciągać nitkę spod kciuka. Nie liczyłem, ile ich było.",
+     "q": "Którą częścią rękawicy zaczepił o len?",
+     "a": "Nitem przy kciuku. Wyciągałem mu spod niego nitkę. Pamiętam, że nitów było kilka, wszystkie z mosiądzu.",
      "after": [
       "who"
      ]
@@ -864,8 +864,8 @@ globalThis.Dialogues={
    "questions": [
     {
      "id": "jar",
-     "q": "Jak daleko od chłopca upadła lampka?",
-     "a": "Tuż przy stołku. Ze szkła wyskoczył płomyk, taki mały, że wzięłam go za świetlika. Teo też chyba tak pomyślał. Wyciągnął rączkę, zanim zdążyłam go ostrzec."
+     "q": "Gdzie upadła lampka?",
+     "a": "Na bruk koło stołka. Ze szkła wyskoczył płomyk, taki mały, że wzięłam go za świetlika. Teo też chyba tak pomyślał. Wyciągnął rączkę, zanim zdążyłam go ostrzec."
     },
     {
      "id": "ladder",
@@ -875,7 +875,7 @@ globalThis.Dialogues={
     {
      "id": "pieces",
      "q": "Czy ktoś pozbierał szkło?",
-     "a": "Odgarnęłam drobne kawałki czubkiem buta. Większy kawałek ze spodu lampki leży jeszcze między stołkiem a lampionem. Boję się go ruszyć, tak dziwnie się w nim świeci.",
+     "a": "Odgarnęłam drobne kawałki czubkiem buta. Podstawa lampki wciąż leży na bruku, na prawo od słupa z lampionem. Boję się jej dotknąć. Coś się w tym szkle świeci.",
      "after": [
       "jar"
      ],
@@ -904,7 +904,7 @@ globalThis.Dialogues={
     {
      "id": "clockwork",
      "q": "Jak zdążyliście z Domu Echa pod Lecznicę?",
-     "a": "Nastawiłem zegar, żeby o siódmej igła trzy razy wróciła na początek płyty. Zostało mi dość czasu, by dojść do Lecznicy i wymienić knot na sali. A potem już tylko czekałem na drabinie.",
+     "a": "Nastawiłem zegar na siódmą. Po pierwszym odtworzeniu igła miała jeszcze dwa razy wrócić na początek płyty. Zdążyłem dojść do Lecznicy, wymienić knot na sali i zawiesić moją lampkę na zewnątrz. Potem już tylko czekałem.",
      "after": [
       "first"
      ]
@@ -912,7 +912,7 @@ globalThis.Dialogues={
     {
      "id": "burn",
      "q": "Dlaczego sięgnęliście po szkło gołą ręką?",
-     "a": "Zostawiłem rękawicę przy łóżku. Mogłem po nią wrócić. Tyle że z dołu już ktoś patrzył, a ja myślałem już tylko o obiecanej zapłacie. Chwyciłem lampkę i zaraz ją puściłem.",
+     "a": "Zostawiłem rękawicę przy łóżku. Mogłem po nią wrócić, ale z dołu już ktoś patrzył. Bałem się, że stracę te tysiąc koron. Chwyciłem lampkę i zaraz ją puściłem.",
      "after": [
       "buyer"
      ]
@@ -932,8 +932,8 @@ globalThis.Dialogues={
     },
     {
      "id": "vial",
-     "q": "Po co zabraliście kroplę potu?",
-     "a": "Bo pulsowała nawet wtedy, gdy już spłynęła z palca. Brama Snów w Ogrodach rozpoznaje rytm serca każdego maga, który spisał testament. Tam można tę kroplę z czymś porównać."
+     "q": "Jak rozpoznać ten drugi rytm?",
+     "a": "Kropla potu Teo w fiolce nadal pulsuje. W tym samym tempie co to drugie serce. Żeby je rozpoznać, trzeba porównać próbkę z zapisem Kolegium. Na zleceniu naprawy lampionu powinna być pieczęć miejsca, w którym przechowują zapis."
     },
     {
      "id": "heat",
@@ -949,7 +949,7 @@ globalThis.Dialogues={
     {
      "id": "dose",
      "q": "Dlaczego zapisaliście tylko jedną kroplę nalewki?",
-     "a": "Wystarczy, żeby iskra odnalazła szkło, z którego wypadła. Nie trzeba wcierać. Wystarczy upuścić kroplę na otwartą dłoń.",
+     "a": "Jedna kropla wystarczy, żeby iskra odnalazła szkło, z którego wypadła. Bez wcierania, prosto na otwartą dłoń. Pamiętajcie tylko, żeby odłamek był blisko.",
      "need": [
       "recipe"
      ]
@@ -957,7 +957,7 @@ globalThis.Dialogues={
     {
      "id": "memory",
      "q": "W odłamku odbija się twarz Teo. Czy to przeszkadza?",
-     "a": "Owszem. Chcemy, żeby szkło przywołało sam płomień. Póki widać w nim chłopca, odłożyłbym butlę i obejrzał odłamek przez pryzmat na stole badawczym.",
+     "a": "Wspomnienie chłopca nic nam tu nie pomoże. Potrzebny jest czysty obraz ognia. Dopóki widać w szkle twarz, odłożyłbym butlę i obejrzał odłamek przez pryzmat na stole badawczym.",
      "need": [
       "empty"
      ],

@@ -1,11 +1,27 @@
-# Chrono Detective 0.45.0 | Gildia Czasu
+# Chrono Detective 0.46.0 | Gildia Czasu
 
 ## Instalacja na GitHub Pages
 
-- Masz wersję 0.44.0? Rozpakuj Chrono_Detective_0440_do_0450.zip. Wgraj wszystkie 15 plików do katalogu z grą, zastępując starsze pliki o tych samych nazwach. Dołącz trzy nowe pliki camera.js, test-camera.cjs i test-post-office.cjs. Pozostałe pliki gry zostaw na miejscu.
-- Przy pierwszej instalacji lub zmianie z innej wersji rozpakuj Chrono_Detective_0450.zip. Wgraj całą zawartość razem z katalogiem assets. Plik index.html powinien leżeć bezpośrednio w katalogu publikowanym przez GitHub Pages.
-- Otwórz adres gry przez HTTPS. Sprawdź, czy pod menu na każdym telefonie widnieje 0.45.0. Jeśli widzisz starszy numer, odśwież stronę z dostępem do internetu. Po pobraniu aktualizacji zamknij poprzednie karty z grą i otwórz ją ponownie.
-- Wydruki z wersji od 0.39.0 do 0.44.0 pasują w całości. W zestawach 0.37.0 i 0.38.0 wymień tylko cztery arkusze mapy.
+- Jeśli masz wersję 0.45.0, rozpakuj Chrono_Detective_0450_do_0460.zip. Wgraj wszystkie 16 plików do dotychczasowego katalogu gry. Zachowaj podkatalog assets/0200 i nadpisz pliki o tych samych nazwach. Pozostałe pliki zostaw na miejscu.
+- Do pierwszej instalacji lub aktualizacji innej wersji użyj Chrono_Detective_0460.zip. Po rozpakowaniu wgraj całą zawartość, także folder assets i plik .nojekyll. Plik index.html powinien leżeć bezpośrednio w katalogu publikowanym przez GitHub Pages.
+- Po zakończeniu publikacji zamknij stare karty z grą. Otwórz adres przez HTTPS. Sprawdź, czy pod menu na każdym telefonie widnieje 0.46.0. Jeśli widzisz starszy numer, odśwież stronę z dostępem do internetu. Nie usuwaj danych strony, bo zawierają zapis gry.
+- Możesz korzystać z wydruków z wersji od 0.39.0 do 0.45.0. Zmieniły się podpisy na kartach A01 i R01. Na starej A01 słowo „postać” oznacza cel mikstury, którym w pierwszej sprawie jest gniazdo. Na R01 chodzi o czar zawierający Badanie zaklęć. W zestawach 0.37.0 i 0.38.0 wymień tylko cztery arkusze mapy.
+
+## Gdy w księdze nie ma czaru
+
+1. Otwórz „Czary” lub „Akta”. W Notatniku pojawią się dostępne tropy. Rozwiń pytanie, aby przeczytać wskazówkę. Nazwa arkusza oznacza mapę miasta. Nazwa karty wnętrza oznacza, że trzeba skierować aparat na wydrukowaną kartę.
+2. Jeśli pojawi się „Ważny trop”, dotknij nazwiska i wybierz wyróżnione pytanie. Po odkryciu nowego dowodu możesz też wybrać „Wróć do rozmowy” bezpośrednio przy wyniku. Nie trzeba szukać świadka po raz drugi na mapie.
+3. Przy wniosku rozwiń „Powiązane dowody”. Po błędnej odpowiedzi możesz od razu spróbować ponownie. Nie tracisz przy tym many ani odkryć.
+4. Sprawdź przyciski nad Notatnikiem. W niektórych momentach trzeba połączyć dwa tropy, uporządkować godziny, zbadać próbki, uwarzyć miksturę lub odtworzyć znak. Podczas gry w drużynie nazwa roli przy tropie wskazuje, kto może to zrobić.
+5. Przy kilku dostępnych tropach wybierz dowolny. Jeśli wątek wymaga odkrycia z innego miejsca, wróć do niego po zebraniu brakujących informacji. Licznik w Torbie pokazuje, ile śladów z danej karty już zbadano. Karta może przydać się ponownie.
+
+## Trzy miejsca, do których warto wrócić
+
+Poniższe wskazówki zdradzają część przebiegu spraw.
+
+- Przesyłka za pokwitowaniem. Po odkryciu pyłu w szkatułce rozmowa z Hilarym otworzy możliwość zbadania jej zawartości. Przy łączeniu tropów liczy się wizerunek Leona z chwili, gdy mijał bramę.
+- Cena świeżości. Jeśli zbadaliście wagę, do księgi w Domu Miar wrócicie po odtworzeniu wspomnienia Marty i rozmowie z nią. Podpis w rejestrze na nabrzeżu można odczytać po uwarzeniu atramentu i wyciągnięciu wniosku o ładunku Bora. Te dwa wątki można prowadzić równolegle.
+- Pogrzeb pana Erazma. Po wyjaśnieniu pochodzenia dźwięku dzwonu nowe pytanie do prawniczki otworzy dalsze badania w Domu Echa. W Lecznicy odkrycie przy łóżku pozwoli wrócić do dyżurnej. Po uratowaniu Teo ważną odpowiedź zna Erazm.
 
 ## Poczta w samouczku
 
@@ -63,8 +79,14 @@ Jeśli obraz jest rozmyty albo obok siebie są podobne szczegóły, odsuń nieco
 ## Pracownia i magia
 
 - Do odczytu w Pracowni pokaż całe oznaczenie stanowiska i oba właściwe żetony. Esencję echa dodajesz w aplikacji.
-- Kiedy mikstura będzie gotowa, połóż jej żeton obok celu. Wybierz „Użyj mikstury” i skieruj krąg na cel.
+- Gdy mikstura będzie gotowa, połóż jej żeton obok celu na mapie. Zachowaj 2-4 cm między środkami żetonu i celu. Wybierz „Użyj mikstury”. Skieruj krąg na cel i zostaw cały żeton w kadrze. Inne żetony odłóż poza kadr.
 - Jeśli zabraknie many, dotknij „+5” i ułóż osiem trójek run. Mag może mieć najwyżej 8 punktów many.
+
+## Raport dla Rady
+
+Zeskanuj na mapie odpowiedź na każde z czterech pytań. Jeśli pytanie dotyczy miejsca znanego z karty wnętrza, wskaż budynek na mapie. Możesz wrócić do Kroniki i sprawdzić dowody. Złożony raport da się poprawić po wznowieniu gry.
+
+Przy rozbieżności odpowiedzi gra pokazuje, który punkt wymaga uzgodnienia. Wystarczy, że osoba zmieniająca zdanie zeskanuje inny cel w tym polu i zaktualizuje raport. Gdy cała drużyna złoży zgodny, ale błędny raport, Rada oznaczy pytania do poprawy. Każdy gracz musi wtedy ponownie zatwierdzić swój raport. Dotychczasowe wybory są uzupełnione.
 
 ## Krótki test na wydruku
 
@@ -78,6 +100,8 @@ Jeśli obraz jest rozmyty albo obok siebie są podobne szczegóły, odsuń nieco
 
 Uruchom w katalogu gry polecenia Node.js.
 
+- `node test-routes.cjs` sprawdza 24 pełne przejścia przez interfejs, pomyłki, anulowanie skanów, narzędzia i poprawianie raportów.
+- `node test-routes.cjs graph` sprawdza 6676 układów dowodów i obowiązkowych rozmów dla 1-4 graczy oraz 20 672 przejścia między nimi. Program symuluje ekran, rozpoznane kadry i przełączanie graczy. Uruchom go w Node.js 18 lub nowszym.
 - `node test-post-office.cjs` sprawdza 24 przejścia Poczty w symulacji interfejsu. Obejmuje oba cele na mapie, kolejność badań na karcie, wniosek w obu zakładkach i powrót do Rozpoznania.
 - `node test-camera.cjs` symuluje kamerę, skan QR, kolejne otwarcia soczewki, utratę uprawnień, ukrycie strony i ponowne połączenie.
 - `node test-dialogues.cjs` sprawdza pytania, ich warunki, postęp i blokady dla 1-4 graczy.
@@ -85,4 +109,4 @@ Uruchom w katalogu gry polecenia Node.js.
 - `node test-scenes.cjs` sprawdza położenia celownika na mapie i odrzucanie nieaktywnych akcji.
 - `node test-coordinates.cjs` sprawdza punkty mapy, kart i ilustracje wyników.
 
-Test aparatu na papierze wykonaj osobno.
+Test na kilku fizycznych telefonach z wydrukowaną mapą i kartami wymaga osobnego sprawdzenia.

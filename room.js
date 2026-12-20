@@ -2,12 +2,12 @@
 const Room=(()=>{
  const R={me:0,host:true,local:true,state:null};
  const box=document.createElement('div');box.id='lobby';box.hidden=true;document.body.append(box);
- const edition='0450',key='chrono-city-hybrid-450',legacyKey='chrono-city-hybrid-310';
- const earlier=['0440','0430','0420','0410','0400','0390','0380','0370'];
- // 0.37 through 0.45 use the same evidence and role IDs. Old storage is
+ const edition='0460',key='chrono-city-hybrid-460',legacyKey='chrono-city-hybrid-310';
+ const earlier=['0450','0440','0430','0420','0410','0400','0390','0380','0370'];
+ // 0.37 through 0.46 use the same evidence and role IDs. Old storage is
  // left intact. New online sessions always require matching map editions.
  function migrate(state){
-   const withDialogue=state.edition==='0440';
+   const withDialogue=['0440','0450'].includes(state.edition);
    state.edition=edition;
    const story=Stories[state.mission];
    if(!story||!Array.isArray(state.evidence)||!Array.isArray(state.history))return state;
@@ -133,7 +133,7 @@ const Room=(()=>{
   Case.roles[count].map(([n,arr],i)=>`<article><b>${n}</b><small>${Case.summary(count,i,R.mission)}</small></article>`).join('')+
   (count>1?button('host:'+count,'Zaproś drużynę · QR',true):button('local:1','Rozpocznij',true))+button('hide','Wróć'));
  }
- let fast=false;
+ let fast=false,playing=false;
  function inviteQuick(i){
   cancelPending();const token=attempt;
   seat=i;pairing=true;fast=true;
@@ -183,10 +183,20 @@ const Room=(()=>{
   if(R.local&&R.state.started)return enter();
   const s=R.state;
   if(!R.host)return join();
-  panel('<h2>Drużyna · '+s.count+' os.</h2><p>Każdy gracz skanuje kod swojej roli.</p>'+
-  Case.roles[s.count].map(([n,arr],i)=>`<article><b>${n} · ${!i?'Ty':Link.connected(i)?'połączono':'wolne'}</b><small>${Case.summary(s.count,i,s.mission)}</small>${i&&!Link.connected(i)?button('quick:'+i,'Kod QR'):''}</article>`).join('')+
-  (s.started||Case.roles[s.count].every((_,i)=>!i||Link.connected(i))?button('start',s.started?'Wróć do gry':'Rozpocznij śledztwo',true):'')+
-  button('exit','Wróć do menu'));
+  const roles=Case.roles[s.count];
+  const missing=roles.filter((_,i)=>i&&!Link.connected(i)).length;
+  const intro=s.started&&missing?'Zapis jest wczytany. Każdy gracz wraca do swojej roli po zeskanowaniu nowego kodu.':
+    missing?'Każdy gracz skanuje kod swojej roli.':'Drużyna jest w komplecie.';
+  const members=roles.map(([role],i)=>{
+    const online=i===0||Link.connected(i);
+    const status=i===0?'Ty':online?'połączono':s.started?'rozłączono':'wolne';
+    const control=!i?'':!online?button('quick:'+i,'Pokaż kod QR',true):
+      '<details><summary>Problem z połączeniem?</summary>'+button('replace:'+i,'Nowy kod dla tej roli')+'</details>';
+    return '<article><b>'+role+' · '+status+'</b><small>'+Case.summary(s.count,i,s.mission)+'</small>'+control+'</article>';
+  });
+  panel('<h2>Drużyna · '+(s.count-missing)+'/'+s.count+'</h2><p>'+intro+'</p>'+members.join('')+
+   (s.started||!missing?button('start',s.started?'Wróć do gry':'Rozpocznij śledztwo',!missing):'')+
+   button('exit','Wróć do menu'));
  }
  function join(){fast=false;R.host=R.local=false;seat=0;pairing=true;showCode('','Skieruj aparat na kod gospodarza.');box.querySelector('[data-room=scan]').click()}
  function showCode(code,instruction){
@@ -228,13 +238,13 @@ const Room=(()=>{
   if(R.host&&fast&&pairing&&Link.connected(seat)){
    pairing=false;fast=false;
    const next=Case.roles[R.state.count].findIndex((_,j)=>j>0&&!Link.connected(j));
-   if(next!==-1&&!R.state.started)return inviteQuick(next);
+   if(next!==-1)return R.state.started?roster():inviteQuick(next);
    if(!R.state.started){R.state.started=true;save();Link.broadcast()}
    return enter();
   }
   if(!box.hidden&&R.host&&(!pairing||Link.connected(seat)))roster();
   if(!box.hidden&&!R.host&&!Link.connected(0)&&!pairing)join();
-  if(box.hidden&&R.state.started){notify(R.host?'Drużyna · '+online()+'/'+R.state.count+' · ☷ otwiera Akta':Link.connected(0)?'Połączono':'Utracono połączenie. Otwórz Akta i wybierz „Połącz ponownie”.');R.refresh?.()}
+  if(box.hidden&&R.state.started){notify(R.host?'Drużyna · '+online()+'/'+R.state.count+' · Zaproszenia znajdziesz w Aktach.':Link.connected(0)?'Połączono':'Utracono połączenie. Otwórz Akta i wybierz „Połącz ponownie”.');R.refresh?.()}
  }
  function online(){return R.local?R.state.count:R.host?Case.roles[R.state.count].filter((_,i)=>!i||Link.connected(i)).length:Link.connected(0)?2:1}
  function receive(state,note){
@@ -242,7 +252,7 @@ const Room=(()=>{
    pairing=false;fast=false;Link.drop(0);
    return panel('<h2>Różne wersje gry</h2><p>Odświeżcie grę na obu telefonach i wygenerujcie nowy kod.</p>'+button('exit','Wróć do menu'));
   }
-  pairing=false;fast=false;R.state=state;if(state.started)save();
+  pairing=false;fast=false;R.state=state;R.mission=state.mission;if(state.started)save();
   if(!state.started)return panel('<h2>'+name(R.me)+'</h2><p>Połączono. Gospodarz rozpocznie grę, gdy drużyna będzie gotowa.</p>'+button('exit','Opuść'));
   if(!box.hidden)enter();else R.refresh?.();
   if(note&&note.p!==R.me)notify(name(note.p)+' · '+note.title);
@@ -274,7 +284,13 @@ const Room=(()=>{
   }
   return out.result;
  }
- function enter(){Link.stop();box.hidden=true;box.innerHTML='';R.begin();window.scrollTo(0,0)}
+ function enter(){
+  Link.stop();box.hidden=true;box.innerHTML='';
+  // Returning from connection management must not discard the host's draft
+  // report, time order, drawing or currently open page.
+  if(playing&&R.host){R.refresh?.();return}
+  playing=true;R.begin();window.scrollTo(0,0);
+ }
  function error(e){const x=box.querySelector('#pairError');if(x)x.textContent='Nie udało się połączyć. '+(e.message||String(e))}
  box.onclick=async ev=>{
   const b=ev.target.closest('[data-room]');if(!b)return;
@@ -298,8 +314,17 @@ const Room=(()=>{
     if(R.local){R.state.started=true;save();enter()}else if(a==='host')inviteQuick(1);else roster();
    }
    if(a==='pass'){if(confirm('Przenieść wszystkie role na to urządzenie? Pozostali gracze zostaną rozłączeni.')){R.state.started=true;save();sessionStorage.setItem('pass',edition);location.reload()}}
-   if(a==='start'){R.state.started=true;save();Link.broadcast();enter()}
-   if(a==='quick')return inviteQuick(i);if(a==='roster')roster();
+   if(a==='start'){
+    if(!R.host)return;
+    if(!R.state.started&&Case.roles[R.state.count].some((_,j)=>j&&!Link.connected(j)))return roster();
+    R.state.started=true;save();Link.broadcast();enter()
+   }
+   if(a==='replace'&&R.host&&i>0&&i<R.state.count){
+    const role=name(i);
+    if(Link.connected(i)&&!confirm('Rozłączyć gracza w roli „'+role+'” i przygotować nowy kod? Postęp drużyny zostanie zachowany.'))return;
+    return inviteQuick(i);
+   }
+   if(a==='quick'&&R.host&&i>0&&i<R.state.count&&!Link.connected(i))return inviteQuick(i);if(a==='roster')roster();
    if(a==='trouble')return fallback('Możesz zmienić sposób połączenia dla tej roli.');
    if(a==='again'){cancelPending();return join()}
    if(a==='invite'||a==='stun'){

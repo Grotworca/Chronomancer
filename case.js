@@ -141,12 +141,85 @@ function accepts(s,a,t,e={}){
  }else if(!Object.hasOwn(powers,a))return false;
  return story(s).steps.some(x=>matches(s,x,a,v,e));
 }
-function postOffice(s){
- if(s?.mission!=='01'||!knows(s,'mail')||knows(s,'paper')||s.ending)return null;
- const steps=story(s).steps.filter(x=>x.t==='28'&&x.card!=null);
- const found=steps.filter(x=>knows(s,x.id));
- const remaining=steps.filter(x=>ready(s,x));
- return {steps,found,remaining,complete:found.length===steps.length};
+// Only show evidence which the party can act on now. Clues for later visits
+// are counted, but their names and answers stay hidden until they open.
+function cardState(s,id){
+ if(!access(s,id))return null;
+ const steps=story(s).steps.filter(x=>x.t===id&&x.card!=null);
+ const found=steps.filter(x=>knows(s,x.id)),remaining=steps.filter(x=>ready(s,x));
+ const waiting=steps.filter(x=>frontier(s,x)&&!ready(s,x));
+ return {id,name:interiors[id].name,steps,found,remaining,waiting,complete:found.length===steps.length};
+}
+function activeCards(s){
+ return unlocked(s).map(id=>cardState(s,id)).filter(r=>r.remaining.length||r.waiting.length);
+}
+function locationOf(x){
+ if(x.card!=null)return 'Karta · '+interiors[x.t].name;
+ const zone=root.ARData.places[x.t]?.[2];
+ return zone?'Mapa '+zone:'';
+}
+function subjectOf(x){
+ if(x.card!=null)return x.subject||interiors[x.t].spots[x.card][2];
+ return root.ARData.places[x.t]?.[0]||'';
+}
+function nextConversation(s,step){
+ return pendingTalks(s).find(n=>n.meet===step||n.questions.some(q=>q.need?.includes(step)&&
+  (q.opens||[]).some(id=>story(s).steps.some(x=>x.id===id&&frontier(s,x)))))||null;
+}
+function stageNote(s){
+ if(s.ending||finished(s))return '';
+ const has=k=>knows(s,k);
+ if(s.mission==='02'){
+  if(has('ink')&&!has('fraud'))return 'Atrament jest gotowy. Zanim odczytacie podpis w rejestrze, ustalcie, co naprawdę przewiózł Bor.';
+  if(has('fraud')&&!has('ink'))return 'Ładunek Bora jest już znany. Do odczytania podpisu w rejestrze brakuje Atramentu prawdy.';
+  if(has('scale')&&!has('accounts'))return 'Waga jest już zbadana. Wczoraj Marta rozmawiała z bratem o plombach. Na nabrzeżu poznasz ją po liczydle.';
+  if(has('clerk')&&!has('diary'))return 'Do sprawdzenia klucza potrzebne są jeszcze ustalenia z Ogrodów Popiołu.';
+  if(has('fountain')&&has('key')&&!has('method'))return 'Oś czasu otworzy się po wyjaśnieniu, jak zadziałało zwierciadło.';
+ }
+ if(s.mission==='03'){
+  if(has('chair')&&!has('voice'))return 'Pozostały ślad w Domu Echa wymaga ustalenia, skąd dobiegał dźwięk dzwonu.';
+  if(has('witness')&&!has('proof')&&has('sister')&&has('linen')&&!has('wick'))return 'Zeznania są już w Kronice. Do ich oceny potrzebne są jeszcze ustalenia z osi czasu.';
+  if(has('doctor')&&!has('ladder'))return 'Przed badaniem Bramy Snów trzeba ustalić, co wiedział latarnik.';
+  if(has('ladder')&&!has('doctor'))return 'Zanim zbadasz Bramę Snów, poznaj wyniki badania Teo.';
+ }
+ return '';
+}
+function potionHint(s){
+ if(s.mission==='02')return 'Połóż żeton Atramentu prawdy przy rejestrze na nabrzeżu. Wyceluj w rejestr.';
+ if(s.mission==='01')return 'Połóż żeton Nalewki świtu obok gniazda na wieży. Wyceluj w gniazdo.';
+ return 'Połóż żeton Nalewki świtu obok Teo na stołku przed Lecznicą. Wyceluj w chłopca.';
+}
+function nextMove(s,step){
+ if(!s||s.ending||!step)return '';
+ if(finished(s))return 'Wszystkie dowody są w Kronice. Czas na raport dla Rady.';
+ const n=nextConversation(s,step);
+ if(n)return 'Ważny trop · '+n.name;
+ const tasks=active(s);
+ const relevant=tasks.filter(x=>x.need.includes(step));
+ if(relevant.some(x=>x.a==='deduce'))return 'W Notatniku czeka wniosek.';
+ if(!relevant.length&&stageNote(s))return stageNote(s);
+ const next=relevant.length?relevant:tasks;
+ if(!next.length)return pendingTalks(s).length?'Ważny trop · '+pendingTalks(s)[0].name:'';
+ if(next.length===1&&next[0].a==='use'){
+  const p=owner(s,'use');
+  return (s.count>1&&p>=0?roles[s.count][p][0]+' · ':'')+potionHint(s);
+ }
+ const labels=next.map(x=>{
+  const a=power(s,x.a);
+  if(x.card!=null)return 'Karta · '+interiors[x.t].name;
+  if(x.a==='brew')return 'Pracownia · '+G.recipes[x.t].card;
+  if(x.a==='learnRune')return 'Księga run · R01';
+  return title(s,a);
+ });
+ if(new Set(labels).size>1)return 'W Notatniku czeka kilka tropów. Możecie je badać w dowolnej kolejności.';
+ const a=power(s,next[0].a),role=owner(s,a);
+ const person=s.count>1&&role>=0&&!['eye','spark','deduce','connect'].includes(a)?' · '+roles[s.count][role][0]:'';
+ return labels[0]+person;
+}
+function differingQuestions(s){
+ const reports=Object.values(s.votes||{}).map(v=>v.split(' · '));
+ if(reports.length!==s.count)return [];
+ return fields.flatMap((k,i)=>new Set(reports.map(a=>a[i])).size>1?[i]:[]);
 }
 const sealReady=s=>s.evidence.includes('learned')&&!s.evidence.includes('sealed');
 const title=(s,a)=>powers[a]?.[0]||({deduce:'Wniosek',connect:'Połącz tropy',learnRune:'Księga run',draw:'Rysuj znak',use:'Użyj mikstury',brew:'Warzenie',workshop:'Stół badawczy'})[a]||skills[a]||a;
@@ -171,8 +244,8 @@ const reportMessages=Object.freeze({
 });
 const attempts=Object.freeze({
  "pair": "Te dwa tropy do siebie nie pasują. Sprawdźcie, co dokładnie odnotowaliście o każdym z nich w Kronice.",
- "drawing": "Linie po kolei gasną. Czar nie rozpoznał znaku. Przyjrzyjcie się wzorowi i spróbujcie ponownie.",
- "runes": "Runy zamigotały i zgasły. W tej kolejności pieczęć się nie otworzy. Sprawdźcie wzór.",
+ "drawing": "Porównaj znak ze wzorem. Połącz wszystkie zaznaczone punkty zgodnie z rysunkiem. Zbędną linię możesz cofnąć.",
+ "runes": "Runy zgasły. Porównaj je z kartą R01 od lewej do prawej. Dotknij wybranej runy, żeby ją usunąć.",
  "brew": "Na dnie butli osiadł szary proszek, co nie wróży udanej mikstury. Składniki ocalały. Poprawcie parametry i spróbujcie ponownie.",
  "target": "Kropla wraca do fiolki. Na ten cel mikstura nie zadziała.",
  "potion": "Ani śladu reakcji. Wybrana mikstura nie nadaje się do tego zadania.",
@@ -182,9 +255,8 @@ const attempts=Object.freeze({
 });
 function evidenceText(state,s,x){
  const st=story(s),c=chapter(s),next=st.chapters?.[c];
- const granted=st.steps.find(t=>t.card!=null&&!access(state,t.t)&&access(s,t.t)&&t.need.includes(x.id));
- const extra=granted?'\n\nKarta wnętrza · '+interiors[granted.t].name+
-    (s.mission==='01'&&x.id==='mail'?'\nDalsze ślady zbadasz Rozpoznaniem na karcie „Poczta”.':''):'';
+ const extra=unlocked(s).filter(id=>!access(state,id)).map(id=>
+   '\n\nKarta wnętrza · '+interiors[id].name+'\nDalsze ślady zbadasz Rozpoznaniem na karcie „'+interiors[id].name+'”.').join('');
  const message=next&&c!==x.chapter&&next[4]?'\n\n'+next[4]:'';
  return x.text+extra+message+(x.after?'\n\n'+x.after:'');
 }
@@ -218,7 +290,12 @@ function apply(state,p,a,t='',e={}){
   s.votes[p]=arr.join(' · ');
   if(Object.keys(s.votes).length<s.count)return finish('Raport przyjęty',reportMessages.waiting);
   if(new Set(Object.values(s.votes)).size>1)return finish('Rozbieżne zeznania',reportMessages.different);
-  if(arr.join()!=st.answers.join()){s.votes={};return finish('Rada prosi o wyjaśnienia',reportMessages.wrong);}
+  if(arr.join()!=st.answers.join()){
+   s.review={answers:arr,questions:fields.flatMap((k,i)=>arr[i]===st.answers[i]?[]:[i])};
+   s.votes={};
+   return finish('Rada prosi o wyjaśnienia',reportMessages.wrong+'\n\nDo ponownego sprawdzenia '+s.review.questions.map(i=>'nr '+(i+1)).join(', ')+'.');
+  }
+  delete s.review;
   if(s.mission==='01')s.reward={silver:10,commendation:true};s.ending=st.ending;s.report=arr;return finish(reportMessages.complete,s.ending);
  }
  let v=norm(t);
@@ -240,7 +317,7 @@ function apply(state,p,a,t='',e={}){
  if(!x){
   if(a==='connect')return fail(attempts.pair);
   if(a==='use')return fail(attempts.target);
-  if(a==='timeline')return fail('Godziny w Kronice nie pasują do tej kolejności.','Sprawdź kolejność');
+  if(a==='timeline')return fail('Na osi czasu rozwiń „Zapisy godzin” i porównaj je z kolejnością zdarzeń. Strzałki przesuwają zdarzenie o jedno miejsce.','Sprawdź kolejność');
   if(e.spot!=null&&!access(s,v))return fail(attempts.closed,'Brak dostępu');
   return fail('Sprawdź pytanie w Notatniku.','Poza bieżącym tropem');
  }
@@ -252,6 +329,7 @@ function apply(state,p,a,t='',e={}){
  if(a==='workshop'&&!e.items.every(i=>s.items.includes(i)))return fail('Brakuje składnika.');
  if(a==='brew'){
   const r=G.recipes[v];
+  if(r.virtual.length&&(!Array.isArray(e.virtual)||!e.virtual.includes('essence')))return fail('Brakuje Esencji echa. Zaznacz ją w Pracowni przed skanem. Składniki pozostały w Torbie.','Uzupełnij składniki');
   if(!Array.isArray(e.virtual||[])||e.items.join()!==r.physical.join()||(e.virtual||[]).join()!==r.virtual.join()||r.temp!==e.temp||r.stir!==e.stir||r.power!==e.power||![...r.physical,...r.virtual].every(i=>s.items.includes(i)))return fail(attempts.brew);
   s.items=s.items.filter(i=>!r.consume.includes(i));s.items.push(v);
  }
@@ -281,6 +359,6 @@ function apply(state,p,a,t='',e={}){
  if(x.a==='timeline')done.result.sequence=st.order;
  if(x.id==='delivery')done.result.nextChapter=true;return done;
 }
-root.Case={postOffice,reportMessages,attempts,evidenceText,accepts,selectable,ready,active,frontier,finished,contacts,topics,witnessFor,asked,requirements,pendingTalks,migrateDialogues,interiors,access,unlocked,chapter,deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
+root.Case={cardState,activeCards,locationOf,subjectOf,nextConversation,stageNote,potionHint,nextMove,differingQuestions,reportMessages,attempts,evidenceText,accepts,selectable,ready,active,frontier,finished,contacts,topics,witnessFor,asked,requirements,pendingTalks,migrateDialogues,interiors,access,unlocked,chapter,deck,powers,summary,title,sealReady,initial,skills,roles,can,owner,tracks,apply,story,power,available,fields,hint};
 if(typeof module!=='undefined')module.exports=root.Case;
 })(globalThis);
